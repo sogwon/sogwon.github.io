@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프로토타입 링크</title>
+<style>
+  :root {
+    --ink: #1c1915;
+    --muted: #6b645c;
+    --line: #e4ddd4;
+    --paper: #f6f3ee;
+    --card: #fffcf8;
+    --accent: #9a3b24;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Pretendard", "Segoe UI", sans-serif;
+    line-height: 1.45;
+  }
+  main {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+  header { margin-bottom: 36px; }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+  .lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .count {
+    margin-top: 16px;
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  h2 {
+    margin: 36px 0 12px;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li + li { margin-top: 8px; }
+  a.card {
+    display: grid;
+    grid-template-columns: 92px 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 16px 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    color: inherit;
+    text-decoration: none;
+  }
+  a.card:hover { border-color: #c9b8a8; }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  time {
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+  span.meta {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .go {
+    font-size: 13px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (max-width: 640px) {
+    a.card { grid-template-columns: 1fr auto; }
+    time { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>프로토타입</h1>
+    <p class="lead">제안서 페이지를 거치지 않고, 서비스 프로토타입으로 바로 연결됩니다. 2026년 8월 26일부터 11월 3일까지 만든 것 중 프로토타입이 있는 건만 모았습니다.</p>
+    <p class="count">22개</p>
+  </header>
+
+  <h2>11월</h2>
+  <ol>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261103011020/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-11-03">2026-11-03</time>
+        <div>
+          <strong>한빛공정경제연합회</strong>
+          <span class="meta">공정거래 정보 홈페이지 · 위시켓 159421</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261102011230/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-11-02">2026-11-02</time>
+        <div>
+          <strong>SIGNALAB</strong>
+          <span class="meta">계측기·전자부품 B2B · 장바구니 자동 견적 · 위시켓 159355</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+  </ol>
+
+  <h2>10월</h2>
+  <ol>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261029011020/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-29">2026-10-29</time>
+        <div>
+          <strong>ROAMLY</strong>
+          <span class="meta">호텔 QR 로컬 정보·쿠폰 · 위시켓 159301</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261027021810/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-27">2026-10-27</time>
+        <div>
+          <strong>루멘병원</strong>
+          <span class="meta">진료 안내·온라인 예약 · 위시켓 159285</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261027011310/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-27">2026-10-27</time>
+        <div>
+          <strong>온결 셀프상표</strong>
+          <span class="meta">위임장·상표출원 자동화 · 위시켓 159277</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261014021720/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-14">2026-10-14</time>
+        <div>
+          <strong>PROMOMARU</strong>
+          <span class="meta">판촉물·기업굿즈 B2B · 위시켓 159063</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261013011530/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-13">2026-10-13</time>
+        <div>
+          <strong>PAGEWAY 교육</strong>
+          <span class="meta">교과서·참고서·단행본 통합 사이트 · 위시켓 158957</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261008021930/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-08">2026-10-08</time>
+        <div>
+          <strong>통합 ERP</strong>
+          <span class="meta">노무법인 업무 포털 · 위시켓 158907</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20261007011030/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-10-07">2026-10-07</time>
+        <div>
+          <strong>작업안전 통합관리</strong>
+          <span class="meta">공장·플랜트 현장 운영 포털 · 위시켓 158930</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+  </ol>
+
+  <h2>9월</h2>
+  <ol>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260930011200/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-30">2026-09-30</time>
+        <div>
+          <strong>시멘트 통계 포털</strong>
+          <span class="meta">시멘트 제조 협회 통계시스템 · 위시켓 158558</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260929010930/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-29">2026-09-29</time>
+        <div>
+          <strong>한성상사</strong>
+          <span class="meta">B2B 주문·견적 포털 · 위시켓 158766</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260922011800/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-22">2026-09-22</time>
+        <div>
+          <strong>매장운영</strong>
+          <span class="meta">외식업 운영 플랫폼 · 위시켓 158647</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260918011030/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-18">2026-09-18</time>
+        <div>
+          <strong>CARISEL</strong>
+          <span class="meta">자동차 부품 검색·거래 · 위시켓 158568</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260917011105/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-17">2026-09-17</time>
+        <div>
+          <strong>RIDE BALANCE</strong>
+          <span class="meta">라이더 정산·운행 통계 · 위시켓 158520</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260916011255/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-16">2026-09-16</time>
+        <div>
+          <strong>POS 통합 관리</strong>
+          <span class="meta">외식 프랜차이즈 POS 수집 · 위시켓 158507</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260915011210/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-15">2026-09-15</time>
+        <div>
+          <strong>상품권 스토어</strong>
+          <span class="meta">모바일 상품권 판매 · 위시켓 158459</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260914011315/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-14">2026-09-14</time>
+        <div>
+          <strong>여백</strong>
+          <span class="meta">콘텐츠 미디어 홈 · 위시켓 158399</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260910011450/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-10">2026-09-10</time>
+        <div>
+          <strong>한결이사</strong>
+          <span class="meta">이사 서비스 웹사이트 · 위시켓 158308</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260902011725/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-02">2026-09-02</time>
+        <div>
+          <strong>비철금속 B2B 거래</strong>
+          <span class="meta">거래 플랫폼 · 위시켓 158040</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260901011210/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-09-01">2026-09-01</time>
+        <div>
+          <strong>사내 업무관리시스템</strong>
+          <span class="meta">전면 재구축 · 위시켓 158092</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+  </ol>
+
+  <h2>8월</h2>
+  <ol>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/20260826020640/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-08-26">2026-08-26</time>
+        <div>
+          <strong>띵크버스</strong>
+          <span class="meta">고전 인문학 영상 구독 · 위시켓 157908</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="https://kenshin76.github.io/2026082601/prototype/index.html" target="_blank" rel="noopener">
+        <time datetime="2026-08-26">2026-08-26</time>
+        <div>
+          <strong>SCALECRAFT</strong>
+          <span class="meta">글로벌 프라모델 마켓플레이스 · 위시켓 157723</span>
+        </div>
+        <span class="go">열기</span>
+      </a>
+    </li>
+  </ol>
+
+  <footer>
+    프로토타입 주소가 없어 빼 둔 건입니다. 웹사이트·앱 유지보수(위시켓 158869), 외국인 한 달 살기 숙소 예약(위시켓 159221, 고객사 시제품 활용), 기존 PHP B2B 폐쇄몰(위시켓 159251). 핵심기능 체험 데모(위시켓 158927)와 B2B 수발주 테스트 목업(위시켓 156876)은 페이지가 내려가 링크하지 않았습니다.
+  </footer>
+</main>
+</body>
+</html>
