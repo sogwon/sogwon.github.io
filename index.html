@@ -351,8 +351,8 @@ document.getElementById('work').innerHTML=by('work').map(g=>tiles(g,'work')).joi
 document.getElementById('life').innerHTML=by('life').map(g=>tiles(g,'life')).join('');
 const DK=['work','work','life'];
 const dl=(g,gi)=>`<div class="sub grp"><h3>${esc(g.t)}</h3><ul class="dl">${g.l.map(([n,u])=>{const k=kind(u),c='#3b6fe8';return `<li class="it" data-k="${DK[gi]}">${A(u,n,'문서 '+g.t+' '+k,'',sq(k,n,c)+`<span class="n">${esc(n)}</span>`)}</li>`}).join('')}</ul></div>`;
-const dl1=(gs,k)=>`<ul class="dl">${gs.flatMap(g=>g.l.map(([n,u,ic])=>{const t=kind(u);return `<li class="it" data-k="${k}">${A(u,n,'문서 '+g.t+' '+t,'',sq(t,ic||n,'#3b6fe8')+`<span class="n">${esc(n)}</span>`)}</li>`})).join('')}</ul>`;
-document.getElementById('docsW').innerHTML=dl1(by('doc'),'work');
+const dl1=(gs,k,c='#3b6fe8')=>`<ul class="dl">${gs.flatMap(g=>g.l.map(([n,u,ic])=>{const t=kind(u);return `<li class="it" data-k="${k}">${A(u,n,'문서 '+g.t+' '+t,'',sq(t,ic||n,c)+`<span class="n">${esc(n)}</span>`)}</li>`})).join('')}</ul>`;
+document.getElementById('docsW').innerHTML=dl1(by('doc'),'work','#0f9488');
 document.getElementById('expW').innerHTML=dl1(by('exp'),'work');
 document.getElementById('utilW').innerHTML=dl1(by('util'),'work');
 document.getElementById('sideW').innerHTML=dl1(by('side'),'work');
