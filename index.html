@@ -31,7 +31,10 @@ nav a:hover{background:rgba(255,255,255,.06)}
 nav a[aria-current]{background:#fff;color:#2f5fd6;font-weight:700}
 nav a[aria-current] svg{color:#2f5fd6}
 nav a:focus-visible{outline:2px solid #5b8cff;outline-offset:1px}
-.sfoot{margin-top:auto;padding:0 8px;font-size:13px;color:#8792a6}
+.sfoot{margin-top:auto;padding:0 12px;font-size:13px;color:#8792a6}
+.sfoot a{display:inline-block;padding:4px 0}
+.sfoot a:hover{color:#fff}
+.sfoot a:focus-visible{outline:2px solid #5b8cff;outline-offset:2px}
 .main{display:flex;flex-direction:column;min-width:0}
 .bar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:14px 22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -39,6 +42,9 @@ h1{margin:0;font:700 20px/1.2 "Noto Sans KR",sans-serif}
 .when{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);white-space:nowrap}
 .when b{font:700 15px/1 "Inter Tight",sans-serif;color:#2f5fd6;background:light-dark(#e8efff,#1d2a4a);border-radius:99px;padding:6px 10px;font-variant-numeric:tabular-nums}
 .content{padding:18px 22px 48px;max-width:1280px;width:100%}
+.foot{display:none;margin-top:auto;padding:0 22px 22px;font-size:13px;color:var(--mute)}
+.foot a{display:inline-block;padding:4px 0}
+.foot a:hover{color:#2f5fd6}
 .view{display:none}
 .view.on{display:block}
 .band{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(90deg,#3a72e6,#4b8cf2);border-radius:16px 16px 0 0;padding:10px 14px 0;color:#fff}
@@ -126,7 +132,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ex a:hover{color:#2f5fd6}
 .ex small{display:block;color:var(--mute);font-size:13px}
 @media(max-width:1100px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.docs{position:static}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:8px 12px}.sfoot{display:none}.feat,.stats{grid-template-columns:minmax(0,1fr)}.bar{padding:12px 16px}.content{padding:16px 16px 40px}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:8px 12px}.sfoot{display:none}.feat,.stats{grid-template-columns:minmax(0,1fr)}.bar{padding:12px 16px}.content{padding:16px 16px 40px}.foot{display:block;padding:0 16px 18px}}
 @media(max-width:700px){.ppl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tiles,#media .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{gap:9px;padding:9px}.tabs button{padding:9px 14px 11px}.tline li{grid-template-columns:minmax(0,1fr);gap:2px}.yr.rep{display:none}.when span{display:none}}
 @media(prefers-reduced-motion:no-preference){.tl,.dl a,nav a{transition:background .12s,border-color .12s}}
@@ -140,6 +146,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>참고</a>
       <a href="#people" data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 사람</a>
     </nav>
+    <div class="sfoot"><a href="me.html">Sogwon Choe</a></div>
   </aside>
   <main class="main">
     <div class="bar"><h1 id="h1" class="sr">시작</h1><div class="when"><span id="today"></span><b id="clock">--:--</b></div></div>
@@ -217,6 +224,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
         </div>
       </div>
     </div>
+    <footer class="foot"><a href="me.html">Sogwon Choe</a></footer>
   </main>
 </div>
 <script>
@@ -232,7 +240,7 @@ const G=[
  {s:'exp',t:'경비 시스템',c:'#8b4fd8',w:0,l:[['삼성카드','https://www.samsungcard.com/personal/main/UHPPCO0101M0.jsp','S'],['컴투스플랫폼','https://em.com2us.com/','P'],['컴투스홀딩스','https://ch-em.com2us.com/','H']]},
  {s:'side',t:'기타',c:'',w:0,l:[['Keychron launcher','https://launcher.keychron.com/#/keymap'],['서버 시간','https://time.navyism.com/']]},
  {s:'util',t:'유틸리티',c:'',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/']]},
- {s:'work',t:'영어 학습',c:'#2e9e4f',w:0,l:[['Wall Street English','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
+ {s:'work',t:'영어 학습',c:'#2e9e4f',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
  {s:'work',t:'소셜 포스팅',c:'#2e9e4f',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
  {s:'life',t:'AI & 개발',c:'#4057d6',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/']]},
  {s:'life',t:'Google Drive',c:'#ee7d16',w:0,l:[['내 드라이브','https://drive.google.com/drive/u/2/my-drive'],['개인 노트','https://drive.google.com/drive/u/2/folders/1TwAJdQrdFSYfZwMdahpiDjCNO9FbOVDc'],['하드락골프클럽','https://drive.google.com/drive/u/2/folders/1GdFGUMBZb8B_tTpQ7XEWHPDEExxpOCHw']]},
