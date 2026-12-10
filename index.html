@@ -109,16 +109,17 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .dl .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:500}
 .tag{flex:none;font-size:13px;line-height:1;color:var(--mute);background:var(--tile);border:1px solid var(--line);border-radius:99px;padding:4px 8px}
 .hide{display:none!important}
-.ppl{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.p{display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:16px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.av{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 15px/1 "Inter Tight",sans-serif}
-.p h2{margin:2px 0 4px;font:700 15px/1.3 "Inter Tight","Noto Sans KR",sans-serif}
+.ppl{display:grid;gap:0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.p{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:9px 2px;border-top:1px solid var(--line)}
+.p>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 12px}
+.av{width:28px;height:28px;margin-top:2px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff;font:700 13px/1 "Inter Tight",sans-serif}
+.p h2{margin:0;font:700 15px/1.4 "Inter Tight","Noto Sans KR",sans-serif}
 .p h2 a:hover{color:#2f5fd6}
 .p h2 span{margin-left:6px;font:500 13px/1 "Inter Tight",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .known{margin:0 0 8px;color:var(--mute);font-size:14px}
-.bio{margin:0 0 10px;font-size:15px}
+.bio{flex:0 0 100%;margin:0;font-size:14px}
 .bio a,.chips a{color:var(--lk);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-.chips{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:13px}
 .stats{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
 .stats .card{display:flex;flex-direction:column;gap:4px}
 .stats span{font-size:13px;color:var(--mute)}
@@ -145,7 +146,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <nav aria-label="페이지">
       <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</a>
       <a href="#ref" data-v="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>참고</a>
-      <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 사람</a>
+      <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 위인</a>
     </nav>
     <div class="sfoot"><a href="me.html">Sogwon Choe</a></div>
   </aside>
@@ -178,7 +179,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
       <div class="view" id="v-life">
         <div class="stack">
           <section aria-label="뮤지엄"><h2 class="vt">뮤지엄</h2><div class="card"><ul class="tline" id="museum"></ul></div></section>
-          <section aria-label="사람"><h2 class="vt">사람</h2>
+          <section aria-label="위인"><h2 class="vt">위인</h2>
             <div class="ppl" id="people">
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">AL</span>
@@ -205,10 +206,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
                 <span class="av" aria-hidden="true">AT</span>
                 <div>
                   <h2><a class="go n2" href="https://turingarchive.kings.cam.ac.uk/" target="_blank" rel="noopener">Alan Turing</a> <span>1912–1954</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Turing_machine" target="_blank" rel="noopener">튜링 기계</a>로 계산 이론을 세우고 튜링 테스트를 제안한 수학자입니다.</p>
                   <div class="chips">
                     <a href="https://www.turing.org.uk/" target="_blank" rel="noopener">turing.org.uk</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Turing_machine" target="_blank" rel="noopener">튜링 기계</a>로 계산 이론을 세우고 튜링 테스트를 제안한 수학자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
@@ -222,10 +223,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
                 <span class="av" aria-hidden="true">CS</span>
                 <div>
                   <h2><a class="go n2" href="https://www.nokia.com/bell-labs/claude-shannon/" target="_blank" rel="noopener">Claude Shannon</a> <span>1916–2001</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Information_theory" target="_blank" rel="noopener">정보 이론</a>을 만들고 비트 개념을 정립한 수학자입니다.</p>
                   <div class="chips">
                     <a href="https://www.itsoc.org/about/shannon" target="_blank" rel="noopener">IEEE 정보이론학회</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Information_theory" target="_blank" rel="noopener">정보 이론</a>을 만들고 비트 개념을 정립한 수학자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
@@ -260,45 +261,45 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
                 <span class="av" aria-hidden="true">AH</span>
                 <div>
                   <h2><a class="go n2" href="https://github.com/ahejlsberg" target="_blank" rel="noopener">Anders Hejlsberg</a> <span>1960–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Turbo_Pascal" target="_blank" rel="noopener">Turbo Pascal</a>을 만들고 <a href="https://en.wikipedia.org/wiki/C_Sharp_%28programming_language%29" target="_blank" rel="noopener">C#</a>, <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener">TypeScript</a>의 설계를 이끈 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://x.com/ahejlsberg" target="_blank" rel="noopener">@ahejlsberg</a>
                     <a href="https://en.wikipedia.org/wiki/Anders_Hejlsberg" target="_blank" rel="noopener">Wikipedia</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Turbo_Pascal" target="_blank" rel="noopener">Turbo Pascal</a>을 만들고 <a href="https://en.wikipedia.org/wiki/C_Sharp_%28programming_language%29" target="_blank" rel="noopener">C#</a>, <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener">TypeScript</a>의 설계를 이끈 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">BS</span>
                 <div>
                   <h2><a class="go n2" href="https://www.stroustrup.com/" target="_blank" rel="noopener">Bjarne Stroustrup</a> <span>1950–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/C%2B%2B" target="_blank" rel="noopener">C++</a> 언어를 만든 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://www.stroustrup.com/bio.html" target="_blank" rel="noopener">약력</a>
                     <a href="https://www.stroustrup.com/books.html" target="_blank" rel="noopener">저서</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/C%2B%2B" target="_blank" rel="noopener">C++</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">GH</span>
                 <div>
                   <h2><a class="go n2" href="https://www.cs.toronto.edu/~hinton/" target="_blank" rel="noopener">Geoffrey Hinton</a> <span>1947–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Backpropagation" target="_blank" rel="noopener">역전파</a>와 딥러닝 연구를 이끈 과학자로, 2024년 노벨 물리학상을 받았습니다.</p>
                   <div class="chips">
                     <a href="https://x.com/geoffreyhinton" target="_blank" rel="noopener">@geoffreyhinton</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/Backpropagation" target="_blank" rel="noopener">역전파</a>와 딥러닝 연구를 이끈 과학자로, 2024년 노벨 물리학상을 받았습니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">GR</span>
                 <div>
                   <h2><a class="go n2" href="https://gvanrossum.github.io/" target="_blank" rel="noopener">Guido van Rossum</a> <span>1956–</span></h2>
-                  <p class="bio"><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> 언어를 만든 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://gvanrossum.github.io/bio.html" target="_blank" rel="noopener">약력</a>
                     <a href="https://legacy.python.org/doc/essays/" target="_blank" rel="noopener">에세이</a>
                     <a href="https://neopythonic.blogspot.com/" target="_blank" rel="noopener">블로그</a>
                     <a href="https://x.com/gvanrossum" target="_blank" rel="noopener">@gvanrossum</a>
                   </div>
+                  <p class="bio"><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
@@ -312,52 +313,52 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
                 <span class="av" aria-hidden="true">RL</span>
                 <div>
                   <h2><a class="go n2" href="https://toys.lerdorf.com/" target="_blank" rel="noopener">Rasmus Lerdorf</a> <span>1968–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/PHP" target="_blank" rel="noopener">PHP</a> 언어를 처음 만든 개발자입니다.</p>
                   <div class="chips"><a href="https://x.com/rasmus" target="_blank" rel="noopener">@rasmus</a></div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/PHP" target="_blank" rel="noopener">PHP</a> 언어를 처음 만든 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">BE</span>
                 <div>
                   <h2><a class="go n2" href="https://brendaneich.com/" target="_blank" rel="noopener">Brendan Eich</a> <span>1961–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">JavaScript</a> 언어를 만들고 Mozilla와 <a href="https://brave.com/" target="_blank" rel="noopener">Brave</a>를 공동 창업한 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://x.com/BrendanEich" target="_blank" rel="noopener">@BrendanEich</a>
                     <a href="https://github.com/BrendanEich" target="_blank" rel="noopener">GitHub</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">JavaScript</a> 언어를 만들고 Mozilla와 <a href="https://brave.com/" target="_blank" rel="noopener">Brave</a>를 공동 창업한 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">YM</span>
                 <div>
                   <h2><a class="go n2" href="https://matz.rubyist.net/" target="_blank" rel="noopener">Yukihiro Matsumoto</a> <span>1965–</span></h2>
-                  <p class="bio"><a href="https://www.ruby-lang.org/ko/" target="_blank" rel="noopener">Ruby</a> 언어를 만든 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://x.com/yukihiro_matz" target="_blank" rel="noopener">@yukihiro_matz</a>
                     <a href="https://github.com/matz" target="_blank" rel="noopener">GitHub</a>
                   </div>
+                  <p class="bio"><a href="https://www.ruby-lang.org/ko/" target="_blank" rel="noopener">Ruby</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">CL</span>
                 <div>
                   <h2><a class="go n2" href="https://nondot.org/sabre/" target="_blank" rel="noopener">Chris Lattner</a> <span>1978–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/LLVM" target="_blank" rel="noopener">LLVM</a>, <a href="https://en.wikipedia.org/wiki/Clang" target="_blank" rel="noopener">Clang</a>, MLIR, <a href="https://en.wikipedia.org/wiki/Swift_%28programming_language%29" target="_blank" rel="noopener">Swift</a>를 만든 개발자입니다.</p>
                   <div class="chips">
                     <a href="https://x.com/clattner_llvm" target="_blank" rel="noopener">@clattner_llvm</a>
                     <a href="https://github.com/lattner" target="_blank" rel="noopener">GitHub</a>
                     <a href="https://www.linkedin.com/in/chris-lattner-5664498a/" target="_blank" rel="noopener">LinkedIn</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/LLVM" target="_blank" rel="noopener">LLVM</a>, <a href="https://en.wikipedia.org/wiki/Clang" target="_blank" rel="noopener">Clang</a>, MLIR, <a href="https://en.wikipedia.org/wiki/Swift_%28programming_language%29" target="_blank" rel="noopener">Swift</a>를 만든 개발자입니다.</p>
                 </div>
               </article>
               <article class="p it" style="--c:#3b6fe8">
                 <span class="av" aria-hidden="true">FL</span>
                 <div>
                   <h2><a class="go n2" href="https://profiles.stanford.edu/fei-fei-li" target="_blank" rel="noopener">Fei-Fei Li</a> <span>1976–</span></h2>
-                  <p class="bio"><a href="https://en.wikipedia.org/wiki/ImageNet" target="_blank" rel="noopener">ImageNet</a>을 만들어 딥러닝 붐을 이끈 과학자입니다.</p>
                   <div class="chips">
                     <a href="https://x.com/drfeifei" target="_blank" rel="noopener">@drfeifei</a>
                   </div>
+                  <p class="bio"><a href="https://en.wikipedia.org/wiki/ImageNet" target="_blank" rel="noopener">ImageNet</a>을 만들어 딥러닝 붐을 이끈 과학자입니다.</p>
                 </div>
               </article>
             </div>
@@ -370,7 +371,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </div>
 <script>
 {
-const V={home:'시작',ref:'참고',life:'뮤지엄 & 사람'};
+const V={home:'시작',ref:'참고',life:'뮤지엄 & 위인'};
 const G=[
  {s:'work',t:'영업 & 기술지원',c:'',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
  {s:'work',t:'연락 & 약속',c:'#4285f4',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
