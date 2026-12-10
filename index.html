@@ -61,8 +61,8 @@ h1{margin:0;font:700 20px/1.2 "Noto Sans KR",sans-serif}
 .binfo{font-size:13px;padding-bottom:12px;color:#e6eeff}
 .binfo b{font:700 15px "Inter Tight",sans-serif;color:#fff}
 .stage{padding-top:0}
-#v-work .stage,#v-life .stage{padding-top:0}
-#v-life .stage{display:grid;gap:18px}
+#v-home .stage,#v-ref .stage{padding-top:0}
+#v-ref .stage{display:grid;gap:18px}
 .feat{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 1px 2px rgba(20,30,60,.04)}
 .fc{position:relative}
@@ -79,8 +79,8 @@ h1{margin:0;font:700 20px/1.2 "Noto Sans KR",sans-serif}
 .fl a:hover{background:color-mix(in srgb,var(--t) 20%,var(--card))}
 .cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
 .stack{display:grid;gap:18px}
-#v-people .stack{gap:28px;align-items:start}
-@media(min-width:1101px){#v-people .stack{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#v-people .ppl{grid-template-columns:minmax(0,1fr)}}
+#v-life .stack{gap:28px;align-items:start}
+@media(min-width:1101px){#v-life .stack{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#v-life .ppl{grid-template-columns:minmax(0,1fr)}}
 .vt{margin:0 0 12px;font:700 15px/1.3 "Noto Sans KR",sans-serif}
 .ch{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
 .ch h2{margin:0;font:700 15px/1.2 "Noto Sans KR",sans-serif}
@@ -142,9 +142,9 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 <div class="app">
   <aside class="side">
     <nav aria-label="페이지">
-      <a href="#work" data-v="work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</a>
-      <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>참고</a>
-      <a href="#people" data-v="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 사람</a>
+      <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</a>
+      <a href="#ref" data-v="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>참고</a>
+      <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 사람</a>
     </nav>
     <div class="sfoot"><a href="me.html">Sogwon Choe</a></div>
   </aside>
@@ -152,7 +152,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <div class="bar"><h1 id="h1" class="sr">시작</h1><div class="when"><span id="today"></span><b id="clock">--:--</b></div></div>
     <div class="content">
 
-      <div class="view" id="v-work">
+      <div class="view" id="v-home">
         <div class="stage">
           <div class="feat" id="feat"></div>
           <div class="cols">
@@ -162,7 +162,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
         </div>
       </div>
 
-      <div class="view" id="v-life">
+      <div class="view" id="v-ref">
         <div class="stage">
           <div class="cols">
             <div class="stack">
@@ -174,7 +174,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
         </div>
       </div>
 
-      <div class="view" id="v-people">
+      <div class="view" id="v-life">
         <div class="stack">
           <section aria-label="뮤지엄"><h2 class="vt">뮤지엄</h2><div class="card"><ul class="tline" id="museum"></ul></div></section>
           <section aria-label="사람"><h2 class="vt">사람</h2>
@@ -229,7 +229,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </div>
 <script>
 {
-const V={work:'시작',life:'참고',people:'뮤지엄 & 사람'};
+const V={home:'시작',ref:'참고',life:'뮤지엄 & 사람'};
 const G=[
  {s:'work',t:'영업 & 기술지원',c:'',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
  {s:'work',t:'연락 & 약속',c:'#4285f4',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
@@ -322,9 +322,9 @@ document.getElementById('museum').innerHTML=M.map(([y,t,u],i)=>{const r=i&&M[i-1
 function src(u){return /blog\.naver/.test(u)?'네이버 블로그':/tistory/.test(u)?'티스토리':/brunch/.test(u)?'브런치':/khan\.co\.kr/.test(u)?'경향신문':/gncmedia/.test(u)?'지엔씨미디어':/daljin/.test(u)?'달진닷컴':new URL(u).hostname}
 const yrs=M.map(m=>+m[0].slice(0,4));
 const h1=document.getElementById('h1');
-let cur='work';
+let cur='home';
 const show=()=>{
-  const h0=location.hash.slice(1),h=h0==='media'?'life':h0==='museum'?'people':h0;cur=V[h]?h:'work';
+  const h0=location.hash.slice(1),h={work:'home',media:'ref',people:'life',museum:'life'}[h0]||h0;cur=V[h]?h:'home';
   document.querySelectorAll('.view').forEach(d=>d.classList.toggle('on',d.id==='v-'+cur));
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===cur));
   h1.textContent=V[cur];document.title='정거장 - '+V[cur];
