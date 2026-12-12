@@ -159,7 +159,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
           <div class="feat" id="feat"></div>
           <div class="cols">
             <section class="card sec"><div id="work"></div></section>
-            <aside class="card sec docs" aria-label="문서와 경비 시스템"><div class="sub"><div class="ch"><h2>문서</h2></div><div id="docsW"></div></div><div class="sub"><div class="ch"><h2>경비 시스템</h2></div><div id="expW"></div></div><div class="sub"><div class="ch"><h2>유틸리티</h2></div><div id="utilW"></div></div></aside>
+            <aside class="card sec docs" aria-label="문서와 경비 시스템"><div class="sub"><div class="ch"><h2>Claude 시트</h2></div><div id="clW"></div></div><div class="sub"><div class="ch"><h2>경비 시스템</h2></div><div id="expW"></div></div><div class="sub"><div class="ch"><h2>유틸리티</h2></div><div id="utilW"></div></div></aside>
           </div>
         </div>
       </div>
@@ -384,10 +384,10 @@ const G=[
  {s:'util',t:'유틸리티',c:'',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/']]},
  {s:'work',t:'영어 학습',c:'#2e9e4f',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
  {s:'work',t:'소셜 포스팅',c:'#2e9e4f',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
- {s:'life',t:'AI & 개발',c:'#4057d6',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/']]},
+ {s:'life',t:'AI & 개발',c:'#4057d6',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/'],['Myna','myna/']]},
  {s:'life',t:'Google Drive',c:'#ee7d16',w:0,l:[['내 드라이브','https://drive.google.com/drive/u/2/my-drive'],['개인 노트','https://drive.google.com/drive/u/2/folders/1TwAJdQrdFSYfZwMdahpiDjCNO9FbOVDc'],['하드락골프클럽','https://drive.google.com/drive/u/2/folders/1GdFGUMBZb8B_tTpQ7XEWHPDEExxpOCHw']]},
  {s:'ref',t:'업무 참고',c:'#d8406f',w:0,l:[['Product Hunt','https://www.producthunt.com/'],['위시켓','https://www.wishket.com/'],['Supabase','https://supabase.com/'],['Firebase','https://firebase.google.com/'],['Appwrite','https://appwrite.io/'],['Convex','https://www.convex.dev/'],['Neon','https://neon.com/'],['Vercel','https://vercel.com/']]},
- {s:'doc',t:'문서',c:'',w:0,l:[['입퇴사자 명단','https://docs.google.com/spreadsheets/d/1fREHWML42P7ICXOcf80JGOR2E5jwZ65x_n-D_Ipy3V4/edit?gid=0#gid=0'],['인사명령 신청서','https://docs.google.com/spreadsheets/d/1BrcznodN8TyTUlz5PFai-gCLsUx99CJl1bxRmClSzLg/edit'],['익명 건의함 응답','https://docs.google.com/spreadsheets/d/1KJMmLmcbPf4bG1l8BxPF4y-lRguHHdK9_rLlEL-Hpl4/edit#gid=1969957585'],['나의 경조사 내역','https://docs.google.com/spreadsheets/d/156JWFpO0IJtVZYC8AZvA4ZosDWxu1OnfsFuEVA4qb7M/edit#gid=415965723'],['개인 경비 청구 내역','https://docs.google.com/spreadsheets/u/2/d/1kMfQemHS1Wt8qwlRgoZbA_m_fV50GAzTx6vW-Jpfvb8/edit?gid=0#gid=0'],['골프 라운드','https://docs.google.com/spreadsheets/d/1xvwkSluf6xdVh1vDwacvZW69O1PeoTtaWUvdbhDglDI/edit?gid=1132972375#gid=1132972375'],['가계부','https://docs.google.com/spreadsheets/d/1jio7FFkQgr08dkD9cU2AcKu-EYHSE9cW3u9tmH8IhTA/edit?gid=809448352#gid=809448352'],['경조사 지원금 신청 양식','https://docs.google.com/forms/d/e/1FAIpQLScw5FD8oK64LYVH4Acvs4N1YYvQAtFjwGE_y__qXgIFaEgLCA/viewform']]},
+ {s:'cl',t:'Claude 시트',c:'',w:0,l:[['입퇴사자','https://claude.ai/artifact/HShRFXF4oXoqqJ146R1ptf','시트'],['명절 선물','https://claude.ai/artifact/FLaGwFkd69zCxHBUwq9F2z','시트'],['부의금 & 화환','https://claude.ai/artifact/TyBnufE4CFnPdDxGWGPuVc','시트'],['선물 교환','https://claude.ai/artifact/3cwx1xiCfkWj5esXoSadQP','시트']]},
  {s:'media',t:'뉴스',c:'#3b6fe8',l:[['Google 뉴스','https://news.google.com/topstories?hl=ko&gl=KR&ceid=KR:ko'],['네이버 뉴스','https://news.naver.com/'],['다음 뉴스','https://news.daum.net/'],['연합뉴스','https://www.yna.co.kr/'],['경향신문','https://www.khan.co.kr/'],['네이버 스포츠','https://sports.news.naver.com/']]},
  {s:'media',t:'테크',c:'#0f8a7e',l:[['Tech URLs','https://techurls.com/'],['GeekNews','https://news.hada.io/'],['ZDNET Korea','https://zdnet.co.kr/'],['전자신문','https://www.etnews.com/'],['블로터','https://www.bloter.net/'],['디지털타임스','https://www.dt.co.kr/']]},
  {s:'media',t:'게임',c:'#d4493a',l:[['게임메카','https://www.gamemeca.com/'],['게임톡','https://www.gametoc.co.kr/'],['디스이즈게임','https://www.thisisgame.com/'],['루리웹','https://bbs.ruliweb.com/'],['인벤','https://www.inven.co.kr/'],['GI.biz','https://www.gamesindustry.biz/']]},
@@ -449,8 +449,8 @@ document.getElementById('work').innerHTML=by('work').map(g=>tiles(g,'work')).joi
 document.getElementById('life').innerHTML=by('life').map(g=>tiles(g,'life')).join('');
 const DK=['work','work','life'];
 const dl=(g,gi)=>`<div class="sub grp"><h3>${esc(g.t)}</h3><ul class="dl">${g.l.map(([n,u])=>{const k=kind(u),c='#3b6fe8';return `<li class="it" data-k="${DK[gi]}">${A(u,n,'문서 '+g.t+' '+k,'',sq(k,n,c)+`<span class="n">${esc(n)}</span>`)}</li>`}).join('')}</ul></div>`;
-const dl1=(gs,k,c='#3b6fe8')=>`<ul class="dl">${gs.flatMap(g=>g.l.map(([n,u,ic])=>{const t=kind(u);return `<li class="it" data-k="${k}">${A(u,n,'문서 '+g.t+' '+t,'',sq(t,ic||n,c)+`<span class="n">${esc(n)}</span>`)}</li>`})).join('')}</ul>`;
-document.getElementById('docsW').innerHTML=dl1(by('doc'),'work','#0f9488');
+const dl1=(gs,k,c='#3b6fe8')=>`<ul class="dl">${gs.flatMap(g=>g.l.map(([n,u,ic])=>{const t=P[ic]?ic:kind(u);return `<li class="it" data-k="${k}">${A(u,n,'문서 '+g.t+' '+t,'',sq(t,ic||n,c)+`<span class="n">${esc(n)}</span>`)}</li>`})).join('')}</ul>`;
+document.getElementById('clW').innerHTML=dl1(by('cl'),'work','#d97757');
 document.getElementById('expW').innerHTML=dl1(by('exp'),'work');
 document.getElementById('utilW').innerHTML=dl1(by('util'),'work');
 document.getElementById('sideW').innerHTML=dl1(by('side'),'work');

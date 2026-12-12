@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Myna — LLM interpreter 언어</title>
+<meta name="description" content="Myna는 LLM 호출을 문법 안에 넣은 인터프리터 언어입니다. 프롬프트와 받을 유형만 적으면 결과가 유형이 정해진 값으로 돌아옵니다.">
+<meta property="og:title" content="Myna — LLM interpreter 언어">
+<meta property="og:description" content="코드 한 줄 사이에서 Claude를 부르는 언어">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F4EE;word-break:keep-all;overflow-wrap:break-word}
+a{color:#1B1B18}a:hover{color:#6B5A00}
+pre{margin:0;white-space:pre-wrap;word-break:break-word}
+</style>
+</head>
+<body>
+<div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B1B18; background: #F6F4EE; min-height: 100vh">
+
+<header style="max-width: 1180px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #F2B705; box-shadow: 0 0 0 4px #1B1B18"></span>Myna
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
+<a href="#llm" style="text-decoration: none">인라인 LLM</a>
+<a href="#types" style="text-decoration: none">유형</a>
+<a href="#perf" style="text-decoration: none">성능</a>
+<a href="#start" style="text-decoration: none">시작하기</a>
+<a href="https://github.com/sogwon/myna" style="text-decoration: none; font-weight: 700">GitHub</a>
+</nav>
+</header>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0">
+<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5C5A52">LLM INTERPRETER · v0.3</p>
+<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">코드 한 줄 사이에서<br>Claude를 부르는 언어</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.7; color: #3D3B35; max-width: 520px">Myna는 LLM 호출을 문법 안에 넣은 인터프리터 언어입니다. 프롬프트와 받을 유형만 적으면, 결과가 숫자·문자열·리스트·맵으로 돌아와 바로 계산에 쓰입니다.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+<a href="https://github.com/sogwon/myna" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1B1B18; color: #F6F4EE; text-decoration: none; font-weight: 700">GitHub에서 보기</a>
+<a href="https://claude.ai/artifact/SZbRicDsJ91K5VaqumZy1F" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid #1B1B18; text-decoration: none; font-weight: 700">언어 매뉴얼</a>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<div style="display: flex; gap: 8px; margin-bottom: 18px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span></div>
+<pre><span style="color: #9C9888"># 받을 유형을 정하면 진짜 값이 돌아온다</span>
+<span style="color: #F2B705">let</span> 합 = claude("1부터 100까지 3의 배수의 합은?", "int")
+<span style="color: #F2B705">print</span> 합 + 1
+
+<span style="color: #9C9888"># 본문 대신 Claude가 채우는 함수</span>
+<span style="color: #F2B705">fn</span> 감정(리뷰: string)
+  -&gt; "긍정"|"부정"|"중립" <span style="color: #F2B705">by claude</span>
+
+<span style="color: #F2B705">if</span> 감정("배송은 느렸지만 품질은 최고") == "긍정" {
+  <span style="color: #F2B705">print</span> "좋은 리뷰"
+}</pre>
+</div>
+</section>
+
+<section id="llm" style="background: #ECE8DC; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">LLM을 함수처럼, 결과는 유형대로</h2>
+<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">Myna는 Claude Code를 헤드리스로 실행하고, 적어 둔 유형을 JSON Schema로 바꿔 함께 보냅니다. 돌아온 값은 한 번 더 유형 검사를 거칩니다.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">claude(프롬프트, 유형, 옵션)</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">어디서든 부르는 내장 함수. 옵션으로 모델, 작업 폴더, 허용 도구, 긴 입력 데이터를 정합니다.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">fn … -&gt; T by claude</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">시그니처만 쓰면 함수 본문을 Claude가 맡습니다. 매개변수 이름과 설명이 곧 프롬프트가 됩니다.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">[{시간: "string", …}]</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">리스트와 맵 같은 구조화된 결과도 그대로 받아 for 문으로 돌립니다. 셸을 거치지 않아 프롬프트도 안전합니다.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="types" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">유형은 원할 때만</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35">평소엔 동적 언어처럼 쓰고, 유형을 적은 변수와 함수만 실행 중에 검사합니다. 같은 유형 표기가 Claude에게 넘기는 스키마가 됩니다.</p>
+<p style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #5C5A52">int · number · string · bool · any<br>[T] · {키: T} · "a"|"b" · T?</p>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<pre><span style="color: #F2B705">let</span> 나이: int = 29
+<span style="color: #F2B705">let</span> 상태: "대기"|"진행"|"완료" = "대기"
+
+<span style="color: #F2B705">fn</span> 요약(글: string)
+  -&gt; {제목: string, 핵심: [string]}
+  <span style="color: #F2B705">by claude</span> "세 줄 이내 핵심으로 요약"
+
+<span style="color: #F2B705">let</span> r = 요약(기사)
+<span style="color: #F2B705">print</span> r.제목, len(r.핵심)</pre>
+</div>
+</section>
+
+<section id="perf" style="background: #1B1B18; color: #EDEAE0; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">작고, 빠르다</h2>
+<p style="margin: 16px 0 40px; font-size: 18px; line-height: 1.7; color: #C9C5B8; max-width: 680px">C 파일 하나, 약 3천 줄. 바이트코드 컴파일러와 computed goto VM, 마크-스윕 GC를 갖췄고 외부 라이브러리 없이 빌드됩니다.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="text-align: left; color: #C9C5B8; font-size: 14px"><th style="padding: 12px 0; font-weight: 500">벤치마크</th><th style="padding: 12px 0; font-weight: 500">Myna</th><th style="padding: 12px 0; font-weight: 500">Python 3.13</th></tr></thead>
+<tbody style="font-family: 'JetBrains Mono', monospace">
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">fib(32)</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.10초</td><td style="padding: 14px 0">0.20초</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">for 루프 3천만 회</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.78초</td><td style="padding: 14px 0">1.69초</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">while 루프 2천만 회</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.58초</td><td style="padding: 14px 0">0.82초</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">리스트 3백만</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.15초</td><td style="padding: 14px 0">0.37초</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">맵 50만</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.08초</td><td style="padding: 14px 0">0.13초</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="start" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">시작하기</h2>
+<p style="margin: 16px 0 32px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">C 컴파일러만 있으면 됩니다. Claude 기능은 Claude Code가 설치되고 로그인된 환경에서 동작합니다.</p>
+<div style="background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
+<pre><span style="color: #9C9888">$</span> git clone https://github.com/sogwon/myna
+<span style="color: #9C9888">$</span> cc -O2 -o myna myna.c -lm
+<span style="color: #9C9888">$</span> ./myna examples/demo.myn</pre>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #D8D3C4; padding: 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5C5A52">
+<span>Myna v0.3 · 실험 단계 프로토타입</span>
+<span>바이트코드 인터프리터 · C 구현</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
