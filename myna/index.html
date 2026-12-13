@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myna — LLM interpreter 언어</title>
-<meta name="description" content="Myna는 AI 에이전트 호출을 문법 안에 넣은 인터프리터 언어입니다. ask와 프롬프트 블록으로 묻고, 결과를 유형이 정해진 값으로 받습니다.">
-<meta property="og:title" content="Myna — LLM interpreter 언어">
-<meta property="og:description" content="코드 한 줄 사이에서 AI 에이전트를 부르는 언어">
+<title data-i18n="title">Myna — an LLM interpreter language</title>
+<meta name="description" content="Myna is an interpreted language with AI agent calls built into its syntax. Ask with ask and a prompt block, and get the result back as a typed value.">
+<meta property="og:title" content="Myna — an LLM interpreter language">
+<meta property="og:description" content="A language that calls AI agents between lines of code">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,132 @@
 <style>
 html{scroll-behavior:smooth}
 body{margin:0;background:#F6F4EE;word-break:keep-all;overflow-wrap:break-word}
+html:lang(ja) body,html:lang(zh) body,html:lang(th) body{word-break:normal}
+html.i18n-wait body{visibility:hidden}
 a{color:#1B1B18}a:hover{color:#6B5A00}
 pre{margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:none}
+code{font-family:'JetBrains Mono',monospace;font-size:0.9em}
+.k{color:#F2B705}.c{color:#9C9888}
+.ltr{direction:ltr;text-align:left}
+[data-t],bdi{unicode-bidi:isolate}
+html[dir=rtl] .code-title{text-align:right}
+[data-i18n="docs_note"]:empty{display:none}
+#lang{font:inherit;font-size:14px;color:#1B1B18;background:transparent;border:1.5px solid #1B1B18;border-radius:8px;padding:6px 8px;max-width:11em;cursor:pointer}
+#lang:focus-visible{outline:2px solid #F2B705;outline-offset:2px}
 </style>
+<script>
+/* 다국어: 문구는 i18n/<언어>.json 에 있다. 이 파일의 영어 문구는 i18n/en.json 과 같은 내용이다.
+   언어 고르기: ?lang= → 전에 고른 언어 → 브라우저 언어 → 영어 */
+(function () {
+  var LANGS = {
+    "en": "English", "ko": "한국어", "ja": "日本語", "zh-CN": "简体中文", "zh-TW": "繁體中文",
+    "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português", "it": "Italiano",
+    "nl": "Nederlands", "sv": "Svenska", "pl": "Polski", "cs": "Čeština", "ro": "Română",
+    "hu": "Magyar", "el": "Ελληνικά", "tr": "Türkçe", "ru": "Русский", "uk": "Українська",
+    "ar": "العربية", "he": "עברית", "fa": "فارسی", "hi": "हिन्दी", "bn": "বাংলা",
+    "id": "Bahasa Indonesia", "ms": "Bahasa Melayu", "fil": "Filipino", "vi": "Tiếng Việt", "th": "ไทย"
+  };
+  var RTL = { ar: 1, he: 1, fa: 1 };
+  var ALIAS = { tl: "fil", iw: "he", "in": "id" };
+  var root = document.documentElement;
+
+  /* 브라우저가 알려 준 언어 표기(예: pt-BR, zh-Hant-HK)를 지원 언어로 맞춘다. 없으면 null */
+  function match(tag) {
+    if (!tag) return null;
+    var parts = String(tag).toLowerCase().split(/[-_]/), base = ALIAS[parts[0]] || parts[0];
+    if (base === "zh") {
+      var hant = parts.indexOf("hant") > 0 || parts.indexOf("tw") > 0 || parts.indexOf("hk") > 0 || parts.indexOf("mo") > 0;
+      return hant ? "zh-TW" : "zh-CN";
+    }
+    return LANGS[base] ? base : null;
+  }
+  function stored() { try { return localStorage.getItem("myna-lang"); } catch (e) { return null; } }
+  function pick() {
+    var q = /[?&]lang=([^&#]+)/.exec(location.search);
+    var chosen = match(q && decodeURIComponent(q[1])) || match(stored());
+    if (chosen) return chosen;
+    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+    for (var i = 0; i < list.length; i++) { var m = match(list[i]); if (m) return m; }
+    return "en";
+  }
+
+  var english = null;                       /* 처음 화면의 영어 문구 */
+  function capture() {
+    if (english) return;
+    english = { meta: {} };
+    each("[data-i18n]", function (el, k) { english[k] = el.innerHTML; });
+    each("[data-t]", function (el, k) { english[k] = el.textContent; });
+    english.unit_s = document.querySelector("[data-sec]").getAttribute("data-unit");
+    english.lang_label = document.getElementById("lang").getAttribute("aria-label");
+    english.meta.desc = meta("description").content;
+    english.meta.og = meta("og:description").content;
+  }
+  function each(sel, fn) {
+    var els = document.querySelectorAll(sel), attr = sel.slice(1, -1);
+    for (var i = 0; i < els.length; i++) fn(els[i], els[i].getAttribute(attr));
+  }
+  function meta(name) { return document.querySelector('meta[name="' + name + '"],meta[property="' + name + '"]'); }
+
+  /* 코드 조각 넣기. 오른쪽에서 왼쪽으로 쓰는 글이 코드의 순서를 뒤집지 않게 한다:
+     문장(주석, 프롬프트, 문자열)은 조각 전체를 한 덩어리로, 문법 표기(agent 이름 = 종류 ...)는 낱말마다 따로 묶는다 */
+  function code(el, text) {
+    el.dir = "auto";
+    var parts = el.classList.contains("code-title") ? text.split(/([\u0590-\u08FF\u200C\uFB1D-\uFEFC]+)/) : [text];
+    if (parts.length === 1) { el.textContent = text; return; }
+    el.dir = "ltr";
+    el.textContent = "";
+    for (var i = 0; i < parts.length; i++) {
+      if (!parts[i]) continue;
+      if (i % 2) { var b = document.createElement("bdi"); b.textContent = parts[i]; el.appendChild(b); }
+      else el.appendChild(document.createTextNode(parts[i]));
+    }
+  }
+
+  function apply(lang, d) {
+    function t(k) { return d && typeof d[k] === "string" ? d[k] : english[k]; }
+    each("[data-i18n]", function (el, k) { el.innerHTML = t(k); });
+    each("[data-t]", function (el, k) { code(el, t(k)); });
+    each("[data-sec]", function (el, v) { el.textContent = t("unit_s").replace("{n}", v); });
+    meta("description").content = d && d.desc || english.meta.desc;
+    meta("og:description").content = d && d.og_desc || english.meta.og;
+    meta("og:title").content = document.title;
+    root.lang = lang;
+    root.dir = RTL[lang] ? "rtl" : "ltr";
+    var sel = document.getElementById("lang");
+    sel.value = lang;
+    sel.setAttribute("aria-label", t("lang_label"));
+    root.classList.remove("i18n-wait");
+  }
+  function show(lang) {
+    capture();
+    if (lang === "en") { apply("en", null); return; }
+    fetch("i18n/" + lang + ".json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { apply(lang, d); })
+      .catch(function () { apply("en", null); });      /* 번역을 못 받으면 영어로 */
+  }
+
+  var first = pick();
+  if (first !== "en") {
+    root.classList.add("i18n-wait");        /* 영어가 잠깐 보였다 바뀌지 않게 */
+    setTimeout(function () { root.classList.remove("i18n-wait"); }, 2000);
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("lang");
+    for (var code in LANGS) {
+      var o = document.createElement("option");
+      o.value = code; o.textContent = LANGS[code]; o.lang = code;
+      sel.appendChild(o);
+    }
+    sel.addEventListener("change", function () {
+      try { localStorage.setItem("myna-lang", sel.value); } catch (e) {}
+      try { history.replaceState(null, "", "?lang=" + sel.value + location.hash); } catch (e) {}
+      show(sel.value);
+    });
+    show(first);
+  });
+})();
+</script>
 </head>
 <body>
 <div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B1B18; background: #F6F4EE; min-height: 100vh">
@@ -25,63 +148,64 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:n
 <div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px">
 <span style="width: 14px; height: 14px; border-radius: 50%; background: #F2B705; box-shadow: 0 0 0 4px #1B1B18"></span>Myna
 </div>
-<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px">
-<a href="#llm" style="text-decoration: none">에이전트</a>
-<a href="#types" style="text-decoration: none">유형</a>
-<a href="#perf" style="text-decoration: none">성능</a>
-<a href="#start" style="text-decoration: none">시작하기</a>
-<a href="guide.html" style="text-decoration: none">가이드</a>
-<a href="grammar.html" style="text-decoration: none">문법 정리</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="#llm" style="text-decoration: none" data-i18n="nav_agents">Agents</a>
+<a href="#types" style="text-decoration: none" data-i18n="nav_types">Types</a>
+<a href="#perf" style="text-decoration: none" data-i18n="nav_perf">Performance</a>
+<a href="#start" style="text-decoration: none" data-i18n="nav_start">Get started</a>
+<a href="guide.html" style="text-decoration: none" data-i18n="nav_guide">Guide</a>
+<a href="grammar.html" style="text-decoration: none" data-i18n="nav_grammar">Reference</a>
 <a href="https://github.com/sogwon/myna" style="text-decoration: none; font-weight: 700">GitHub</a>
+<select id="lang" aria-label="Language"></select>
 </nav>
 </header>
 
 <section style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 440px; min-width: 0">
-<p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5C5A52">LLM INTERPRETER · v1.0</p>
-<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">코드 한 줄 사이에서<br>AI 에이전트를 부르는 언어</h1>
-<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.7; color: #3D3B35; max-width: 520px">Myna는 AI 에이전트 호출을 문법 안에 넣은 인터프리터 언어입니다. <code style="font-family: 'JetBrains Mono', monospace; font-size: 0.9em">ask</code>와 받을 유형만 적으면, 결과가 숫자·문자열·리스트·맵으로 돌아와 바로 계산에 쓰입니다.</p>
+<p class="ltr code-title" style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5C5A52">LLM INTERPRETER · v1.0</p>
+<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em" data-i18n="hero_h1">Call AI agents<br>between lines of code</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.7; color: #3D3B35; max-width: 520px" data-i18n="hero_p">Myna is an interpreted language with AI agent calls built into its syntax. Write <code>ask</code> and the type you want, and the result comes back as a number, string, list, or map, ready to use in the next line.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
-<a href="guide.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1B1B18; color: #F6F4EE; text-decoration: none; font-weight: 700">가이드 읽기</a>
-<a href="https://github.com/sogwon/myna" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid #1B1B18; box-sizing: border-box; color: #1B1B18; text-decoration: none; font-weight: 700">GitHub에서 보기</a>
+<a href="guide.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1B1B18; color: #F6F4EE; text-decoration: none; font-weight: 700" data-i18n="cta_guide">Read the guide</a>
+<a href="https://github.com/sogwon/myna" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid #1B1B18; box-sizing: border-box; color: #1B1B18; text-decoration: none; font-weight: 700" data-i18n="cta_github">View on GitHub</a>
 </div>
 </div>
-<div style="flex: 1 1 460px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<div class="ltr" style="flex: 1 1 460px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
 <div style="display: flex; gap: 8px; margin-bottom: 18px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span></div>
-<pre><span style="color: #F2B705">agent</span> claude
+<pre><span class="k">agent</span> claude
 
-<span style="color: #9C9888"># 받을 유형을 정하면 진짜 값이 돌아온다</span>
-<span style="color: #F2B705">let</span> 합 = <span style="color: #F2B705">ask</span>() -&gt; int <span style="color: #9C9888">/* 1부터 100까지 3의 배수의 합은? */</span>
-<span style="color: #F2B705">print</span>(합 + 1)
+<span class="c"># <span data-t="c_typed">name the type you want and get a real value back</span></span>
+<span class="k">let</span> <span data-t="id_sum">sum</span> = <span class="k">ask</span>() -&gt; int <span class="c">/* <span data-t="p_sum">What is the sum of the multiples of 3 from 1 to 100?</span> */</span>
+<span class="k">print</span>(<span data-t="id_sum">sum</span> + 1)
 
-<span style="color: #9C9888"># 프롬프트 안에 값을 넣고, 답은 정해 둔 글자 중 하나로</span>
-<span style="color: #F2B705">let</span> 리뷰 = "배송은 느렸지만 품질은 최고"
-<span style="color: #F2B705">let</span> 감정 = <span style="color: #F2B705">ask</span>() -&gt; ["긍정", "부정", "중립"] <span style="color: #9C9888">/*
-  이 리뷰의 감정은? ${리뷰}
+<span class="c"># <span data-t="c_prompt">put values in the prompt; the answer is one of the choices</span></span>
+<span class="k">let</span> <span data-t="id_review">review</span> = "<span data-t="s_review">Shipping was slow, but the quality is great</span>"
+<span class="k">let</span> <span data-t="id_mood">mood</span> = <span class="k">ask</span>() -&gt; ["<span data-t="s_pos">positive</span>", "<span data-t="s_neg">negative</span>", "<span data-t="s_neu">neutral</span>"] <span class="c">/*
+  <span data-t="p_mood">What is the sentiment of this review?</span> ${<span data-t="id_review">review</span>}
 */</span>
 
-<span style="color: #F2B705">if</span> 감정 == "긍정" {
-  <span style="color: #F2B705">print</span>("좋은 리뷰")
+<span class="k">if</span> <span data-t="id_mood">mood</span> == "<span data-t="s_pos">positive</span>" {
+  <span class="k">print</span>("<span data-t="s_good">A good review</span>")
 }</pre>
 </div>
 </section>
 
 <section id="llm" style="background: #ECE8DC; padding: 88px 32px">
 <div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">에이전트에게 묻고, 결과는 유형대로</h2>
-<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">Myna는 Claude Code, Codex CLI, Gemini CLI 같은 에이전트를 명령줄로 실행하고, 적어 둔 유형을 JSON Schema로 바꿔 함께 보냅니다. 돌아온 값은 한 번 더 유형 검사를 거칩니다.</p>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="llm_h2">Ask an agent, get the type you asked for</h2>
+<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px" data-i18n="llm_p">Myna runs agents such as Claude Code, Codex CLI, and Gemini CLI from the command line and sends the type you wrote along as a JSON Schema. The value that comes back is type-checked once more.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">agent 이름 = 종류 {옵션}</p>
-<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">쓸 에이전트를 파일 맨 위에 선언합니다. 종류는 claude · codex · gemini · cli, 옵션으로 모델, 작업 폴더, 허용 도구를 정합니다.</p>
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card1_title">agent name = kind {options}</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card1_p">Declare the agents you use at the top of the file. The kind is claude, codex, gemini, or cli; options set the model, working folder, and allowed tools.</p>
 </div>
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">ask(이름) -&gt; 유형 /* 프롬프트 */</p>
-<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">값이 필요한 자리 어디서든 부릅니다. 프롬프트 블록은 여러 줄을 쓸 수 있고, ${식}으로 값을 끼워 넣습니다.</p>
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card2_title">ask(name) -&gt; type /* prompt */</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card2_p">Call it anywhere a value is needed. A prompt block can span several lines, and ${expression} puts a value into it.</p>
 </div>
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
-<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">[{시간: string, 장소: string}]</p>
-<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">리스트와 맵 같은 구조화된 결과도 그대로 받아 for 문으로 돌립니다. 셸을 거치지 않아 프롬프트도 안전합니다.</p>
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card3_title">[{time: string, place: string}]</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card3_p">Structured results such as lists and maps come back as they are, ready for a for loop. No shell is involved, so any prompt text is safe.</p>
 </div>
 </div>
 </div>
@@ -89,40 +213,40 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:n
 
 <section id="types" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 380px; min-width: 0">
-<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">유형은 원할 때만</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35">평소엔 동적 언어처럼 쓰고, 유형을 적은 변수와 함수만 실행 중에 검사합니다. 같은 유형 표기가 AI 에이전트에게 넘기는 스키마가 됩니다.</p>
-<p style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #5C5A52">int · number · string · bool · any · list · map<br>[T] · {키: T} · ["a", "b"] · T?</p>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="types_h2">Types only when you want them</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35" data-i18n="types_p">Write it like a dynamic language most of the time; only the variables and functions you annotate are checked at run time. The same type notation becomes the schema sent to the AI agent.</p>
+<p class="ltr code-title" style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #5C5A52">int · number · string · bool · any · list · map<br>[T] · {<span data-t="w_key">key</span>: T} · ["a", "b"] · T?</p>
 </div>
-<div style="flex: 1 1 480px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
-<pre><span style="color: #F2B705">let</span> 나이: int = 29
-<span style="color: #F2B705">let</span> 상태: ["대기", "진행", "완료"] = "대기"
+<div class="ltr" style="flex: 1 1 480px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<pre><span class="k">let</span> <span data-t="id_age">age</span>: int = 29
+<span class="k">let</span> <span data-t="id_status">status</span>: ["<span data-t="s_wait">waiting</span>", "<span data-t="s_doing">doing</span>", "<span data-t="s_done">done</span>"] = "<span data-t="s_wait">waiting</span>"
 
-<span style="color: #F2B705">fn</span> 요약(글: string)
-  -&gt; {제목: string, 핵심: [string]} {
-  <span style="color: #F2B705">return</span> <span style="color: #F2B705">ask</span>() -&gt; {제목: string, 핵심: [string]} <span style="color: #9C9888">/*
-    세 줄 이내 핵심으로 요약해줘.
-    ${글}
+<span class="k">fn</span> <span data-t="id_summarize">summarize</span>(<span data-t="id_text">text</span>: string)
+  -&gt; {<span data-t="id_title">title</span>: string, <span data-t="id_points">points</span>: [string]} {
+  <span class="k">return</span> <span class="k">ask</span>() -&gt; {<span data-t="id_title">title</span>: string, <span data-t="id_points">points</span>: [string]} <span class="c">/*
+    <span data-t="p_summary">Summarize the key points in three lines or fewer.</span>
+    ${<span data-t="id_text">text</span>}
   */</span>
 }
 
-<span style="color: #F2B705">let</span> r = 요약(기사)
-<span style="color: #F2B705">print</span>(r["제목"], len(r["핵심"]))</pre>
+<span class="k">let</span> r = <span data-t="id_summarize">summarize</span>(<span data-t="id_article">article</span>)
+<span class="k">print</span>(r["<span data-t="id_title">title</span>"], len(r["<span data-t="id_points">points</span>"]))</pre>
 </div>
 </section>
 
 <section id="perf" style="background: #1B1B18; color: #EDEAE0; padding: 88px 32px">
 <div style="max-width: 1180px; margin: 0 auto">
-<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">작고, 빠르다</h2>
-<p style="margin: 16px 0 40px; font-size: 18px; line-height: 1.7; color: #C9C5B8; max-width: 680px">C 파일 하나, 약 4천 줄. 바이트코드 컴파일러와 computed goto VM, 마크-스윕 GC를 갖췄고 외부 라이브러리 없이 빌드됩니다.</p>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="perf_h2">Small and fast</h2>
+<p style="margin: 16px 0 40px; font-size: 18px; line-height: 1.7; color: #C9C5B8; max-width: 680px" data-i18n="perf_p">One C file, about 4,000 lines. It has a bytecode compiler, a computed-goto VM, and a mark-sweep GC, and it builds without external libraries.</p>
 <div style="overflow-x: auto">
 <table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px">
-<thead><tr style="text-align: left; color: #C9C5B8; font-size: 14px"><th style="padding: 12px 0; font-weight: 500">벤치마크</th><th style="padding: 12px 0; font-weight: 500">Myna</th><th style="padding: 12px 0; font-weight: 500">Python 3.13</th></tr></thead>
+<thead><tr style="text-align: start; color: #C9C5B8; font-size: 14px"><th style="padding: 12px 0; font-weight: 500; text-align: start" data-i18n="th_bench">Benchmark</th><th style="padding: 12px 0; font-weight: 500; text-align: start">Myna</th><th style="padding: 12px 0; font-weight: 500; text-align: start">Python 3.13</th></tr></thead>
 <tbody style="font-family: 'JetBrains Mono', monospace">
-<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">fib(32)</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.10초</td><td style="padding: 14px 0">0.20초</td></tr>
-<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">for 루프 3천만 회</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.78초</td><td style="padding: 14px 0">1.69초</td></tr>
-<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">while 루프 2천만 회</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.58초</td><td style="padding: 14px 0">0.82초</td></tr>
-<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">리스트 3백만</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.15초</td><td style="padding: 14px 0">0.37초</td></tr>
-<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', sans-serif">맵 50만</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600">0.08초</td><td style="padding: 14px 0">0.13초</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif">fib(32)</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.10" data-unit="{n} s">0.10 s</td><td style="padding: 14px 0" data-sec="0.20" data-unit="{n} s">0.20 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_for">for loop, 30 million iterations</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.78" data-unit="{n} s">0.78 s</td><td style="padding: 14px 0" data-sec="1.69" data-unit="{n} s">1.69 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_while">while loop, 20 million iterations</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.58" data-unit="{n} s">0.58 s</td><td style="padding: 14px 0" data-sec="0.82" data-unit="{n} s">0.82 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_list">list of 3 million</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.15" data-unit="{n} s">0.15 s</td><td style="padding: 14px 0" data-sec="0.37" data-unit="{n} s">0.37 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_map">map of 500,000</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.08" data-unit="{n} s">0.08 s</td><td style="padding: 14px 0" data-sec="0.13" data-unit="{n} s">0.13 s</td></tr>
 </tbody>
 </table>
 </div>
@@ -130,20 +254,21 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:n
 </section>
 
 <section id="start" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
-<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">시작하기</h2>
-<p style="margin: 16px 0 32px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">C 컴파일러만 있으면 됩니다. 에이전트 기능은 Claude Code, Codex CLI, Gemini CLI 중 쓰려는 것이 설치되고 로그인된 환경에서 동작합니다. 문법은 <a href="guide.html">가이드</a>에서 차례로 배우고, <a href="grammar.html">문법 정리</a>에서 찾아봅니다.</p>
-<div style="background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
-<pre><span style="color: #9C9888">$</span> git clone https://github.com/sogwon/myna
-<span style="color: #9C9888">$</span> cc -O2 -o myna myna.c -lm
-<span style="color: #9C9888">$</span> ./myna examples/demo.myn
-<span style="color: #9C9888">$</span> ./myna examples/sample.myn 1학기   <span style="color: #9C9888"># 가짜 에이전트로 돌아가는 샘플</span></pre>
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="start_h2">Get started</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px" data-i18n="start_p">All you need is a C compiler. Agent calls work where the agent you want to use (Claude Code, Codex CLI, or Gemini CLI) is installed and signed in. Learn the language step by step in the <a href="guide.html">guide</a> and look things up in the <a href="grammar.html">reference</a>.</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #5C5A52; max-width: 680px" data-i18n="docs_note">The guide and the reference are currently available in Korean only.</p>
+<div class="ltr" style="margin-top: 32px; background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
+<pre><span class="c">$</span> git clone https://github.com/sogwon/myna
+<span class="c">$</span> cc -O2 -o myna myna.c -lm
+<span class="c">$</span> ./myna examples/demo.myn
+<span class="c">$</span> ./myna examples/sample.myn 1학기   <span class="c"># <span data-t="c_sample">a sample that runs with a fake agent</span></span></pre>
 </div>
 </section>
 
 <footer style="border-top: 1px solid #D8D3C4; padding: 32px">
 <div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5C5A52">
-<span>Myna 1.0 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE">MIT 라이선스</a> · © 2026 Sogwon Choé</span>
-<span>바이트코드 인터프리터 · C 구현</span>
+<span>Myna 1.0 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span>
+<span data-i18n="foot_tag">Bytecode interpreter · written in C</span>
 </div>
 </footer>
 
