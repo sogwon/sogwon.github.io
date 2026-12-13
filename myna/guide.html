@@ -80,8 +80,7 @@ footer div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
 <a href="#s9">9. 에이전트에게 묻기</a>
 <a href="#s10">10. 입력, 인자, 로그</a>
 <a href="#s11">11. 변수 해제</a>
-<a href="#s12">12. 자주 하는 실수</a>
-<a href="#s13">13. 더 보기</a>
+<a href="#s12">12. 더 보기</a>
 </aside>
 <main>
 <p>Myna를 처음 쓰는 사람을 위한 안내서입니다. 위에서부터 차례로 따라 하면 됩니다. 규칙만 빠르게 찾아보려면 <a href="grammar.html">문법 정리</a>를 보세요.</p>
@@ -291,12 +290,10 @@ sleep(0.5)                           <span class="c"># 0.5초 멈춤</span></pre
 gc()                     <span class="c"># 바로 메모리를 돌려받고 싶을 때</span>
 <span class="k">print</span>(개수)</pre>
 <p><code>free</code>를 쓰지 않아도 블록 안에서 만든 변수는 블록이 끝나면 사라집니다.</p>
-<h2 id="s12">12. 자주 하는 실수</h2>
-<div class="tw"><table><thead><tr><th>이렇게 쓰면</th><th>이렇게 됩니다</th><th>이렇게 고칩니다</th></tr></thead><tbody><tr><td><code>{이름: "민지"}</code></td><td>변수 <code>이름</code>을 찾다가 오류</td><td><code>{"이름": "민지"}</code></td></tr><tr><td><code>사람[이름]</code></td><td>변수 <code>이름</code>의 값을 키로 씀</td><td><code>사람["이름"]</code></td></tr><tr><td><code>사람.이름</code></td><td>컴파일 오류</td><td><code>사람["이름"]</code></td></tr><tr><td><code>print "안녕"</code></td><td>컴파일 오류</td><td><code>print("안녕")</code></td></tr><tr><td><code>xs + [1]</code></td><td>실행 오류</td><td><code>xs.push(1)</code></td></tr><tr><td><code>push(xs, 1)</code></td><td>실행 오류</td><td><code>xs.push(1)</code></td></tr><tr><td><code>xs[len(xs)] = 1</code></td><td>실행 오류 (없는 자리에 쓰기)</td><td><code>xs.push(1)</code></td></tr><tr><td><code>xs.push([1, 2])</code>로 리스트 하나 넣기</td><td>1과 2가 따로 들어감</td><td><code>xs.push([[1, 2]])</code></td></tr><tr><td><code>input() + 1</code></td><td>글자 뒤에 <code>1</code>이 붙음</td><td><code>int(input()) + 1</code></td></tr><tr><td><code>let list = []</code></td><td>컴파일 오류 (예약어)</td><td>다른 이름 사용</td></tr><tr><td><code>agent</code>를 코드 중간에 선언</td><td>컴파일 오류</td><td>파일 맨 위로 옮김</td></tr></tbody></table></div>
-<h2 id="s13">13. 더 보기</h2>
+<h2 id="s12">12. 더 보기</h2>
 <ul><li><a href="https://github.com/sogwon/myna/blob/main/examples/sample.myn"><code>examples/sample.myn</code></a> — 이 가이드의 내용을 한 프로그램에 모은 성적표 예제</li><li><a href="https://github.com/sogwon/myna/blob/main/examples/features.myn"><code>examples/features.myn</code></a> — 기능별 짧은 예</li><li><a href="grammar.html">문법 정리</a> — 모든 규칙을 표로 모은 문서</li></ul>
 </main>
 </div>
-<footer><div><span>Myna v0.3 · 실험 단계 프로토타입</span><span>바이트코드 인터프리터 · C 구현</span></div></footer>
+<footer><div><span>Myna 1.0</span><span>바이트코드 인터프리터 · C 구현</span></div></footer>
 </body>
 </html>
