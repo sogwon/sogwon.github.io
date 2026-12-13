@@ -6,7 +6,7 @@
 <title>Myna — LLM interpreter 언어</title>
 <meta name="description" content="Myna는 LLM 호출을 문법 안에 넣은 인터프리터 언어입니다. 프롬프트와 받을 유형만 적으면 결과가 유형이 정해진 값으로 돌아옵니다.">
 <meta property="og:title" content="Myna — LLM interpreter 언어">
-<meta property="og:description" content="코드 한 줄 사이에서 Claude를 부르는 언어">
+<meta property="og:description" content="코드 한 줄 사이에서 AI 에이전트를 부르는 언어">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,11 +37,10 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 <section style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
 <div style="flex: 1 1 440px; min-width: 0">
 <p style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5C5A52">LLM INTERPRETER · v0.3</p>
-<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">코드 한 줄 사이에서<br>Claude를 부르는 언어</h1>
+<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em">코드 한 줄 사이에서<br>AI 에이전트를 부르는 언어</h1>
 <p style="margin: 24px 0 0; font-size: 19px; line-height: 1.7; color: #3D3B35; max-width: 520px">Myna는 LLM 호출을 문법 안에 넣은 인터프리터 언어입니다. 프롬프트와 받을 유형만 적으면, 결과가 숫자·문자열·리스트·맵으로 돌아와 바로 계산에 쓰입니다.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
 <a href="https://github.com/sogwon/myna" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1B1B18; color: #F6F4EE; text-decoration: none; font-weight: 700">GitHub에서 보기</a>
-<a href="https://claude.ai/artifact/SZbRicDsJ91K5VaqumZy1F" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid #1B1B18; text-decoration: none; font-weight: 700">언어 매뉴얼</a>
 </div>
 </div>
 <div style="flex: 1 1 460px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
@@ -50,7 +49,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 <span style="color: #F2B705">let</span> 합 = claude("1부터 100까지 3의 배수의 합은?", "int")
 <span style="color: #F2B705">print</span> 합 + 1
 
-<span style="color: #9C9888"># 본문 대신 Claude가 채우는 함수</span>
+<span style="color: #9C9888"># 본문 대신 AI 에이전트가 채우는 함수</span>
 <span style="color: #F2B705">fn</span> 감정(리뷰: string)
   -&gt; "긍정"|"부정"|"중립" <span style="color: #F2B705">by claude</span>
 
@@ -63,7 +62,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 <section id="llm" style="background: #ECE8DC; padding: 88px 32px">
 <div style="max-width: 1180px; margin: 0 auto">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">LLM을 함수처럼, 결과는 유형대로</h2>
-<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">Myna는 Claude Code를 헤드리스로 실행하고, 적어 둔 유형을 JSON Schema로 바꿔 함께 보냅니다. 돌아온 값은 한 번 더 유형 검사를 거칩니다.</p>
+<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">Myna는 AI 에이전트를 헤드리스로 실행하고, 적어 둔 유형을 JSON Schema로 바꿔 함께 보냅니다. 돌아온 값은 한 번 더 유형 검사를 거칩니다.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">claude(프롬프트, 유형, 옵션)</p>
@@ -71,7 +70,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 </div>
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">fn … -&gt; T by claude</p>
-<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">시그니처만 쓰면 함수 본문을 Claude가 맡습니다. 매개변수 이름과 설명이 곧 프롬프트가 됩니다.</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35">시그니처만 쓰면 함수 본문을 AI 에이전트가 맡습니다. 매개변수 이름과 설명이 곧 프롬프트가 됩니다.</p>
 </div>
 <div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
 <p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600">[{시간: "string", …}]</p>
@@ -84,7 +83,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 <section id="types" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
 <div style="flex: 1 1 380px; min-width: 0">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">유형은 원할 때만</h2>
-<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35">평소엔 동적 언어처럼 쓰고, 유형을 적은 변수와 함수만 실행 중에 검사합니다. 같은 유형 표기가 Claude에게 넘기는 스키마가 됩니다.</p>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35">평소엔 동적 언어처럼 쓰고, 유형을 적은 변수와 함수만 실행 중에 검사합니다. 같은 유형 표기가 AI 에이전트에게 넘기는 스키마가 됩니다.</p>
 <p style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #5C5A52">int · number · string · bool · any<br>[T] · {키: T} · "a"|"b" · T?</p>
 </div>
 <div style="flex: 1 1 480px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
@@ -121,7 +120,7 @@ pre{margin:0;white-space:pre-wrap;word-break:break-word}
 
 <section id="start" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em">시작하기</h2>
-<p style="margin: 16px 0 32px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">C 컴파일러만 있으면 됩니다. Claude 기능은 Claude Code가 설치되고 로그인된 환경에서 동작합니다.</p>
+<p style="margin: 16px 0 32px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px">C 컴파일러만 있으면 됩니다. AI 에이전트 기능은 Claude Code가 설치되고 로그인된 환경에서 동작합니다.</p>
 <div style="background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
 <pre><span style="color: #9C9888">$</span> git clone https://github.com/sogwon/myna
 <span style="color: #9C9888">$</span> cc -O2 -o myna myna.c -lm
