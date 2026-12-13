@@ -47,8 +47,9 @@
  "unit_s": "{n} s",
  "start_h2": "Začínáme",
  "start_p": "Stačí vám kompilátor jazyka C. Volání agentů fungují tam, kde je požadovaný agent (Claude Code, Codex CLI nebo Gemini CLI) nainstalovaný a přihlášený. Jazyk se krok za krokem naučíte v <a href=\"guide.html\">průvodci</a> a podrobnosti najdete v <a href=\"grammar.html\">referenci</a>.",
- "docs_note": "Průvodce a reference jsou zatím dostupné pouze v korejštině.",
  "c_sample": "ukázka, která běží s falešným agentem",
  "foot_license": "Licence MIT",
- "foot_tag": "Interpret bajtkódu · napsáno v C"
+ "foot_tag": "Interpret bajtkódu · napsáno v C",
+ "nav_home": "Úvod",
+ "toc": "Obsah"
 }

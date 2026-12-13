@@ -47,8 +47,9 @@
  "unit_s": "{n} giây",
  "start_h2": "Bắt đầu",
  "start_p": "Bạn chỉ cần một trình biên dịch C. Tính năng agent hoạt động trong môi trường đã cài đặt và đăng nhập agent bạn muốn dùng (Claude Code, Codex CLI hoặc Gemini CLI). Học cú pháp từng bước trong <a href=\"guide.html\">hướng dẫn</a> và tra cứu trong <a href=\"grammar.html\">tài liệu tham khảo</a>.",
- "docs_note": "Hướng dẫn và tài liệu tham khảo hiện chỉ có bằng tiếng Hàn.",
  "c_sample": "ví dụ chạy với agent giả",
  "foot_license": "Giấy phép MIT",
- "foot_tag": "Trình thông dịch bytecode · viết bằng C"
+ "foot_tag": "Trình thông dịch bytecode · viết bằng C",
+ "nav_home": "Trang chủ",
+ "toc": "Mục lục"
 }

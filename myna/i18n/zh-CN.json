@@ -47,8 +47,9 @@
  "unit_s": "{n} 秒",
  "start_h2": "快速开始",
  "start_p": "只需要一个 C 编译器。智能体功能需要在已安装并登录了所用智能体（Claude Code、Codex CLI 或 Gemini CLI）的环境中运行。可以在<a href=\"guide.html\">指南</a>中循序渐进地学习语法，在<a href=\"grammar.html\">语法参考</a>中查阅。",
- "docs_note": "指南和语法参考目前仅提供韩语版。",
  "c_sample": "用模拟智能体运行的示例",
  "foot_license": "MIT 许可证",
- "foot_tag": "字节码解释器 · C 实现"
+ "foot_tag": "字节码解释器 · C 实现",
+ "nav_home": "首页",
+ "toc": "目录"
 }

@@ -47,8 +47,9 @@
  "unit_s": "{n} detik",
  "start_h2": "Mulai",
  "start_p": "Yang Anda butuhkan hanya kompiler C. Fitur agen berjalan di lingkungan tempat agen yang ingin dipakai (Claude Code, Codex CLI, atau Gemini CLI) sudah terpasang dan sudah login. Pelajari bahasanya langkah demi langkah di <a href=\"guide.html\">panduan</a> dan cari rinciannya di <a href=\"grammar.html\">referensi</a>.",
- "docs_note": "Panduan dan referensi saat ini hanya tersedia dalam bahasa Korea.",
  "c_sample": "contoh yang berjalan dengan agen tiruan",
  "foot_license": "Lisensi MIT",
- "foot_tag": "Interpreter bytecode · ditulis dalam C"
+ "foot_tag": "Interpreter bytecode · ditulis dalam C",
+ "nav_home": "Beranda",
+ "toc": "Daftar isi"
 }

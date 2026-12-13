@@ -47,8 +47,9 @@
  "unit_s": "{n} 秒",
  "start_h2": "開始使用",
  "start_p": "只需要一個 C 編譯器。代理功能需要在已安裝並登入所用代理（Claude Code、Codex CLI 或 Gemini CLI）的環境中執行。可以在<a href=\"guide.html\">指南</a>中循序漸進地學習語法，在<a href=\"grammar.html\">語法參考</a>中查閱。",
- "docs_note": "指南和語法參考目前僅提供韓文版。",
  "c_sample": "用模擬代理執行的範例",
  "foot_license": "MIT 授權條款",
- "foot_tag": "位元組碼直譯器 · 以 C 實作"
+ "foot_tag": "位元組碼直譯器 · 以 C 實作",
+ "nav_home": "首頁",
+ "toc": "目錄"
 }

@@ -47,8 +47,9 @@
  "unit_s": "{n} s",
  "start_h2": "Pierwsze kroki",
  "start_p": "Wystarczy kompilator C. Wywołania agentów działają tam, gdzie wybrany agent (Claude Code, Codex CLI lub Gemini CLI) jest zainstalowany i zalogowany. Języka nauczysz się krok po kroku z <a href=\"guide.html\">przewodnika</a>, a szczegóły znajdziesz w <a href=\"grammar.html\">dokumentacji</a>.",
- "docs_note": "Przewodnik i dokumentacja są obecnie dostępne tylko po koreańsku.",
  "c_sample": "przykład, który działa z atrapą agenta",
  "foot_license": "Licencja MIT",
- "foot_tag": "Interpreter kodu bajtowego · napisany w C"
+ "foot_tag": "Interpreter kodu bajtowego · napisany w C",
+ "nav_home": "Start",
+ "toc": "Spis treści"
 }

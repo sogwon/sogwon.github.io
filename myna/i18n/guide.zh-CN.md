@@ -1,0 +1,366 @@
+# Myna 指南
+
+这是一份面向初次使用 Myna 的读者的指南。请从头开始按顺序阅读。
+如果只想快速查阅规则，请参阅[语法参考](grammar.md)。
+
+## 1. Myna 是一门什么样的语言
+
+Myna 是一门小型脚本语言，**向 AI 智能体提问只需一行代码**。
+智能体的回答不是一段文字，而是数字、列表、映射这样的值，可以直接用于计算和条件判断。
+
+```myna
+agent claude
+
+let review = "Shipping was slow, but the quality is the best"
+let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sentiment of this review? ${review} */
+if sentiment == "positive" { print("Good review") }
+```
+
+调用智能体的方式，是运行你电脑上安装的命令行程序（Claude Code、Codex CLI、Gemini CLI 等）。
+Myna 不处理 API 密钥；登录由各个程序自行负责。
+
+## 2. 安装与首次运行
+
+只需要一个 C 编译器。
+
+```sh
+cc -O2 -o myna myna.c -lm
+```
+
+创建一个名为 `hello.myn` 的文件：
+
+```myna
+print("Hello, Myna!")
+```
+
+然后运行它。
+
+```sh
+./myna hello.myn
+```
+
+基本规则有三条。
+
+- 每行写一条语句，不用分号。
+- 从 `#` 到行尾是注释。
+- 名称（变量、函数）可以用任何语言书写，不限于英文字母。
+
+## 3. 值与变量
+
+变量用 `let` 创建。
+
+```myna
+let age = 29
+let height = 171.5
+let name = "Minji"
+let student = true
+let nothing = nil
+
+age = 30             # 修改值
+age += 1             # += -= *= /=
+print(age, height, name, student, nothing)
+```
+
+算术和比较的写法与你预期的一样。
+
+```myna
+print(7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 % 2)     # 9 5 14 3.5 1
+print(1 < 2, 1 == 1, 1 != 2)                 # true true true
+print(true and false, true or false, not true)
+```
+
+要改变值的种类，把类型名当作函数来调用。
+
+```myna
+print(int("42") + 1)          # 43
+print(number("3.5") * 2)      # 7
+print(string(29) + " years")  # 29 years
+print(int(7.9), bool(0))      # 7 true
+print(number("abc"))          # nil — 无法读作数字时为 nil
+```
+
+## 4. 字符串
+
+字符串写在双引号里。`${ }` 中的表达式会把它的值放到那个位置。
+
+```myna
+let name = "Minji"
+let scores = [90, 85]
+print("name: ${name}, average: ${(scores[0] + scores[1]) / 2}")
+print("literally: \${name}")
+print("line\nbreak", "quotes \"inside\"")
+```
+
+下面是最常用的字符串工具。
+
+```myna
+let text = "crème,brûlée"
+print(len(text))                     # 12 (字符数)
+print(split(text, ","))              # ["crème", "brûlée"]
+print(string(["a", "b"], "-"))       # a-b
+print("brûlée" in text)              # true
+for ch in "éü" { print(ch) }
+print(list("éü"))                    # ["é", "ü"]
+```
+
+## 5. 列表
+
+列表按顺序保存值。索引从 0 开始计数。
+
+```myna
+let fruits = ["apple", "pear", "fig"]
+print(fruits[0], fruits[-1])   # apple fig  (-1 是倒数第一个)
+print(fruits[9])               # nil — 不存在的位置为 nil
+fruits[0] = "grape"            # 修改已有位置的值
+print(len(fruits), "pear" in fruits)
+```
+
+要修改列表，使用 `list.name(...)` 形式的方法。
+
+```myna
+let queue = [3, 1, 2]
+queue.push(5)              # 追加到末尾              [3, 1, 2, 5]
+queue.push([7, 1])         # 追加列表中的各个元素    [3, 1, 2, 5, 7, 1]
+print(queue.pop())         # 从末尾移除 → 1
+print(queue.shift())       # 从开头移除 → 3
+queue.remove(5)            # 移除所有值为 5 的元素
+queue.sort()               # 从小到大排序
+print(queue)               # [1, 2, 7]
+```
+
+需要了解的几点：
+
+- 不能用 `+` 拼接列表，请使用 `push`。
+- 给 `push` 传入列表时，里面的元素会逐个加入。要把整个列表作为单个元素放进去，就再包一层：`table.push([[1, 2]])`。
+- 对空列表调用 `pop()` 或 `shift()` 会得到 `nil`。
+
+## 6. 映射
+
+映射保存成对的键和值。字面文本的键要加引号。
+
+```myna
+let person = {"name": "Minji", "age": 29}
+print(person["name"])          # Minji
+print(person["address"])       # nil — 不存在的键为 nil
+person["city"] = "Seoul"       # 放入一个值 (如果键已存在，则修改它的值)
+person["age"] += 1
+print("age" in person, len(person))
+```
+
+**不带引号的名称是变量**。你可以把键存在变量里再使用。
+
+```myna
+let subject = "math"
+let grades = {"Korean": 90, subject: 85}   # 变量 'subject' 的值 "math" 作为键
+print(grades[subject], grades["math"])     # 85 85
+```
+
+映射的方法与列表的方法同名。
+
+```myna
+let settings = {"color": "blue", "size": 10}
+settings.push({"size": 20, "bold": true})  # 合并映射。键相同时，后面的值生效
+settings.remove("bold")                    # 按键移除
+settings.remove(["missing_key", "color"])  # 移除多个键。不存在的键会被跳过
+print(settings)                            # {"size": 20}
+
+let scores = {"Minji": 90, "Garam": 82, "Haneul": 75}
+scores.sort()                  # 按键排序
+print(scores)
+scores.sort_by_value()         # 按值排序
+print(scores)
+print(list(scores))            # 键的列表
+```
+
+与保留字相同的文本（如 `if`、`list`、`string`）不能用作键。
+
+## 7. 条件与循环
+
+```myna
+let score = 82
+if score >= 90 {
+  print("excellent")
+} else if score >= 80 {
+  print("average")
+} else {
+  print("needs work")
+}
+```
+
+`for` 可以遍历范围、列表、映射或字符串。
+
+```myna
+for i in 0..3 { print(i) }                    # 0 1 2
+
+let fruits = ["apple", "pear"]
+for name in fruits { print(name) }
+for i in 0..len(fruits) { print(i, fruits[i]) }
+
+let values = {"a": 1, "b": 2}
+for key in values { print(key, values[key]) } # 映射遍历的是它的键
+```
+
+只要条件为真，`while` 就会一直重复。`break` 跳出循环，`continue` 进入下一轮。
+
+```myna
+let n = 0
+while true {
+  n += 1
+  if n % 2 == 0 { continue }
+  if n > 7 { break }
+  print(n)                                    # 1 3 5 7
+}
+```
+
+## 8. 函数与类型
+
+```myna
+fn add(a, b) {
+  return a + b
+}
+print(add(1, 2))
+```
+
+如果在参数和返回值上写了类型，运行时就会进行检查。没有标注的地方不检查。
+
+```myna
+fn average(points: [number]) -> number {
+  let sum = 0
+  for p in points { sum += p }
+  return sum / len(points)
+}
+
+let name: string = "Minji"
+let age: int? = nil                   # int 或 nil
+print(average([90, 85.5]), name, age)
+```
+
+| 类型标注 | 含义 |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | 基本类型 |
+| `[string]` | 字符串列表 |
+| `{name: string, age: int}` | 具有这些键的映射（在类型中，键不加引号） |
+| `["positive", "negative"]` | 这些字符串之一 |
+| `int?` | `int` 或 `nil` |
+
+如果类型不匹配，运行会停止，并告诉你哪里出了问题。
+
+## 9. 向智能体提问
+
+### 声明
+
+在**文件开头**声明要使用的智能体。第一个声明的是默认智能体。
+
+```myna
+agent claude                                             # Claude Code
+agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
+agent coder = codex                                      # Codex CLI
+agent gem = gemini                                       # Gemini CLI
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # 其他任意程序
+```
+
+选项有 `cmd`（可执行文件）、`args`、`model`、`system`（系统提示词）和 `dir`（工作目录），
+`claude` 还有 `tools`、`permission` 和 `bare`。
+
+### 调用
+
+以 `ask(name) -> type /* prompt */` 的形式调用。
+
+```myna
+agent claude
+
+let answer = ask() /* Why the sea is blue, in one sentence */    # 以字符串形式接收
+let sum = ask() -> int /* What is the sum of the multiples of 3 from 1 to 100? */
+print(sum + 1)                                                   # 是真正的数字，所以可以马上计算
+
+let schedule = ask(claude) -> [{time: string, place: string}] /*
+  Pull the appointments out of the following memo.
+
+  Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
+*/
+for item in schedule { print(item["time"], item["place"]) }
+```
+
+- 如果像 `ask()` 这样把名称留空，就向默认智能体提问。
+- 写了 `-> type`，就会得到该形状的值；省略则得到字符串。
+- `/* */` 里面的内容不是注释，而是发送给智能体的文本。它可以跨多行。
+- 文本中的 `${expr}` 会被替换为它的值。列表和映射以 JSON 形式放入。
+- 凡是需要值的地方都可以使用 `ask`：`if ask() -> bool /* ... */ { ... }`。
+
+把调用包装成函数，用起来更方便。
+
+```myna
+agent claude
+
+fn summarize(text: string) -> [string] {
+  return ask() -> [string] /*
+    Pull out the key points of the following text in at most three lines.
+
+    ${text}
+  */
+}
+```
+
+### 不安装任何东西也能试用
+
+仓库中附带了模拟智能体。没有真实的智能体时，可以用它们来体验整个流程。
+
+```myna
+agent mock = claude {cmd: "test/mock_claude.py"}
+print(ask() -> int /* any number */)
+```
+
+## 10. 输入、参数与日志
+
+```myna
+let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
+let name = input("Name: ")           # 读取一行。始终是字符串
+let age = int(input("Age: "))        # 要当作数字使用，需先转换
+log("received", name, age)           # 只写入日志文件，不显示在屏幕上
+sleep(0.5)                           # 暂停 0.5 秒
+```
+
+运行期间屏幕上出现的所有内容，**也会自动写入日志文件**。
+日志文件创建在脚本旁边，名称相同（`a.myn` → `a.log`），可以用 `--log` 更改。
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+```
+# script.myn
+
+(2026-01-02 03:04:05 start)
+
+Name: Minji
+received Minji 29
+[ask] claude: Pull out the key points of the following text in at most three lines. …
+[answer] claude: ["first", "second"]
+
+(2026-01-02 03:04:12 end)
+```
+
+- `print` 的输出、`input` 的提示文本和输入内容，以及错误信息，都按屏幕上显示的样子原样记录。
+- 发送给智能体的提示词记录为 `[ask]`，最多 100 个字符；返回的结果记录为 `[answer]`。
+- 文件不会在每次运行时清空；新的输出追加到末尾。
+
+## 11. 释放变量
+
+用完一个很大的值之后，可以用 `free` 移除该变量。
+
+```myna
+let lines = []
+for i in 0..1000 { lines.push("line ${i}") }
+let count = len(lines)
+free lines               # 从这里开始，'lines' 不再是变量
+gc()                     # 想立即回收内存时
+print(count)
+```
+
+即使不用 `free`，在代码块内创建的变量也会在代码块结束时消失。
+
+## 12. 另请参阅
+
+- [`examples/sample.myn`](../examples/sample.myn) — 一个成绩单示例，把本指南涵盖的内容汇集到一个程序中
+- [`examples/features.myn`](../examples/features.myn) — 各项功能的简短示例
+- [语法参考](grammar.md) — 用表格汇总的全部规则

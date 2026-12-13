@@ -1,0 +1,366 @@
+# Guida a Myna
+
+Questa è una guida per chi usa Myna per la prima volta. Seguila in ordine dall'inizio.
+Per consultare rapidamente solo le regole, vedi il [riferimento della grammatica](grammar.md).
+
+## 1. Che tipo di linguaggio è Myna
+
+Myna è un piccolo linguaggio di scripting in cui **interrogare un agente IA richiede una riga di codice**.
+La risposta dell'agente non arriva come testo discorsivo ma come un valore (un numero, una lista o una mappa), pronto per essere usato in calcoli e condizioni.
+
+```myna
+agent claude
+
+let review = "Shipping was slow, but the quality is the best"
+let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sentiment of this review? ${review} */
+if sentiment == "positive" { print("Good review") }
+```
+
+Gli agenti vengono chiamati eseguendo programmi a riga di comando installati sul tuo computer (Claude Code, Codex CLI, Gemini CLI e così via).
+Myna non gestisce chiavi API; ogni programma si occupa del proprio login.
+
+## 2. Installazione e prima esecuzione
+
+Ti serve soltanto un compilatore C.
+
+```sh
+cc -O2 -o myna myna.c -lm
+```
+
+Crea un file chiamato `hello.myn`:
+
+```myna
+print("Hello, Myna!")
+```
+
+Ed eseguilo.
+
+```sh
+./myna hello.myn
+```
+
+Le regole di base sono tre.
+
+- Scrivi un'istruzione per riga. Non ci sono punti e virgola.
+- Da `#` fino alla fine della riga è un commento.
+- I nomi (variabili, funzioni) si possono scrivere in qualsiasi lingua, non solo con le lettere dell'alfabeto inglese.
+
+## 3. Valori e variabili
+
+Le variabili si creano con `let`.
+
+```myna
+let age = 29
+let height = 171.5
+let name = "Minji"
+let student = true
+let nothing = nil
+
+age = 30             # cambia il valore
+age += 1             # += -= *= /=
+print(age, height, name, student, nothing)
+```
+
+L'aritmetica e i confronti funzionano come ci si aspetta.
+
+```myna
+print(7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 % 2)     # 9 5 14 3.5 1
+print(1 < 2, 1 == 1, 1 != 2)                 # true true true
+print(true and false, true or false, not true)
+```
+
+Per cambiare il genere di un valore, chiama il nome del tipo come se fosse una funzione.
+
+```myna
+print(int("42") + 1)          # 43
+print(number("3.5") * 2)      # 7
+print(string(29) + " years")  # 29 years
+print(int(7.9), bool(0))      # 7 true
+print(number("abc"))          # nil — nil quando non si può leggere come numero
+```
+
+## 4. Stringhe
+
+Le stringhe si scrivono tra virgolette doppie. Un'espressione dentro `${ }` inserisce il suo valore in quel punto.
+
+```myna
+let name = "Minji"
+let scores = [90, 85]
+print("name: ${name}, average: ${(scores[0] + scores[1]) / 2}")
+print("literally: \${name}")
+print("line\nbreak", "quotes \"inside\"")
+```
+
+Questi sono gli strumenti per le stringhe che userai di più.
+
+```myna
+let text = "crème,brûlée"
+print(len(text))                     # 12 (numero di caratteri)
+print(split(text, ","))              # ["crème", "brûlée"]
+print(string(["a", "b"], "-"))       # a-b
+print("brûlée" in text)              # true
+for ch in "éü" { print(ch) }
+print(list("éü"))                    # ["é", "ü"]
+```
+
+## 5. Liste
+
+Una lista contiene valori in ordine. Gli indici partono da 0.
+
+```myna
+let fruits = ["apple", "pear", "fig"]
+print(fruits[0], fruits[-1])   # apple fig  (-1 è il primo dalla fine)
+print(fruits[9])               # nil — una posizione che non esiste è nil
+fruits[0] = "grape"            # cambia il valore di una posizione esistente
+print(len(fruits), "pear" in fruits)
+```
+
+Per modificare una lista, usa i metodi nella forma `list.name(...)`.
+
+```myna
+let queue = [3, 1, 2]
+queue.push(5)              # aggiunge in fondo                      [3, 1, 2, 5]
+queue.push([7, 1])         # aggiunge gli elementi di una lista     [3, 1, 2, 5, 7, 1]
+print(queue.pop())         # toglie dalla fine → 1
+print(queue.shift())       # toglie dall'inizio → 3
+queue.remove(5)            # toglie tutti gli elementi il cui valore è 5
+queue.sort()               # ordina dal valore più piccolo
+print(queue)               # [1, 2, 7]
+```
+
+Cose da sapere:
+
+- Non si possono unire le liste con `+`. Usa `push`.
+- Quando `push` riceve una lista, i suoi elementi vengono inseriti uno alla volta. Per inserire l'intera lista come un unico elemento, racchiudila ancora una volta: `table.push([[1, 2]])`.
+- `pop()` o `shift()` su una lista vuota restituisce `nil`.
+
+## 6. Mappe
+
+Una mappa contiene chiavi abbinate a valori. Le chiavi di testo letterale vanno tra virgolette.
+
+```myna
+let person = {"name": "Minji", "age": 29}
+print(person["name"])          # Minji
+print(person["address"])       # nil — una chiave che non esiste è nil
+person["city"] = "Seoul"       # inserisce un valore (se la chiave esiste, il suo valore cambia)
+person["age"] += 1
+print("age" in person, len(person))
+```
+
+**Un nome senza virgolette è una variabile.** Puoi tenere una chiave in una variabile e usarla.
+
+```myna
+let subject = "math"
+let grades = {"Korean": 90, subject: 85}   # il valore della variabile 'subject', "math", è la chiave
+print(grades[subject], grades["math"])     # 85 85
+```
+
+I metodi delle mappe hanno gli stessi nomi dei metodi delle liste.
+
+```myna
+let settings = {"color": "blue", "size": 10}
+settings.push({"size": 20, "bold": true})  # unisce le mappe. A parità di chiave, vince il valore successivo
+settings.remove("bold")                    # toglie per chiave
+settings.remove(["missing_key", "color"])  # toglie più chiavi. Quelle che non esistono vengono ignorate
+print(settings)                            # {"size": 20}
+
+let scores = {"Minji": 90, "Garam": 82, "Haneul": 75}
+scores.sort()                  # ordina per chiave
+print(scores)
+scores.sort_by_value()         # ordina per valore
+print(scores)
+print(list(scores))            # la lista delle chiavi
+```
+
+Un testo che coincide con una parola riservata, come `if`, `list` o `string`, non può essere usato come chiave.
+
+## 7. Condizioni e cicli
+
+```myna
+let score = 82
+if score >= 90 {
+  print("excellent")
+} else if score >= 80 {
+  print("average")
+} else {
+  print("needs work")
+}
+```
+
+`for` scorre un intervallo, una lista, una mappa o una stringa.
+
+```myna
+for i in 0..3 { print(i) }                    # 0 1 2
+
+let fruits = ["apple", "pear"]
+for name in fruits { print(name) }
+for i in 0..len(fruits) { print(i, fruits[i]) }
+
+let values = {"a": 1, "b": 2}
+for key in values { print(key, values[key]) } # una mappa scorre le sue chiavi
+```
+
+`while` ripete finché la condizione è vera. `break` esce dal ciclo e `continue` passa al giro successivo.
+
+```myna
+let n = 0
+while true {
+  n += 1
+  if n % 2 == 0 { continue }
+  if n > 7 { break }
+  print(n)                                    # 1 3 5 7
+}
+```
+
+## 8. Funzioni e tipi
+
+```myna
+fn add(a, b) {
+  return a + b
+}
+print(add(1, 2))
+```
+
+Se scrivi i tipi sui parametri e sul risultato, vengono controllati durante l'esecuzione. I punti che non annoti non vengono controllati.
+
+```myna
+fn average(points: [number]) -> number {
+  let sum = 0
+  for p in points { sum += p }
+  return sum / len(points)
+}
+
+let name: string = "Minji"
+let age: int? = nil                   # int oppure nil
+print(average([90, 85.5]), name, age)
+```
+
+| Annotazione di tipo | Significato |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Tipi di base |
+| `[string]` | Una lista di stringhe |
+| `{name: string, age: int}` | Una mappa che ha quelle chiavi (in un tipo, le chiavi non vanno tra virgolette) |
+| `["positive", "negative"]` | Una di queste stringhe |
+| `int?` | `int` oppure `nil` |
+
+Se un tipo non corrisponde, l'esecuzione si ferma e ti dice che cosa non andava.
+
+## 9. Interrogare un agente
+
+### Dichiarazione
+
+Dichiara gli agenti che usi **all'inizio del file**. Il primo dichiarato è l'agente predefinito.
+
+```myna
+agent claude                                             # Claude Code
+agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
+agent coder = codex                                      # Codex CLI
+agent gem = gemini                                       # Gemini CLI
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # qualsiasi altro programma
+```
+
+Le opzioni sono `cmd` (l'eseguibile), `args`, `model`, `system` (prompt di sistema) e `dir` (cartella di lavoro),
+e `claude` ha anche `tools`, `permission` e `bare`.
+
+### Chiamata
+
+La chiamata ha la forma `ask(name) -> type /* prompt */`.
+
+```myna
+agent claude
+
+let answer = ask() /* Why the sea is blue, in one sentence */    # ricevuta come stringa
+let sum = ask() -> int /* What is the sum of the multiples of 3 from 1 to 100? */
+print(sum + 1)                                                   # un numero vero, quindi puoi fare subito i calcoli
+
+let schedule = ask(claude) -> [{time: string, place: string}] /*
+  Pull the appointments out of the following memo.
+
+  Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
+*/
+for item in schedule { print(item["time"], item["place"]) }
+```
+
+- Se lasci vuoto il nome, come in `ask()`, viene interrogato l'agente predefinito.
+- Se scrivi `-> type`, ricevi un valore di quella forma; se lo ometti, ricevi una stringa.
+- Ciò che sta dentro `/* */` non è un commento, ma il testo inviato all'agente. Può occupare più righe.
+- `${expr}` dentro il testo viene sostituito dal suo valore. Liste e mappe vengono inserite come JSON.
+- `ask` si può usare ovunque serva un valore: `if ask() -> bool /* ... */ { ... }`.
+
+Racchiudere una chiamata in una funzione la rende comoda da usare.
+
+```myna
+agent claude
+
+fn summarize(text: string) -> [string] {
+  return ask() -> [string] /*
+    Pull out the key points of the following text in at most three lines.
+
+    ${text}
+  */
+}
+```
+
+### Provarlo senza installare nulla
+
+Il repository include degli agenti fittizi. Usali per provare il flusso senza un agente reale.
+
+```myna
+agent mock = claude {cmd: "test/mock_claude.py"}
+print(ask() -> int /* any number */)
+```
+
+## 10. Input, argomenti e log
+
+```myna
+let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
+let name = input("Name: ")           # legge una riga. Sempre una stringa
+let age = int(input("Age: "))        # convertilo per usarlo come numero
+log("received", name, age)           # scrive solo nel file di log, non sullo schermo
+sleep(0.5)                           # pausa di 0.5 secondi
+```
+
+Tutto ciò che compare sullo schermo durante un'esecuzione **viene scritto automaticamente anche nel file di log.**
+Il file di log viene creato accanto allo script con lo stesso nome (`a.myn` → `a.log`), e puoi cambiarlo con `--log`.
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+```
+# script.myn
+
+(2026-01-02 03:04:05 start)
+
+Name: Minji
+received Minji 29
+[ask] claude: Pull out the key points of the following text in at most three lines. …
+[answer] claude: ["first", "second"]
+
+(2026-01-02 03:04:12 end)
+```
+
+- L'output di `print`, il testo del prompt e l'input di `input`, e i messaggi di errore vengono registrati esattamente come sono apparsi sullo schermo.
+- Un prompt inviato a un agente viene registrato come `[ask]`, fino a 100 caratteri, e il risultato restituito come `[answer]`.
+- Il file non viene svuotato a ogni esecuzione; il nuovo output viene aggiunto in fondo.
+
+## 11. Liberare le variabili
+
+Quando hai finito con un valore di grandi dimensioni, puoi rimuovere la variabile con `free`.
+
+```myna
+let lines = []
+for i in 0..1000 { lines.push("line ${i}") }
+let count = len(lines)
+free lines               # da qui in poi, 'lines' non è più una variabile
+gc()                     # quando vuoi riavere subito la memoria
+print(count)
+```
+
+Anche senza `free`, le variabili create dentro un blocco scompaiono quando il blocco termina.
+
+## 12. Vedi anche
+
+- [`examples/sample.myn`](../examples/sample.myn) — un esempio di pagella che riunisce in un unico programma ciò che questa guida tratta
+- [`examples/features.myn`](../examples/features.myn) — brevi esempi per ogni funzionalità
+- [riferimento della grammatica](grammar.md) — tutte le regole raccolte in tabelle

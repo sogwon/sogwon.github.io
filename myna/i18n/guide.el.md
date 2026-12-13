@@ -1,0 +1,366 @@
+# Οδηγός της Myna
+
+Αυτός ο οδηγός απευθύνεται σε όσους χρησιμοποιούν τη Myna για πρώτη φορά. Διαβάστε τον με τη σειρά, από την αρχή.
+Για να βρείτε γρήγορα μόνο τους κανόνες, δείτε την [αναφορά γραμματικής](grammar.md).
+
+## 1. Τι είδους γλώσσα είναι η Myna
+
+Η Myna είναι μια μικρή γλώσσα σεναρίων όπου **μια ερώτηση σε πράκτορα AI χωράει σε μία γραμμή κώδικα**.
+Η απάντηση του πράκτορα δεν έρχεται ως ελεύθερο κείμενο αλλά ως τιμή, όπως αριθμός, λίστα ή χάρτης, έτοιμη να χρησιμοποιηθεί σε υπολογισμούς και συνθήκες.
+
+```myna
+agent claude
+
+let review = "Shipping was slow, but the quality is the best"
+let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sentiment of this review? ${review} */
+if sentiment == "positive" { print("Good review") }
+```
+
+Οι πράκτορες καλούνται με την εκτέλεση προγραμμάτων γραμμής εντολών που είναι εγκατεστημένα στον υπολογιστή σας (Claude Code, Codex CLI, Gemini CLI και άλλα).
+Η Myna δεν διαχειρίζεται κλειδιά API· κάθε πρόγραμμα φροντίζει μόνο του για τη σύνδεσή του.
+
+## 2. Εγκατάσταση και πρώτη εκτέλεση
+
+Χρειάζεστε μόνο έναν μεταγλωττιστή C.
+
+```sh
+cc -O2 -o myna myna.c -lm
+```
+
+Δημιουργήστε ένα αρχείο με όνομα `hello.myn`:
+
+```myna
+print("Hello, Myna!")
+```
+
+Και εκτελέστε το.
+
+```sh
+./myna hello.myn
+```
+
+Υπάρχουν τρεις βασικοί κανόνες.
+
+- Γράφετε μία εντολή ανά γραμμή. Δεν υπάρχουν ερωτηματικά.
+- Από το `#` μέχρι το τέλος της γραμμής είναι σχόλιο.
+- Τα ονόματα (μεταβλητές, συναρτήσεις) μπορούν να γραφτούν σε οποιαδήποτε γλώσσα, όχι μόνο με αγγλικά γράμματα.
+
+## 3. Τιμές και μεταβλητές
+
+Οι μεταβλητές δημιουργούνται με το `let`.
+
+```myna
+let age = 29
+let height = 171.5
+let name = "Minji"
+let student = true
+let nothing = nil
+
+age = 30             # αλλαγή της τιμής
+age += 1             # += -= *= /=
+print(age, height, name, student, nothing)
+```
+
+Οι αριθμητικές πράξεις και οι συγκρίσεις λειτουργούν όπως θα περιμένατε.
+
+```myna
+print(7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 % 2)     # 9 5 14 3.5 1
+print(1 < 2, 1 == 1, 1 != 2)                 # true true true
+print(true and false, true or false, not true)
+```
+
+Για να αλλάξετε το είδος μιας τιμής, καλέστε το όνομα του τύπου σαν συνάρτηση.
+
+```myna
+print(int("42") + 1)          # 43
+print(number("3.5") * 2)      # 7
+print(string(29) + " years")  # 29 years
+print(int(7.9), bool(0))      # 7 true
+print(number("abc"))          # nil — nil όταν δεν μπορεί να διαβαστεί ως αριθμός
+```
+
+## 4. Συμβολοσειρές
+
+Οι συμβολοσειρές γράφονται μέσα σε διπλά εισαγωγικά. Μια έκφραση μέσα σε `${ }` βάζει την τιμή της σε εκείνο το σημείο.
+
+```myna
+let name = "Minji"
+let scores = [90, 85]
+print("name: ${name}, average: ${(scores[0] + scores[1]) / 2}")
+print("literally: \${name}")
+print("line\nbreak", "quotes \"inside\"")
+```
+
+Αυτά είναι τα εργαλεία για συμβολοσειρές που θα χρησιμοποιείτε συχνότερα.
+
+```myna
+let text = "crème,brûlée"
+print(len(text))                     # 12 (πλήθος χαρακτήρων)
+print(split(text, ","))              # ["crème", "brûlée"]
+print(string(["a", "b"], "-"))       # a-b
+print("brûlée" in text)              # true
+for ch in "éü" { print(ch) }
+print(list("éü"))                    # ["é", "ü"]
+```
+
+## 5. Λίστες
+
+Μια λίστα κρατά τιμές με σειρά. Οι δείκτες μετρούν από το 0.
+
+```myna
+let fruits = ["apple", "pear", "fig"]
+print(fruits[0], fruits[-1])   # apple fig  (το -1 είναι το πρώτο από το τέλος)
+print(fruits[9])               # nil — μια θέση που δεν υπάρχει είναι nil
+fruits[0] = "grape"            # αλλαγή της τιμής μιας υπάρχουσας θέσης
+print(len(fruits), "pear" in fruits)
+```
+
+Για να αλλάξετε μια λίστα, χρησιμοποιήστε μεθόδους της μορφής `list.name(...)`.
+
+```myna
+let queue = [3, 1, 2]
+queue.push(5)              # προσθήκη στο τέλος                    [3, 1, 2, 5]
+queue.push([7, 1])         # προσθήκη των στοιχείων μιας λίστας    [3, 1, 2, 5, 7, 1]
+print(queue.pop())         # αφαίρεση από το τέλος → 1
+print(queue.shift())       # αφαίρεση από την αρχή → 3
+queue.remove(5)            # αφαίρεση κάθε στοιχείου με τιμή 5
+queue.sort()               # ταξινόμηση από τη μικρότερη τιμή
+print(queue)               # [1, 2, 7]
+```
+
+Τι πρέπει να γνωρίζετε:
+
+- Δεν μπορείτε να ενώσετε λίστες με το `+`. Χρησιμοποιήστε την `push`.
+- Όταν η `push` δέχεται λίστα, τα στοιχεία της μπαίνουν ένα ένα. Για να βάλετε ολόκληρη τη λίστα ως ένα στοιχείο, τυλίξτε τη μία φορά ακόμη: `table.push([[1, 2]])`.
+- Η `pop()` ή η `shift()` σε κενή λίστα δίνει `nil`.
+
+## 6. Χάρτες
+
+Ένας χάρτης (map) κρατά κλειδιά ζευγαρωμένα με τιμές. Τα κλειδιά που είναι κυριολεκτικό κείμενο μπαίνουν σε εισαγωγικά.
+
+```myna
+let person = {"name": "Minji", "age": 29}
+print(person["name"])          # Minji
+print(person["address"])       # nil — ένα κλειδί που λείπει είναι nil
+person["city"] = "Seoul"       # εισαγωγή τιμής (αν το κλειδί υπάρχει, αλλάζει η τιμή του)
+person["age"] += 1
+print("age" in person, len(person))
+```
+
+**Ένα όνομα χωρίς εισαγωγικά είναι μεταβλητή.** Μπορείτε να κρατήσετε ένα κλειδί σε μεταβλητή και να το χρησιμοποιήσετε.
+
+```myna
+let subject = "math"
+let grades = {"Korean": 90, subject: 85}   # η τιμή της μεταβλητής 'subject', δηλαδή "math", είναι το κλειδί
+print(grades[subject], grades["math"])     # 85 85
+```
+
+Οι μέθοδοι των χαρτών έχουν τα ίδια ονόματα με τις μεθόδους των λιστών.
+
+```myna
+let settings = {"color": "blue", "size": 10}
+settings.push({"size": 20, "bold": true})  # συγχώνευση χαρτών. Για ίδια κλειδιά ισχύει η μεταγενέστερη τιμή
+settings.remove("bold")                    # αφαίρεση με βάση το κλειδί
+settings.remove(["missing_key", "color"])  # αφαίρεση πολλών κλειδιών. Όσα λείπουν παραλείπονται
+print(settings)                            # {"size": 20}
+
+let scores = {"Minji": 90, "Garam": 82, "Haneul": 75}
+scores.sort()                  # ταξινόμηση κατά κλειδί
+print(scores)
+scores.sort_by_value()         # ταξινόμηση κατά τιμή
+print(scores)
+print(list(scores))            # η λίστα των κλειδιών
+```
+
+Κείμενο που συμπίπτει με δεσμευμένη λέξη, όπως `if`, `list` ή `string`, δεν μπορεί να χρησιμοποιηθεί ως κλειδί.
+
+## 7. Συνθήκες και βρόχοι
+
+```myna
+let score = 82
+if score >= 90 {
+  print("excellent")
+} else if score >= 80 {
+  print("average")
+} else {
+  print("needs work")
+}
+```
+
+Η `for` διατρέχει ένα εύρος, μια λίστα, έναν χάρτη ή μια συμβολοσειρά.
+
+```myna
+for i in 0..3 { print(i) }                    # 0 1 2
+
+let fruits = ["apple", "pear"]
+for name in fruits { print(name) }
+for i in 0..len(fruits) { print(i, fruits[i]) }
+
+let values = {"a": 1, "b": 2}
+for key in values { print(key, values[key]) } # ο χάρτης διατρέχεται ως προς τα κλειδιά του
+```
+
+Η `while` επαναλαμβάνει όσο η συνθήκη είναι αληθής. Η `break` βγαίνει από τον βρόχο και η `continue` προχωρά στην επόμενη επανάληψη.
+
+```myna
+let n = 0
+while true {
+  n += 1
+  if n % 2 == 0 { continue }
+  if n > 7 { break }
+  print(n)                                    # 1 3 5 7
+}
+```
+
+## 8. Συναρτήσεις και τύποι
+
+```myna
+fn add(a, b) {
+  return a + b
+}
+print(add(1, 2))
+```
+
+Αν γράψετε τύπους στις παραμέτρους και στο αποτέλεσμα, ελέγχονται κατά την εκτέλεση. Τα σημεία που δεν σημειώνετε δεν ελέγχονται.
+
+```myna
+fn average(points: [number]) -> number {
+  let sum = 0
+  for p in points { sum += p }
+  return sum / len(points)
+}
+
+let name: string = "Minji"
+let age: int? = nil                   # int ή nil
+print(average([90, 85.5]), name, age)
+```
+
+| Σημείωση τύπου | Σημασία |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Βασικοί τύποι |
+| `[string]` | Λίστα συμβολοσειρών |
+| `{name: string, age: int}` | Χάρτης που έχει αυτά τα κλειδιά (σε τύπο, τα κλειδιά δεν παίρνουν εισαγωγικά) |
+| `["positive", "negative"]` | Μία από αυτές τις συμβολοσειρές |
+| `int?` | `int` ή `nil` |
+
+Αν ένας τύπος δεν ταιριάζει, η εκτέλεση σταματά και σας λέει τι πήγε στραβά.
+
+## 9. Ερώτηση σε πράκτορα
+
+### Δήλωση
+
+Δηλώστε τους πράκτορες που χρησιμοποιείτε **στην αρχή του αρχείου**. Ο πρώτος που δηλώνεται είναι ο προεπιλεγμένος πράκτορας.
+
+```myna
+agent claude                                             # Claude Code
+agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
+agent coder = codex                                      # Codex CLI
+agent gem = gemini                                       # Gemini CLI
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # οποιοδήποτε άλλο πρόγραμμα
+```
+
+Οι επιλογές είναι `cmd` (το εκτελέσιμο), `args`, `model`, `system` (προτροπή συστήματος) και `dir` (φάκελος εργασίας),
+ενώ ο `claude` έχει επιπλέον `tools`, `permission` και `bare`.
+
+### Κλήση
+
+Η κλήση έχει τη μορφή `ask(name) -> type /* prompt */`.
+
+```myna
+agent claude
+
+let answer = ask() /* Why the sea is blue, in one sentence */    # λαμβάνεται ως συμβολοσειρά
+let sum = ask() -> int /* What is the sum of the multiples of 3 from 1 to 100? */
+print(sum + 1)                                                   # πραγματικός αριθμός, άρα μπορείτε να κάνετε αμέσως υπολογισμούς
+
+let schedule = ask(claude) -> [{time: string, place: string}] /*
+  Pull the appointments out of the following memo.
+
+  Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
+*/
+for item in schedule { print(item["time"], item["place"]) }
+```
+
+- Αν αφήσετε το όνομα κενό, όπως στο `ask()`, ερωτάται ο προεπιλεγμένος πράκτορας.
+- Αν γράψετε `-> type`, λαμβάνετε τιμή αυτής της μορφής· αν το παραλείψετε, λαμβάνετε συμβολοσειρά.
+- Ό,τι βρίσκεται μέσα στο `/* */` δεν είναι σχόλιο αλλά το κείμενο που στέλνεται στον πράκτορα. Μπορεί να εκτείνεται σε πολλές γραμμές.
+- Το `${expr}` μέσα στο κείμενο αντικαθίσταται από την τιμή του. Οι λίστες και οι χάρτες μπαίνουν ως JSON.
+- Η `ask` μπορεί να χρησιμοποιηθεί οπουδήποτε χρειάζεται τιμή: `if ask() -> bool /* ... */ { ... }`.
+
+Αν τυλίξετε μια κλήση σε συνάρτηση, γίνεται πιο εύχρηστη.
+
+```myna
+agent claude
+
+fn summarize(text: string) -> [string] {
+  return ask() -> [string] /*
+    Pull out the key points of the following text in at most three lines.
+
+    ${text}
+  */
+}
+```
+
+### Δοκιμή χωρίς καμία εγκατάσταση
+
+Το αποθετήριο περιλαμβάνει εικονικούς (mock) πράκτορες. Χρησιμοποιήστε τους για να δοκιμάσετε τη ροή χωρίς πραγματικό πράκτορα.
+
+```myna
+agent mock = claude {cmd: "test/mock_claude.py"}
+print(ask() -> int /* any number */)
+```
+
+## 10. Είσοδος, ορίσματα και καταγραφή
+
+```myna
+let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
+let name = input("Name: ")           # ανάγνωση μίας γραμμής. Πάντα συμβολοσειρά
+let age = int(input("Age: "))        # μετατροπή για να χρησιμοποιηθεί ως αριθμός
+log("received", name, age)           # γράφει μόνο στο αρχείο καταγραφής, όχι στην οθόνη
+sleep(0.5)                           # παύση για 0.5 δευτερόλεπτα
+```
+
+Ό,τι εμφανίζεται στην οθόνη κατά την εκτέλεση **γράφεται αυτόματα και στο αρχείο καταγραφής.**
+Το αρχείο καταγραφής δημιουργείται δίπλα στο σενάριο με το ίδιο όνομα (`a.myn` → `a.log`) και μπορείτε να το αλλάξετε με την επιλογή `--log`.
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+```
+# script.myn
+
+(2026-01-02 03:04:05 start)
+
+Name: Minji
+received Minji 29
+[ask] claude: Pull out the key points of the following text in at most three lines. …
+[answer] claude: ["first", "second"]
+
+(2026-01-02 03:04:12 end)
+```
+
+- Η έξοδος της `print`, το κείμενο προτροπής και η είσοδος της `input`, καθώς και τα μηνύματα σφάλματος καταγράφονται ακριβώς όπως εμφανίστηκαν στην οθόνη.
+- Μια προτροπή που στέλνεται σε πράκτορα καταγράφεται ως `[ask]`, έως 100 χαρακτήρες, και το αποτέλεσμα που επιστρέφεται ως `[answer]`.
+- Το αρχείο δεν αδειάζει σε κάθε εκτέλεση· η νέα έξοδος προστίθεται στο τέλος.
+
+## 11. Αποδέσμευση μεταβλητών
+
+Όταν τελειώσετε με μια μεγάλη τιμή, μπορείτε να αφαιρέσετε τη μεταβλητή με το `free`.
+
+```myna
+let lines = []
+for i in 0..1000 { lines.push("line ${i}") }
+let count = len(lines)
+free lines               # από εδώ και πέρα το 'lines' δεν είναι πια μεταβλητή
+gc()                     # όταν θέλετε να πάρετε αμέσως πίσω τη μνήμη
+print(count)
+```
+
+Ακόμη και χωρίς `free`, οι μεταβλητές που δημιουργούνται μέσα σε ένα μπλοκ εξαφανίζονται όταν τελειώνει το μπλοκ.
+
+## 12. Δείτε επίσης
+
+- [`examples/sample.myn`](../examples/sample.myn) — παράδειγμα δελτίου βαθμολογίας που συγκεντρώνει σε ένα πρόγραμμα όσα καλύπτει αυτός ο οδηγός
+- [`examples/features.myn`](../examples/features.myn) — σύντομα παραδείγματα για κάθε δυνατότητα
+- [αναφορά γραμματικής](grammar.md) — όλοι οι κανόνες συγκεντρωμένοι σε πίνακες

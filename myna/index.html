@@ -23,123 +23,10 @@ code{font-family:'JetBrains Mono',monospace;font-size:0.9em}
 .ltr{direction:ltr;text-align:left}
 [data-t],bdi{unicode-bidi:isolate}
 html[dir=rtl] .code-title{text-align:right}
-[data-i18n="docs_note"]:empty{display:none}
 #lang{font:inherit;font-size:14px;color:#1B1B18;background:transparent;border:1.5px solid #1B1B18;border-radius:8px;padding:6px 8px;max-width:11em;cursor:pointer}
 #lang:focus-visible{outline:2px solid #F2B705;outline-offset:2px}
 </style>
-<script>
-/* 다국어: 문구는 i18n/<언어>.json 에 있다. 이 파일의 영어 문구는 i18n/en.json 과 같은 내용이다.
-   언어 고르기: ?lang= → 전에 고른 언어 → 브라우저 언어 → 영어 */
-(function () {
-  var LANGS = {
-    "en": "English", "ko": "한국어", "ja": "日本語", "zh-CN": "简体中文", "zh-TW": "繁體中文",
-    "es": "Español", "fr": "Français", "de": "Deutsch", "pt": "Português", "it": "Italiano",
-    "nl": "Nederlands", "sv": "Svenska", "pl": "Polski", "cs": "Čeština", "ro": "Română",
-    "hu": "Magyar", "el": "Ελληνικά", "tr": "Türkçe", "ru": "Русский", "uk": "Українська",
-    "ar": "العربية", "he": "עברית", "fa": "فارسی", "hi": "हिन्दी", "bn": "বাংলা",
-    "id": "Bahasa Indonesia", "ms": "Bahasa Melayu", "fil": "Filipino", "vi": "Tiếng Việt", "th": "ไทย"
-  };
-  var RTL = { ar: 1, he: 1, fa: 1 };
-  var ALIAS = { tl: "fil", iw: "he", "in": "id" };
-  var root = document.documentElement;
-
-  /* 브라우저가 알려 준 언어 표기(예: pt-BR, zh-Hant-HK)를 지원 언어로 맞춘다. 없으면 null */
-  function match(tag) {
-    if (!tag) return null;
-    var parts = String(tag).toLowerCase().split(/[-_]/), base = ALIAS[parts[0]] || parts[0];
-    if (base === "zh") {
-      var hant = parts.indexOf("hant") > 0 || parts.indexOf("tw") > 0 || parts.indexOf("hk") > 0 || parts.indexOf("mo") > 0;
-      return hant ? "zh-TW" : "zh-CN";
-    }
-    return LANGS[base] ? base : null;
-  }
-  function stored() { try { return localStorage.getItem("myna-lang"); } catch (e) { return null; } }
-  function pick() {
-    var q = /[?&]lang=([^&#]+)/.exec(location.search);
-    var chosen = match(q && decodeURIComponent(q[1])) || match(stored());
-    if (chosen) return chosen;
-    var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
-    for (var i = 0; i < list.length; i++) { var m = match(list[i]); if (m) return m; }
-    return "en";
-  }
-
-  var english = null;                       /* 처음 화면의 영어 문구 */
-  function capture() {
-    if (english) return;
-    english = { meta: {} };
-    each("[data-i18n]", function (el, k) { english[k] = el.innerHTML; });
-    each("[data-t]", function (el, k) { english[k] = el.textContent; });
-    english.unit_s = document.querySelector("[data-sec]").getAttribute("data-unit");
-    english.lang_label = document.getElementById("lang").getAttribute("aria-label");
-    english.meta.desc = meta("description").content;
-    english.meta.og = meta("og:description").content;
-  }
-  function each(sel, fn) {
-    var els = document.querySelectorAll(sel), attr = sel.slice(1, -1);
-    for (var i = 0; i < els.length; i++) fn(els[i], els[i].getAttribute(attr));
-  }
-  function meta(name) { return document.querySelector('meta[name="' + name + '"],meta[property="' + name + '"]'); }
-
-  /* 코드 조각 넣기. 오른쪽에서 왼쪽으로 쓰는 글이 코드의 순서를 뒤집지 않게 한다:
-     문장(주석, 프롬프트, 문자열)은 조각 전체를 한 덩어리로, 문법 표기(agent 이름 = 종류 ...)는 낱말마다 따로 묶는다 */
-  function code(el, text) {
-    el.dir = "auto";
-    var parts = el.classList.contains("code-title") ? text.split(/([\u0590-\u08FF\u200C\uFB1D-\uFEFC]+)/) : [text];
-    if (parts.length === 1) { el.textContent = text; return; }
-    el.dir = "ltr";
-    el.textContent = "";
-    for (var i = 0; i < parts.length; i++) {
-      if (!parts[i]) continue;
-      if (i % 2) { var b = document.createElement("bdi"); b.textContent = parts[i]; el.appendChild(b); }
-      else el.appendChild(document.createTextNode(parts[i]));
-    }
-  }
-
-  function apply(lang, d) {
-    function t(k) { return d && typeof d[k] === "string" ? d[k] : english[k]; }
-    each("[data-i18n]", function (el, k) { el.innerHTML = t(k); });
-    each("[data-t]", function (el, k) { code(el, t(k)); });
-    each("[data-sec]", function (el, v) { el.textContent = t("unit_s").replace("{n}", v); });
-    meta("description").content = d && d.desc || english.meta.desc;
-    meta("og:description").content = d && d.og_desc || english.meta.og;
-    meta("og:title").content = document.title;
-    root.lang = lang;
-    root.dir = RTL[lang] ? "rtl" : "ltr";
-    var sel = document.getElementById("lang");
-    sel.value = lang;
-    sel.setAttribute("aria-label", t("lang_label"));
-    root.classList.remove("i18n-wait");
-  }
-  function show(lang) {
-    capture();
-    if (lang === "en") { apply("en", null); return; }
-    fetch("i18n/" + lang + ".json")
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { apply(lang, d); })
-      .catch(function () { apply("en", null); });      /* 번역을 못 받으면 영어로 */
-  }
-
-  var first = pick();
-  if (first !== "en") {
-    root.classList.add("i18n-wait");        /* 영어가 잠깐 보였다 바뀌지 않게 */
-    setTimeout(function () { root.classList.remove("i18n-wait"); }, 2000);
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    var sel = document.getElementById("lang");
-    for (var code in LANGS) {
-      var o = document.createElement("option");
-      o.value = code; o.textContent = LANGS[code]; o.lang = code;
-      sel.appendChild(o);
-    }
-    sel.addEventListener("change", function () {
-      try { localStorage.setItem("myna-lang", sel.value); } catch (e) {}
-      try { history.replaceState(null, "", "?lang=" + sel.value + location.hash); } catch (e) {}
-      show(sel.value);
-    });
-    show(first);
-  });
-})();
-</script>
+<script src="i18n.js"></script>
 </head>
 <body>
 <div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B1B18; background: #F6F4EE; min-height: 100vh">
@@ -256,12 +143,11 @@ html[dir=rtl] .code-title{text-align:right}
 <section id="start" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
 <h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="start_h2">Get started</h2>
 <p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px" data-i18n="start_p">All you need is a C compiler. Agent calls work where the agent you want to use (Claude Code, Codex CLI, or Gemini CLI) is installed and signed in. Learn the language step by step in the <a href="guide.html">guide</a> and look things up in the <a href="grammar.html">reference</a>.</p>
-<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.7; color: #5C5A52; max-width: 680px" data-i18n="docs_note">The guide and the reference are currently available in Korean only.</p>
 <div class="ltr" style="margin-top: 32px; background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
 <pre><span class="c">$</span> git clone https://github.com/sogwon/myna
 <span class="c">$</span> cc -O2 -o myna myna.c -lm
 <span class="c">$</span> ./myna examples/demo.myn
-<span class="c">$</span> ./myna examples/sample.myn 1학기   <span class="c"># <span data-t="c_sample">a sample that runs with a fake agent</span></span></pre>
+<span class="c">$</span> ./myna examples/sample.myn term1   <span class="c"># <span data-t="c_sample">a sample that runs with a fake agent</span></span></pre>
 </div>
 </section>
 

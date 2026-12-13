@@ -1,205 +1,169 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Myna 가이드 — Myna</title>
-<meta name="description" content="Myna를 처음 쓰는 사람을 위한 안내서. 설치부터 리스트와 맵, 함수, 에이전트 호출, 로그 파일까지 차례로 따라 합니다.">
-<meta property="og:title" content="Myna 가이드 — Myna">
-<meta property="og:description" content="Myna를 처음 쓰는 사람을 위한 안내서. 설치부터 리스트와 맵, 함수, 에이전트 호출, 로그 파일까지 차례로 따라 합니다.">
+<title>Myna guide — Myna</title>
+<meta name="description" content="This is a guide for people using Myna for the first time. Work through it in order from the top. To look up just the rules quickly, see the grammar reference.">
+<meta property="og:title" content="Myna guide — Myna">
+<meta property="og:description" content="This is a guide for people using Myna for the first time. Work through it in order from the top. To look up just the rules quickly, see the grammar reference.">
 <meta property="og:type" content="article">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
-<style>
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:#F6F4EE;color:#1B1B18;font-family:'IBM Plex Sans KR',system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
-a{color:#1B1B18}a:hover{color:#6B5A00}
-.top{max-width:1180px;margin:0 auto;padding:24px 32px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;text-decoration:none}
-.dot{width:14px;height:14px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 4px #1B1B18}
-.top nav{display:flex;flex-wrap:wrap;gap:24px;font-size:15px}
-.top nav a{text-decoration:none}
-.top nav a.on{font-weight:700;box-shadow:0 2px 0 #F2B705}
-.head{max-width:1180px;margin:0 auto;padding:40px 32px 0}
-.wrap{max-width:1180px;margin:0 auto;padding:32px 32px 96px;display:flex;gap:56px;align-items:flex-start}
-.toc{flex:0 0 230px;position:sticky;top:24px;font-size:15px;line-height:1.5}
-.toc p{margin:0 0 12px;font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.04em;color:#5C5A52}
-.toc a{display:block;padding:6px 0;text-decoration:none;color:#3D3B35}
-.toc a:hover{color:#6B5A00}
-main{flex:1 1 0;min-width:0;max-width:780px}
-main>p:first-child,main>pre:first-child{margin-top:0}
-.eyebrow{margin:0 0 16px;font-family:'JetBrains Mono',monospace;font-size:14px;letter-spacing:.04em;color:#5C5A52}
-h1{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.15;letter-spacing:-.02em}
-h2{margin:72px 0 0;padding-top:28px;border-top:1px solid #D8D3C4;font-size:30px;line-height:1.3;letter-spacing:-.01em}
-h3{margin:36px 0 0;font-size:21px}
-p,li{font-size:17px;line-height:1.8;color:#3D3B35}
-p{margin:16px 0 0}
-ul{margin:14px 0 0;padding-left:22px}
-li{margin:4px 0}
-strong{color:#1B1B18}
-code,pre.code{font-variant-ligatures:none}
-code{font-family:'JetBrains Mono',monospace;font-size:.88em;background:#ECE8DC;border-radius:5px;padding:2px 6px;word-break:break-word}
-pre.code{margin:20px 0 0;background:#1B1B18;color:#EDEAE0;border-radius:14px;padding:22px 24px;font-family:'JetBrains Mono',monospace;font-size:14.5px;line-height:1.75;overflow-x:auto;white-space:pre;tab-size:2}
-pre.code .k{color:#F2B705}
-pre.code .c{color:#9C9888}
-pre.code .s{color:#C9E0A5}
-.tw{margin:20px 0 0;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.6}
-th{text-align:left;padding:10px 14px 10px 0;font-size:14px;font-weight:500;color:#5C5A52;border-bottom:1px solid #1B1B18;white-space:nowrap}
-td{padding:11px 14px 11px 0;border-bottom:1px solid #D8D3C4;vertical-align:top;color:#3D3B35}
-footer{border-top:1px solid #D8D3C4;padding:32px}
-footer div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:#5C5A52}
-@media (max-width:900px){.head{padding:20px 20px 0}.wrap{display:block;padding:24px 20px 72px}.toc{position:static;margin-bottom:36px;padding:20px 22px;background:#ECE8DC;border-radius:14px}.top{padding:20px}h2{margin-top:56px;font-size:26px}p,li{font-size:16px}pre.code{font-size:13px;padding:18px;border-radius:12px}}
-</style>
+<link rel="stylesheet" href="docs.css">
+<script src="i18n.js"></script>
 </head>
-<body>
+<body data-doc="guide">
 <header class="top">
 <a class="brand" href="./"><span class="dot"></span>Myna</a>
 <nav>
-<a href="./">소개</a>
-<a href="guide.html" class="on">가이드</a>
-<a href="grammar.html">문법 정리</a>
+<a href="./" data-i18n="nav_home">Home</a>
+<a href="guide.html" class="on" data-i18n="nav_guide">Guide</a>
+<a href="grammar.html" data-i18n="nav_grammar">Reference</a>
 <a href="https://github.com/sogwon/myna" style="font-weight:700">GitHub</a>
+<select id="lang" aria-label="Language"></select>
 </nav>
 </header>
 <div class="head">
 <p class="eyebrow">MYNA · GUIDE</p>
-<h1>Myna 가이드</h1>
+<h1 id="doc-title">Myna guide</h1>
 </div>
 <div class="wrap">
-<aside class="toc"><p>목차</p>
-<a href="#s1">1. Myna는 어떤 언어인가</a>
-<a href="#s2">2. 설치와 첫 실행</a>
-<a href="#s3">3. 값과 변수</a>
-<a href="#s4">4. 문자열</a>
-<a href="#s5">5. 리스트</a>
-<a href="#s6">6. 맵</a>
-<a href="#s7">7. 조건과 반복</a>
-<a href="#s8">8. 함수와 유형</a>
-<a href="#s9">9. 에이전트에게 묻기</a>
-<a href="#s10">10. 입력, 인자, 로그</a>
-<a href="#s11">11. 변수 해제</a>
-<a href="#s12">12. 더 보기</a>
+<aside class="toc"><p data-i18n="toc">Contents</p>
+<div id="doc-toc">
+<a href="#s1">1. What kind of language is Myna</a>
+<a href="#s2">2. Installing and the first run</a>
+<a href="#s3">3. Values and variables</a>
+<a href="#s4">4. Strings</a>
+<a href="#s5">5. Lists</a>
+<a href="#s6">6. Maps</a>
+<a href="#s7">7. Conditions and loops</a>
+<a href="#s8">8. Functions and types</a>
+<a href="#s9">9. Asking an agent</a>
+<a href="#s10">10. Input, arguments, and logging</a>
+<a href="#s11">11. Freeing variables</a>
+<a href="#s12">12. See also</a>
+</div>
 </aside>
-<main>
-<p>Myna를 처음 쓰는 사람을 위한 안내서입니다. 위에서부터 차례로 따라 하면 됩니다. 규칙만 빠르게 찾아보려면 <a href="grammar.html">문법 정리</a>를 보세요.</p>
-<h2 id="s1">1. Myna는 어떤 언어인가</h2>
-<p>Myna는 <strong>AI 에이전트에게 묻는 일을 코드 한 줄로 쓰는</strong> 작은 스크립트 언어입니다. 에이전트의 답을 글이 아니라 숫자, 리스트, 맵 같은 값으로 바로 받아서 계산과 조건에 씁니다.</p>
+<main id="doc-main">
+<p>This is a guide for people using Myna for the first time. Work through it in order from the top. To look up just the rules quickly, see the <a href="grammar.html">grammar reference</a>.</p>
+<h2 id="s1">1. What kind of language is Myna</h2>
+<p>Myna is a small scripting language where <strong>asking an AI agent takes one line of code</strong>. The agent's answer arrives not as prose but as a value such as a number, a list, or a map, ready to use in calculations and conditions.</p>
 <pre class="code"><span class="k">agent</span> claude
 
-<span class="k">let</span> 리뷰 = <span class="s">"배송은 느렸지만 품질은 최고예요"</span>
-<span class="k">let</span> 감정 = <span class="k">ask</span>() -&gt; [<span class="s">"긍정"</span>, <span class="s">"부정"</span>, <span class="s">"중립"</span>] /* 이 리뷰의 감정은? ${리뷰} */
-<span class="k">if</span> 감정 == <span class="s">"긍정"</span> { <span class="k">print</span>(<span class="s">"좋은 리뷰"</span>) }</pre>
-<p>에이전트는 컴퓨터에 설치된 명령줄 프로그램(Claude Code, Codex CLI, Gemini CLI 등)을 실행하는 방식으로 부릅니다. Myna는 API 키를 다루지 않고, 로그인은 각 프로그램이 맡습니다.</p>
-<h2 id="s2">2. 설치와 첫 실행</h2>
-<p>C 컴파일러만 있으면 됩니다.</p>
+<span class="k">let</span> review = <span class="s">&quot;Shipping was slow, but the quality is the best&quot;</span>
+<span class="k">let</span> sentiment = <span class="k">ask</span>() -&gt; [<span class="s">&quot;positive&quot;</span>, <span class="s">&quot;negative&quot;</span>, <span class="s">&quot;neutral&quot;</span>] /* What is the sentiment of this review? ${review} */
+<span class="k">if</span> sentiment == <span class="s">&quot;positive&quot;</span> { <span class="k">print</span>(<span class="s">&quot;Good review&quot;</span>) }</pre>
+<p>Agents are called by running command-line programs installed on your computer (Claude Code, Codex CLI, Gemini CLI, and so on). Myna does not handle API keys; each program takes care of its own login.</p>
+<h2 id="s2">2. Installing and the first run</h2>
+<p>All you need is a C compiler.</p>
 <pre class="code">cc -O2 -o myna myna.c -lm</pre>
-<p><code>안녕.myn</code> 파일을 만들고:</p>
-<pre class="code"><span class="k">print</span>(<span class="s">"안녕, Myna!"</span>)</pre>
-<p>실행합니다.</p>
-<pre class="code">./myna 안녕.myn</pre>
-<p>기본 규칙은 세 가지입니다.</p>
-<ul><li>한 줄에 한 문장을 씁니다. 세미콜론은 없습니다.</li><li><code>#</code>부터 줄 끝까지는 주석입니다.</li><li>이름(변수, 함수)은 한글로 지을 수 있습니다.</li></ul>
-<h2 id="s3">3. 값과 변수</h2>
-<p>변수는 <code>let</code>으로 만듭니다.</p>
-<pre class="code"><span class="k">let</span> 나이 = 29
-<span class="k">let</span> 키 = 171.5
-<span class="k">let</span> 이름 = <span class="s">"민지"</span>
-<span class="k">let</span> 학생 = <span class="k">true</span>
-<span class="k">let</span> 없음 = <span class="k">nil</span>
+<p>Create a file named <code>hello.myn</code>:</p>
+<pre class="code"><span class="k">print</span>(<span class="s">&quot;Hello, Myna!&quot;</span>)</pre>
+<p>And run it.</p>
+<pre class="code">./myna hello.myn</pre>
+<p>There are three basic rules.</p>
+<ul><li>Write one statement per line. There are no semicolons.</li><li>From <code>#</code> to the end of the line is a comment.</li><li>Names (variables, functions) can be written in any language, not only in English letters.</li></ul>
+<h2 id="s3">3. Values and variables</h2>
+<p>Variables are made with <code>let</code>.</p>
+<pre class="code"><span class="k">let</span> age = 29
+<span class="k">let</span> height = 171.5
+<span class="k">let</span> name = <span class="s">&quot;Minji&quot;</span>
+<span class="k">let</span> student = <span class="k">true</span>
+<span class="k">let</span> nothing = <span class="k">nil</span>
 
-나이 = 30            <span class="c"># 값 바꾸기</span>
-나이 += 1            <span class="c"># += -= *= /=</span>
-<span class="k">print</span>(나이, 키, 이름, 학생, 없음)</pre>
-<p>계산과 비교는 익숙한 모양입니다.</p>
+age = 30             <span class="c"># change the value</span>
+age += 1             <span class="c"># += -= *= /=</span>
+<span class="k">print</span>(age, height, name, student, nothing)</pre>
+<p>Arithmetic and comparison look the way you expect.</p>
 <pre class="code"><span class="k">print</span>(7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 % 2)     <span class="c"># 9 5 14 3.5 1</span>
 <span class="k">print</span>(1 &lt; 2, 1 == 1, 1 != 2)                 <span class="c"># true true true</span>
 <span class="k">print</span>(<span class="k">true</span> <span class="k">and</span> <span class="k">false</span>, <span class="k">true</span> <span class="k">or</span> <span class="k">false</span>, <span class="k">not</span> <span class="k">true</span>)</pre>
-<p>값의 종류를 바꿀 때는 유형 이름을 함수처럼 부릅니다.</p>
-<pre class="code"><span class="k">print</span>(int(<span class="s">"42"</span>) + 1)          <span class="c"># 43</span>
-<span class="k">print</span>(number(<span class="s">"3.5"</span>) * 2)      <span class="c"># 7</span>
-<span class="k">print</span>(string(29) + <span class="s">"살"</span>)      <span class="c"># 29살</span>
+<p>To change the kind of a value, call the type name like a function.</p>
+<pre class="code"><span class="k">print</span>(int(<span class="s">&quot;42&quot;</span>) + 1)          <span class="c"># 43</span>
+<span class="k">print</span>(number(<span class="s">&quot;3.5&quot;</span>) * 2)      <span class="c"># 7</span>
+<span class="k">print</span>(string(29) + <span class="s">&quot; years&quot;</span>)  <span class="c"># 29 years</span>
 <span class="k">print</span>(int(7.9), bool(0))      <span class="c"># 7 true</span>
-<span class="k">print</span>(number(<span class="s">"글자"</span>))         <span class="c"># nil — 숫자로 읽을 수 없으면 nil</span></pre>
-<h2 id="s4">4. 문자열</h2>
-<p>문자열은 큰따옴표로 적습니다. <code>${ }</code> 안에 식을 쓰면 그 자리에 값이 들어갑니다.</p>
-<pre class="code"><span class="k">let</span> 이름 = <span class="s">"민지"</span>
-<span class="k">let</span> 점수 = [90, 85]
-<span class="k">print</span>(<span class="s">"이름: ${이름}, 평균: ${(점수[0] + 점수[1]) / 2}"</span>)
-<span class="k">print</span>(<span class="s">"글자 그대로: \${이름}"</span>)
-<span class="k">print</span>(<span class="s">"줄\n바꿈"</span>, <span class="s">"따옴표 \"안\""</span>)</pre>
-<p>자주 쓰는 문자열 도구입니다.</p>
-<pre class="code"><span class="k">let</span> 글 = <span class="s">"사과,배,감"</span>
-<span class="k">print</span>(len(글))                       <span class="c"># 6 (글자 수)</span>
-<span class="k">print</span>(split(글, <span class="s">","</span>))                <span class="c"># ["사과", "배", "감"]</span>
-<span class="k">print</span>(string([<span class="s">"a"</span>, <span class="s">"b"</span>], <span class="s">"-"</span>))       <span class="c"># a-b</span>
-<span class="k">print</span>(<span class="s">"배"</span> <span class="k">in</span> 글)                    <span class="c"># true</span>
-<span class="k">for</span> 글자 <span class="k">in</span> <span class="s">"가나"</span> { <span class="k">print</span>(글자) }
-<span class="k">print</span>(list(<span class="s">"가나"</span>))                  <span class="c"># ["가", "나"]</span></pre>
-<h2 id="s5">5. 리스트</h2>
-<p>리스트는 값을 순서대로 담습니다. 자리 번호는 0부터 셉니다.</p>
-<pre class="code"><span class="k">let</span> 과일 = [<span class="s">"사과"</span>, <span class="s">"배"</span>, <span class="s">"감"</span>]
-<span class="k">print</span>(과일[0], 과일[-1])       <span class="c"># 사과 감  (-1은 뒤에서 첫 번째)</span>
-<span class="k">print</span>(과일[9])                 <span class="c"># nil — 없는 자리는 nil</span>
-과일[0] = <span class="s">"포도"</span>               <span class="c"># 있는 자리의 값 바꾸기</span>
-<span class="k">print</span>(len(과일), <span class="s">"배"</span> <span class="k">in</span> 과일)</pre>
-<p>리스트를 바꿀 때는 <code>리스트.이름(...)</code> 모양의 메서드를 씁니다.</p>
-<pre class="code"><span class="k">let</span> 줄 = [3, 1, 2]
-줄.push(5)                 <span class="c"># 뒤에 더하기            [3, 1, 2, 5]</span>
-줄.push([7, 1])            <span class="c"># 리스트의 원소들을 잇기  [3, 1, 2, 5, 7, 1]</span>
-<span class="k">print</span>(줄.pop())            <span class="c"># 뒤에서 빼기 → 1</span>
-<span class="k">print</span>(줄.shift())          <span class="c"># 앞에서 빼기 → 3</span>
-줄.remove(5)               <span class="c"># 값이 5인 원소를 모두 빼기</span>
-줄.sort()                  <span class="c"># 작은 값부터 정렬</span>
-<span class="k">print</span>(줄)                  <span class="c"># [1, 2, 7]</span></pre>
-<p>알아둘 점:</p>
-<ul><li><code>+</code>로 리스트를 합칠 수 없습니다. <code>push</code>를 씁니다.</li><li><code>push</code>에 리스트를 주면 그 안의 원소들이 하나씩 들어갑니다. 리스트를 통째로 원소 하나로 넣으려면 한 번 더 감쌉니다: <code>표.push([[1, 2]])</code>.</li><li>빈 리스트에서 <code>pop()</code>이나 <code>shift()</code>를 하면 <code>nil</code>입니다.</li></ul>
-<h2 id="s6">6. 맵</h2>
-<p>맵은 키와 값을 짝지어 담습니다. 글자 키는 따옴표를 붙입니다.</p>
-<pre class="code"><span class="k">let</span> 사람 = {<span class="s">"이름"</span>: <span class="s">"민지"</span>, <span class="s">"나이"</span>: 29}
-<span class="k">print</span>(사람[<span class="s">"이름"</span>])            <span class="c"># 민지</span>
-<span class="k">print</span>(사람[<span class="s">"주소"</span>])            <span class="c"># nil — 없는 키는 nil</span>
-사람[<span class="s">"도시"</span>] = <span class="s">"서울"</span>          <span class="c"># 넣기 (있는 키면 값을 바꾼다)</span>
-사람[<span class="s">"나이"</span>] += 1
-<span class="k">print</span>(<span class="s">"나이"</span> <span class="k">in</span> 사람, len(사람))</pre>
-<p><strong>따옴표 없는 이름은 변수</strong>입니다. 키를 변수에 담아 쓸 수 있습니다.</p>
-<pre class="code"><span class="k">let</span> 과목 = <span class="s">"수학"</span>
-<span class="k">let</span> 성적 = {<span class="s">"국어"</span>: 90, 과목: 85}     <span class="c"># 변수 '과목'의 값 "수학"이 키</span>
-<span class="k">print</span>(성적[과목], 성적[<span class="s">"수학"</span>])       <span class="c"># 85 85</span></pre>
-<p>맵의 메서드는 리스트와 같은 이름입니다.</p>
-<pre class="code"><span class="k">let</span> 설정 = {<span class="s">"색"</span>: <span class="s">"파랑"</span>, <span class="s">"크기"</span>: 10}
-설정.push({<span class="s">"크기"</span>: 20, <span class="s">"굵게"</span>: <span class="k">true</span>})      <span class="c"># 맵 합치기. 같은 키는 뒤의 값</span>
-설정.remove(<span class="s">"굵게"</span>)                        <span class="c"># 키로 빼기</span>
-설정.remove([<span class="s">"없는키"</span>, <span class="s">"색"</span>])              <span class="c"># 여러 키 빼기. 없는 키는 넘어간다</span>
-<span class="k">print</span>(설정)                                <span class="c"># {"크기": 20}</span>
+<span class="k">print</span>(number(<span class="s">&quot;abc&quot;</span>))          <span class="c"># nil — nil when it cannot be read as a number</span></pre>
+<h2 id="s4">4. Strings</h2>
+<p>Strings are written in double quotes. An expression inside <code>${ }</code> puts its value at that spot.</p>
+<pre class="code"><span class="k">let</span> name = <span class="s">&quot;Minji&quot;</span>
+<span class="k">let</span> scores = [90, 85]
+<span class="k">print</span>(<span class="s">&quot;name: ${name}, average: ${(scores[0] + scores[1]) / 2}&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;literally: \${name}&quot;</span>)
+<span class="k">print</span>(<span class="s">&quot;line\nbreak&quot;</span>, <span class="s">&quot;quotes \&quot;inside\&quot;&quot;</span>)</pre>
+<p>These are the string tools you will use most.</p>
+<pre class="code"><span class="k">let</span> text = <span class="s">&quot;crème,brûlée&quot;</span>
+<span class="k">print</span>(len(text))                     <span class="c"># 12 (number of characters)</span>
+<span class="k">print</span>(split(text, <span class="s">&quot;,&quot;</span>))              <span class="c"># [&quot;crème&quot;, &quot;brûlée&quot;]</span>
+<span class="k">print</span>(string([<span class="s">&quot;a&quot;</span>, <span class="s">&quot;b&quot;</span>], <span class="s">&quot;-&quot;</span>))       <span class="c"># a-b</span>
+<span class="k">print</span>(<span class="s">&quot;brûlée&quot;</span> <span class="k">in</span> text)              <span class="c"># true</span>
+<span class="k">for</span> ch <span class="k">in</span> <span class="s">&quot;éü&quot;</span> { <span class="k">print</span>(ch) }
+<span class="k">print</span>(list(<span class="s">&quot;éü&quot;</span>))                    <span class="c"># [&quot;é&quot;, &quot;ü&quot;]</span></pre>
+<h2 id="s5">5. Lists</h2>
+<p>A list holds values in order. Indexes count from 0.</p>
+<pre class="code"><span class="k">let</span> fruits = [<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;pear&quot;</span>, <span class="s">&quot;fig&quot;</span>]
+<span class="k">print</span>(fruits[0], fruits[-1])   <span class="c"># apple fig  (-1 is the first from the end)</span>
+<span class="k">print</span>(fruits[9])               <span class="c"># nil — a slot that does not exist is nil</span>
+fruits[0] = <span class="s">&quot;grape&quot;</span>            <span class="c"># change the value of an existing slot</span>
+<span class="k">print</span>(len(fruits), <span class="s">&quot;pear&quot;</span> <span class="k">in</span> fruits)</pre>
+<p>To change a list, use methods of the form <code>list.name(...)</code>.</p>
+<pre class="code"><span class="k">let</span> queue = [3, 1, 2]
+queue.push(5)              <span class="c"># append to the end                [3, 1, 2, 5]</span>
+queue.push([7, 1])         <span class="c"># append the elements of a list    [3, 1, 2, 5, 7, 1]</span>
+<span class="k">print</span>(queue.pop())         <span class="c"># remove from the end → 1</span>
+<span class="k">print</span>(queue.shift())       <span class="c"># remove from the front → 3</span>
+queue.remove(5)            <span class="c"># remove every element whose value is 5</span>
+queue.sort()               <span class="c"># sort from the smallest value</span>
+<span class="k">print</span>(queue)               <span class="c"># [1, 2, 7]</span></pre>
+<p>Things to know:</p>
+<ul><li>You cannot join lists with <code>+</code>. Use <code>push</code>.</li><li>When <code>push</code> is given a list, the elements inside go in one by one. To put the whole list in as a single element, wrap it once more: <code>table.push([[1, 2]])</code>.</li><li><code>pop()</code> or <code>shift()</code> on an empty list gives <code>nil</code>.</li></ul>
+<h2 id="s6">6. Maps</h2>
+<p>A map holds keys paired with values. Literal text keys take quotes.</p>
+<pre class="code"><span class="k">let</span> person = {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Minji&quot;</span>, <span class="s">&quot;age&quot;</span>: 29}
+<span class="k">print</span>(person[<span class="s">&quot;name&quot;</span>])          <span class="c"># Minji</span>
+<span class="k">print</span>(person[<span class="s">&quot;address&quot;</span>])       <span class="c"># nil — a missing key is nil</span>
+person[<span class="s">&quot;city&quot;</span>] = <span class="s">&quot;Seoul&quot;</span>       <span class="c"># put a value in (if the key exists, its value changes)</span>
+person[<span class="s">&quot;age&quot;</span>] += 1
+<span class="k">print</span>(<span class="s">&quot;age&quot;</span> <span class="k">in</span> person, len(person))</pre>
+<p><strong>An unquoted name is a variable.</strong> You can keep a key in a variable and use it.</p>
+<pre class="code"><span class="k">let</span> subject = <span class="s">&quot;math&quot;</span>
+<span class="k">let</span> grades = {<span class="s">&quot;Korean&quot;</span>: 90, subject: 85}   <span class="c"># the value of the variable 'subject', &quot;math&quot;, is the key</span>
+<span class="k">print</span>(grades[subject], grades[<span class="s">&quot;math&quot;</span>])     <span class="c"># 85 85</span></pre>
+<p>Map methods have the same names as list methods.</p>
+<pre class="code"><span class="k">let</span> settings = {<span class="s">&quot;color&quot;</span>: <span class="s">&quot;blue&quot;</span>, <span class="s">&quot;size&quot;</span>: 10}
+settings.push({<span class="s">&quot;size&quot;</span>: 20, <span class="s">&quot;bold&quot;</span>: <span class="k">true</span>})  <span class="c"># merge maps. For equal keys, the later value wins</span>
+settings.remove(<span class="s">&quot;bold&quot;</span>)                    <span class="c"># remove by key</span>
+settings.remove([<span class="s">&quot;missing_key&quot;</span>, <span class="s">&quot;color&quot;</span>])  <span class="c"># remove several keys. Missing keys are skipped</span>
+<span class="k">print</span>(settings)                            <span class="c"># {&quot;size&quot;: 20}</span>
 
-<span class="k">let</span> 점수 = {<span class="s">"민지"</span>: 90, <span class="s">"가람"</span>: 75, <span class="s">"하늘"</span>: 82}
-점수.sort()                    <span class="c"># 키로 정렬</span>
-<span class="k">print</span>(점수)
-점수.sort_by_value()           <span class="c"># 값으로 정렬</span>
-<span class="k">print</span>(점수)
-<span class="k">print</span>(list(점수))              <span class="c"># 키 목록</span></pre>
-<p><code>if</code>, <code>list</code>, <code>string</code> 같은 예약어와 같은 글자는 키로 쓸 수 없습니다.</p>
-<h2 id="s7">7. 조건과 반복</h2>
-<pre class="code"><span class="k">let</span> 점수 = 82
-<span class="k">if</span> 점수 &gt;= 90 {
-  <span class="k">print</span>(<span class="s">"우수"</span>)
-} <span class="k">else</span> <span class="k">if</span> 점수 &gt;= 80 {
-  <span class="k">print</span>(<span class="s">"보통"</span>)
+<span class="k">let</span> scores = {<span class="s">&quot;Minji&quot;</span>: 90, <span class="s">&quot;Garam&quot;</span>: 82, <span class="s">&quot;Haneul&quot;</span>: 75}
+scores.sort()                  <span class="c"># sort by key</span>
+<span class="k">print</span>(scores)
+scores.sort_by_value()         <span class="c"># sort by value</span>
+<span class="k">print</span>(scores)
+<span class="k">print</span>(list(scores))            <span class="c"># the list of keys</span></pre>
+<p>Text that matches a reserved word, such as <code>if</code>, <code>list</code>, or <code>string</code>, cannot be used as a key.</p>
+<h2 id="s7">7. Conditions and loops</h2>
+<pre class="code"><span class="k">let</span> score = 82
+<span class="k">if</span> score &gt;= 90 {
+  <span class="k">print</span>(<span class="s">&quot;excellent&quot;</span>)
+} <span class="k">else</span> <span class="k">if</span> score &gt;= 80 {
+  <span class="k">print</span>(<span class="s">&quot;average&quot;</span>)
 } <span class="k">else</span> {
-  <span class="k">print</span>(<span class="s">"노력"</span>)
+  <span class="k">print</span>(<span class="s">&quot;needs work&quot;</span>)
 }</pre>
-<p><code>for</code>는 범위, 리스트, 맵, 문자열을 돕니다.</p>
+<p><code>for</code> goes over a range, a list, a map, or a string.</p>
 <pre class="code"><span class="k">for</span> i <span class="k">in</span> 0..3 { <span class="k">print</span>(i) }                    <span class="c"># 0 1 2</span>
 
-<span class="k">let</span> 과일 = [<span class="s">"사과"</span>, <span class="s">"배"</span>]
-<span class="k">for</span> 이름 <span class="k">in</span> 과일 { <span class="k">print</span>(이름) }
-<span class="k">for</span> i <span class="k">in</span> 0..len(과일) { <span class="k">print</span>(i, 과일[i]) }
+<span class="k">let</span> fruits = [<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;pear&quot;</span>]
+<span class="k">for</span> name <span class="k">in</span> fruits { <span class="k">print</span>(name) }
+<span class="k">for</span> i <span class="k">in</span> 0..len(fruits) { <span class="k">print</span>(i, fruits[i]) }
 
-<span class="k">let</span> 값 = {<span class="s">"가"</span>: 1, <span class="s">"나"</span>: 2}
-<span class="k">for</span> 키 <span class="k">in</span> 값 { <span class="k">print</span>(키, 값[키]) }            <span class="c"># 맵은 키를 돈다</span></pre>
-<p><code>while</code>은 조건이 참인 동안 반복합니다. <code>break</code>로 나가고 <code>continue</code>로 다음 차례로 넘어갑니다.</p>
+<span class="k">let</span> values = {<span class="s">&quot;a&quot;</span>: 1, <span class="s">&quot;b&quot;</span>: 2}
+<span class="k">for</span> key <span class="k">in</span> values { <span class="k">print</span>(key, values[key]) } <span class="c"># a map goes over its keys</span></pre>
+<p><code>while</code> repeats as long as the condition is true. <code>break</code> leaves the loop and <code>continue</code> moves on to the next round.</p>
 <pre class="code"><span class="k">let</span> n = 0
 <span class="k">while</span> <span class="k">true</span> {
   n += 1
@@ -207,93 +171,93 @@ footer div{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-co
   <span class="k">if</span> n &gt; 7 { <span class="k">break</span> }
   <span class="k">print</span>(n)                                    <span class="c"># 1 3 5 7</span>
 }</pre>
-<h2 id="s8">8. 함수와 유형</h2>
-<pre class="code"><span class="k">fn</span> 더하기(a, b) {
+<h2 id="s8">8. Functions and types</h2>
+<pre class="code"><span class="k">fn</span> add(a, b) {
   <span class="k">return</span> a + b
 }
-<span class="k">print</span>(더하기(1, 2))</pre>
-<p>인자와 결과에 유형을 적어 두면 실행 중에 검사합니다. 적지 않은 곳은 검사하지 않습니다.</p>
-<pre class="code"><span class="k">fn</span> 평균(점수들: [number]) -&gt; number {
-  <span class="k">let</span> 합 = 0
-  <span class="k">for</span> 점 <span class="k">in</span> 점수들 { 합 += 점 }
-  <span class="k">return</span> 합 / len(점수들)
+<span class="k">print</span>(add(1, 2))</pre>
+<p>If you write types on the parameters and the result, they are checked at run time. Places you do not annotate are not checked.</p>
+<pre class="code"><span class="k">fn</span> average(points: [number]) -&gt; number {
+  <span class="k">let</span> sum = 0
+  <span class="k">for</span> p <span class="k">in</span> points { sum += p }
+  <span class="k">return</span> sum / len(points)
 }
 
-<span class="k">let</span> 이름: string = <span class="s">"민지"</span>
-<span class="k">let</span> 나이: int? = <span class="k">nil</span>                  <span class="c"># int 또는 nil</span>
-<span class="k">print</span>(평균([90, 85.5]), 이름, 나이)</pre>
-<div class="tw"><table><thead><tr><th>유형 표기</th><th>뜻</th></tr></thead><tbody><tr><td><code>int</code> <code>number</code> <code>string</code> <code>bool</code> <code>any</code> <code>list</code> <code>map</code> <code>fn</code></td><td>기본 유형</td></tr><tr><td><code>[string]</code></td><td>문자열의 리스트</td></tr><tr><td><code>{이름: string, 나이: int}</code></td><td>그 키들을 가진 맵 (유형에서는 키에 따옴표를 붙이지 않는다)</td></tr><tr><td><code>["긍정", "부정"]</code></td><td>이 문자열들 중 하나</td></tr><tr><td><code>int?</code></td><td><code>int</code> 또는 <code>nil</code></td></tr></tbody></table></div>
-<p>유형이 맞지 않으면 실행이 멈추고 무엇이 틀렸는지 알려줍니다.</p>
-<h2 id="s9">9. 에이전트에게 묻기</h2>
-<h3>선언</h3>
-<p>쓸 에이전트를 <strong>파일 맨 위에</strong> 선언합니다. 처음 선언한 것이 기본 에이전트입니다.</p>
+<span class="k">let</span> name: string = <span class="s">&quot;Minji&quot;</span>
+<span class="k">let</span> age: int? = <span class="k">nil</span>                   <span class="c"># int or nil</span>
+<span class="k">print</span>(average([90, 85.5]), name, age)</pre>
+<div class="tw"><table><thead><tr><th>Type annotation</th><th>Meaning</th></tr></thead><tbody><tr><td><code>int</code> <code>number</code> <code>string</code> <code>bool</code> <code>any</code> <code>list</code> <code>map</code> <code>fn</code></td><td>Basic types</td></tr><tr><td><code>[string]</code></td><td>A list of strings</td></tr><tr><td><code>{name: string, age: int}</code></td><td>A map that has those keys (in a type, keys do not take quotes)</td></tr><tr><td><code>[&quot;positive&quot;, &quot;negative&quot;]</code></td><td>One of these strings</td></tr><tr><td><code>int?</code></td><td><code>int</code> or <code>nil</code></td></tr></tbody></table></div>
+<p>If a type does not match, the run stops and tells you what was wrong.</p>
+<h2 id="s9">9. Asking an agent</h2>
+<h3>Declaration</h3>
+<p>Declare the agents you use <strong>at the top of the file</strong>. The first one declared is the default agent.</p>
 <pre class="code"><span class="k">agent</span> claude                                             <span class="c"># Claude Code</span>
-<span class="k">agent</span> 검토자 = claude {model: <span class="s">"sonnet"</span>, tools: [<span class="s">"Read"</span>, <span class="s">"Grep"</span>], dir: <span class="s">"."</span>}
-<span class="k">agent</span> 코덱스 = codex                                      <span class="c"># Codex CLI</span>
-<span class="k">agent</span> 제미니 = gemini                                     <span class="c"># Gemini CLI</span>
-<span class="k">agent</span> 내것 = cli {cmd: <span class="s">"my-agent"</span>, args: [<span class="s">"--quiet"</span>]}     <span class="c"># 그 밖의 프로그램</span></pre>
-<p>옵션은 <code>cmd</code>(실행 파일), <code>args</code>, <code>model</code>, <code>system</code>(시스템 프롬프트), <code>dir</code>(작업 폴더)이고, <code>claude</code>에는 <code>tools</code>, <code>permission</code>, <code>bare</code>가 더 있습니다.</p>
-<h3>호출</h3>
-<p><code>ask(이름) -&gt; 유형 /* 프롬프트 */</code> 모양으로 부릅니다.</p>
+<span class="k">agent</span> reviewer = claude {model: <span class="s">&quot;sonnet&quot;</span>, tools: [<span class="s">&quot;Read&quot;</span>, <span class="s">&quot;Grep&quot;</span>], dir: <span class="s">&quot;.&quot;</span>}
+<span class="k">agent</span> coder = codex                                      <span class="c"># Codex CLI</span>
+<span class="k">agent</span> gem = gemini                                       <span class="c"># Gemini CLI</span>
+<span class="k">agent</span> mine = cli {cmd: <span class="s">&quot;my-agent&quot;</span>, args: [<span class="s">&quot;--quiet&quot;</span>]}    <span class="c"># any other program</span></pre>
+<p>The options are <code>cmd</code> (the executable), <code>args</code>, <code>model</code>, <code>system</code> (system prompt), and <code>dir</code> (working folder), and <code>claude</code> also has <code>tools</code>, <code>permission</code>, and <code>bare</code>.</p>
+<h3>Calling</h3>
+<p>Call in the form <code>ask(name) -&gt; type /* prompt */</code>.</p>
 <pre class="code"><span class="k">agent</span> claude
 
-<span class="k">let</span> 답 = <span class="k">ask</span>() /* 바다가 파란 이유를 한 문장으로 */         <span class="c"># 문자열로 받는다</span>
-<span class="k">let</span> 합 = <span class="k">ask</span>() -&gt; int /* 1부터 100까지 3의 배수의 합은? */
-<span class="k">print</span>(합 + 1)                                               <span class="c"># 진짜 숫자라서 바로 계산</span>
+<span class="k">let</span> answer = <span class="k">ask</span>() /* Why the sea is blue, in one sentence */    <span class="c"># received as a string</span>
+<span class="k">let</span> sum = <span class="k">ask</span>() -&gt; int /* What is the sum of the multiples of 3 from 1 to 100? */
+<span class="k">print</span>(sum + 1)                                                   <span class="c"># a real number, so you can compute right away</span>
 
-<span class="k">let</span> 일정 = <span class="k">ask</span>(claude) -&gt; [{시간: string, 장소: string}] /*
-  다음 메모에서 일정을 뽑아줘.
+<span class="k">let</span> schedule = <span class="k">ask</span>(claude) -&gt; [{time: string, place: string}] /*
+  Pull the appointments out of the following memo.
 
-  내일 10시 회의실 A, 오후 3시 카페
+  Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
 */
-<span class="k">for</span> 항목 <span class="k">in</span> 일정 { <span class="k">print</span>(항목[<span class="s">"시간"</span>], 항목[<span class="s">"장소"</span>]) }</pre>
-<ul><li><code>ask()</code>처럼 이름을 비우면 기본 에이전트에게 묻습니다.</li><li><code>-&gt; 유형</code>을 적으면 그 모양의 값으로 받고, 생략하면 문자열로 받습니다.</li><li><code>/* */</code> 안은 주석이 아니라 에이전트에게 보낼 글입니다. 여러 줄을 쓸 수 있습니다.</li><li>글 안의 <code>${식}</code>은 값으로 바뀝니다. 리스트와 맵은 JSON으로 들어갑니다.</li><li><code>ask</code>는 값이 필요한 자리 어디에나 쓸 수 있습니다: <code>if ask() -&gt; bool /* ... */ { ... }</code>.</li></ul>
-<p>함수로 감싸 두면 쓰기 편합니다.</p>
+<span class="k">for</span> item <span class="k">in</span> schedule { <span class="k">print</span>(item[<span class="s">&quot;time&quot;</span>], item[<span class="s">&quot;place&quot;</span>]) }</pre>
+<ul><li>If you leave the name empty, as in <code>ask()</code>, the default agent is asked.</li><li>If you write <code>-&gt; type</code>, you receive a value of that shape; if you omit it, you receive a string.</li><li>What is inside <code>/* */</code> is not a comment but the text sent to the agent. It can span multiple lines.</li><li><code>${expr}</code> inside the text is replaced by its value. Lists and maps go in as JSON.</li><li><code>ask</code> can be used anywhere a value is needed: <code>if ask() -&gt; bool /* ... */ { ... }</code>.</li></ul>
+<p>Wrapping a call in a function makes it handy to use.</p>
 <pre class="code"><span class="k">agent</span> claude
 
-<span class="k">fn</span> 요약(글: string) -&gt; [string] {
+<span class="k">fn</span> summarize(text: string) -&gt; [string] {
   <span class="k">return</span> <span class="k">ask</span>() -&gt; [string] /*
-    다음 글의 핵심을 세 줄 이내로 뽑아줘.
+    Pull out the key points of the following text in at most three lines.
 
-    ${글}
+    ${text}
   */
 }</pre>
-<h3>설치 없이 시험하기</h3>
-<p>저장소에 가짜 에이전트가 들어 있습니다. 진짜 에이전트 없이 흐름을 시험할 때 씁니다.</p>
-<pre class="code"><span class="k">agent</span> 모의 = claude {cmd: <span class="s">"test/mock_claude.py"</span>}
-<span class="k">print</span>(<span class="k">ask</span>() -&gt; int /* 아무 숫자 */)</pre>
-<h2 id="s10">10. 입력, 인자, 로그</h2>
-<pre class="code"><span class="k">let</span> 인자 = args()                    <span class="c"># ./myna 파일.myn 가 3  →  ["가", "3"]</span>
-<span class="k">let</span> 이름 = input(<span class="s">"이름: "</span>)           <span class="c"># 한 줄 입력받기. 언제나 문자열</span>
-<span class="k">let</span> 나이 = int(input(<span class="s">"나이: "</span>))      <span class="c"># 숫자는 바꿔서 쓴다</span>
-log(<span class="s">"받은 값"</span>, 이름, 나이)           <span class="c"># 화면 없이 로그 파일에만 남기기</span>
-sleep(0.5)                           <span class="c"># 0.5초 멈춤</span></pre>
-<p>실행하는 동안 화면에 나온 것은 <strong>로그 파일에도 자동으로 남습니다.</strong> 로그 파일은 스크립트 옆에 같은 이름으로 생기고(<code>a.myn</code> → <code>a.log</code>), <code>--log</code>로 바꿀 수 있습니다.</p>
-<pre class="code">./myna --log 실행.log 스크립트.myn 인자1 인자2</pre>
-<pre class="code"><span class="c"># 스크립트.myn</span>
+<h3>Trying it without installing anything</h3>
+<p>The repository includes mock agents. Use them to try out the flow without a real agent.</p>
+<pre class="code"><span class="k">agent</span> mock = claude {cmd: <span class="s">&quot;test/mock_claude.py&quot;</span>}
+<span class="k">print</span>(<span class="k">ask</span>() -&gt; int /* any number */)</pre>
+<h2 id="s10">10. Input, arguments, and logging</h2>
+<pre class="code"><span class="k">let</span> argv = args()                    <span class="c"># ./myna file.myn a 3  →  [&quot;a&quot;, &quot;3&quot;]</span>
+<span class="k">let</span> name = input(<span class="s">&quot;Name: &quot;</span>)           <span class="c"># read one line. Always a string</span>
+<span class="k">let</span> age = int(input(<span class="s">&quot;Age: &quot;</span>))        <span class="c"># convert it to use it as a number</span>
+log(<span class="s">&quot;received&quot;</span>, name, age)           <span class="c"># write to the log file only, not to the screen</span>
+sleep(0.5)                           <span class="c"># pause for 0.5 seconds</span></pre>
+<p>Everything that appears on the screen during a run is <strong>also written to the log file automatically.</strong> The log file is created next to the script under the same name (<code>a.myn</code> → <code>a.log</code>), and you can change it with <code>--log</code>.</p>
+<pre class="code">./myna --log run.log script.myn arg1 arg2</pre>
+<pre class="code"># script.myn
 
-(2026-01-02 03:04:05 시작)
+(2026-01-02 03:04:05 start)
 
-이름: 민지
-받은 값 민지 29
-[ask] claude: 다음 글의 핵심을 세 줄 이내로 뽑아줘. …
-[answer] claude: ["첫째", "둘째"]
+Name: Minji
+received Minji 29
+[ask] claude: Pull out the key points of the following text in at most three lines. …
+[answer] claude: [&quot;first&quot;, &quot;second&quot;]
 
-(2026-01-02 03:04:12 종료)</pre>
-<ul><li><code>print</code> 출력, <code>input</code>의 안내 글과 입력, 오류 메시지는 화면에 나온 그대로 남습니다.</li><li>에이전트에 보낸 프롬프트는 <code>[ask]</code>로 100자까지, 돌아온 결과는 <code>[answer]</code>로 남습니다.</li><li>실행할 때마다 지우지 않고 뒤에 이어 씁니다.</li></ul>
-<h2 id="s11">11. 변수 해제</h2>
-<p>큰 값을 다 썼으면 <code>free</code>로 변수를 없앨 수 있습니다.</p>
-<pre class="code"><span class="k">let</span> 로그 = []
-<span class="k">for</span> i <span class="k">in</span> 0..1000 { 로그.push(<span class="s">"줄 ${i}"</span>) }
-<span class="k">let</span> 개수 = len(로그)
-<span class="k">free</span> 로그                <span class="c"># 여기서부터 '로그'는 없는 변수</span>
-gc()                     <span class="c"># 바로 메모리를 돌려받고 싶을 때</span>
-<span class="k">print</span>(개수)</pre>
-<p><code>free</code>를 쓰지 않아도 블록 안에서 만든 변수는 블록이 끝나면 사라집니다.</p>
-<h2 id="s12">12. 더 보기</h2>
-<ul><li><a href="https://github.com/sogwon/myna/blob/main/examples/sample.myn"><code>examples/sample.myn</code></a> — 이 가이드의 내용을 한 프로그램에 모은 성적표 예제</li><li><a href="https://github.com/sogwon/myna/blob/main/examples/features.myn"><code>examples/features.myn</code></a> — 기능별 짧은 예</li><li><a href="grammar.html">문법 정리</a> — 모든 규칙을 표로 모은 문서</li></ul>
+(2026-01-02 03:04:12 end)</pre>
+<ul><li><code>print</code> output, the prompt text and input of <code>input</code>, and error messages are recorded exactly as they appeared on screen.</li><li>A prompt sent to an agent is recorded as <code>[ask]</code>, up to 100 characters, and the returned result as <code>[answer]</code>.</li><li>The file is not cleared on each run; new output is appended to the end.</li></ul>
+<h2 id="s11">11. Freeing variables</h2>
+<p>When you are done with a large value, you can remove the variable with <code>free</code>.</p>
+<pre class="code"><span class="k">let</span> lines = []
+<span class="k">for</span> i <span class="k">in</span> 0..1000 { lines.push(<span class="s">&quot;line ${i}&quot;</span>) }
+<span class="k">let</span> count = len(lines)
+<span class="k">free</span> lines               <span class="c"># from here on, 'lines' is no longer a variable</span>
+gc()                     <span class="c"># when you want the memory back right away</span>
+<span class="k">print</span>(count)</pre>
+<p>Even without <code>free</code>, variables made inside a block disappear when the block ends.</p>
+<h2 id="s12">12. See also</h2>
+<ul><li><a href="https://github.com/sogwon/myna/blob/main/examples/sample.myn"><code>examples/sample.myn</code></a> — a report card example that gathers what this guide covers into one program</li><li><a href="https://github.com/sogwon/myna/blob/main/examples/features.myn"><code>examples/features.myn</code></a> — short examples for each feature</li><li><a href="grammar.html">grammar reference</a> — every rule collected in tables</li></ul>
 </main>
 </div>
-<footer><div><span>Myna 1.0 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE">MIT 라이선스</a> · © 2026 Sogwon Choé</span><span>바이트코드 인터프리터 · C 구현</span></div></footer>
+<footer><div><span>Myna 1.0 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span><span data-i18n="foot_tag">Bytecode interpreter · written in C</span></div></footer>
 </body>
 </html>

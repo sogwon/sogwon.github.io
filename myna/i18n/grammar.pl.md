@@ -1,0 +1,251 @@
+# Gramatyka Myny
+
+To pełna gramatyka języka Myna. Jeśli dopiero zaczynasz, zacznij od [przewodnika](guide.md). Instalacja, sposób uruchamiania i uwagi o implementacji znajdują się w [README](../README.md).
+
+## 1. Podstawowe reguły
+
+- Jedna instrukcja w wierszu, bez średników. Bloki zapisuje się w `{ }`.
+- Komentarz ciągnie się od `#` do końca wiersza.
+- Identyfikatory można pisać w dowolnym języku, nie tylko literami angielskimi.
+- Wywołania zawsze mają nawiasy: `f(x)`, `print(a, b)`, `ask()`.
+
+## 2. Słowa zastrzeżone
+
+| Grupa | Słowa zastrzeżone |
+|---|---|
+| Deklarowanie i zwalnianie | `agent` `let` `fn` `free` |
+| Sterowanie | `if` `else` `while` `for` `in` `break` `continue` `return` |
+| Wywołania | `ask` `print` |
+| Wartości | `true` `false` `nil` |
+| Logika | `and` `or` `not` |
+| Typy | `int` `number` `string` `bool` `any` `list` `map` |
+
+Słowa zastrzeżonego nie można użyć jako nazwy zmiennej ani funkcji, ani jako klucza mapy.
+
+## 3. Wartości
+
+| Rodzaj | Zapis |
+|---|---|
+| Liczba | `42`, `3.5`, `-1` |
+| Ciąg znaków | `"text"` — `${expr}` wstawia wartość; dosłowne `${` zapisuje się jako `\$` |
+| Wartość logiczna, nic | `true`, `false`, `nil` |
+| Lista | `[1, 2, 3]` |
+| Mapa | `{"name": "Minji", 1: "a", key_var: 85, "final " + subject: 70}` |
+| Funkcja | Funkcja pierwszoklasowa deklarowana za pomocą `fn` (bez domknięć) |
+
+Klucze mapy są zwykłymi wyrażeniami. Klucze będące dosłownym tekstem zapisuje się w cudzysłowach, a nazwa bez cudzysłowów jest odczytywana jako zmienna: w `{subject: 85}` kluczem jest wartość zmiennej `subject`. Kluczami mogą być ciągi znaków, liczby i wartości logiczne.
+
+## 4. Zmienne
+
+```myna
+let x = 1
+let name: string = "Minji"     # adnotacja typu jest opcjonalna
+x = 2
+x += 1                         # += -= *= /=
+free x                         # zwolnienie. free a, b też działa
+```
+
+- Użycie zwolnionej zmiennej jest błędem (błędem kompilacji w przypadku zmiennych lokalnych, błędem wykonania w przypadku zmiennych globalnych). Po ponownym zadeklarowaniu za pomocą `let` można jej znowu używać.
+- Zmienną lokalną można zwolnić tylko w bloku, w którym została zadeklarowana. Zmienne globalne można zwalniać w dowolnym miejscu.
+- Funkcji nie można zwalniać.
+- Nawet bez `free` zmienne lokalne znikają, gdy kończy się ich blok.
+
+## 5. Operatory
+
+| Grupa | Operatory |
+|---|---|
+| Arytmetyka | `+` `-` `*` `/` `%`, jednoargumentowy `-` |
+| Łączenie ciągów znaków | `"a" + value` |
+| Porównanie | `==` `!=` `<` `<=` `>` `>=` |
+| Logika | `and` `or` `not` |
+| Przynależność | `value in list`, `key in map`, `character in string` |
+
+- `==` i `!=` porównują zawartość list i map (w mapach kolejność kluczy nie ma znaczenia).
+- `+` i `-` nie można stosować do list i map. Zmienia się je wyłącznie metodami.
+
+## 6. Dostęp w nawiasach kwadratowych
+
+W nawiasach kwadratowych umieszcza się zwykłe wyrażenie. Dla listy podaj indeks (liczony od 0), dla mapy podaj klucz.
+
+```myna
+m["name"]                      # kluczem jest tekst "name"
+xs[0]   xs[-1]                 # liczby bez zmian
+m[key_var]   xs[i]   xs[i + 1] # wartość zmiennej albo wyrażenia
+m["name"] = "value"            # zapis. += i podobne też działają
+```
+
+- `m[name]` używa wartości zmiennej `name` jako klucza. Klucze będące dosłownym tekstem zapisuje się w cudzysłowach.
+- Zapis `m.name` nie istnieje. `${ }` nie używa się w miejscu klucza (`${ }` używa się tylko wewnątrz ciągów znaków i promptów).
+- Odczyt miejsca, które nie istnieje, daje `nil` zarówno dla list, jak i dla map: `xs[99]`, `m["missing_key"]`. Wstawienie wartości w nieistniejące miejsce listy (`xs[99] = 1`) jest błędem; aby dopisać element, użyj `xs.push(value)`.
+- Nawiasami kwadratowymi nie da się wyjąć znaku z ciągu znaków. Użyj `for character in string` albo `list(string)`.
+
+## 7. Sterowanie przebiegiem
+
+```myna
+if condition { ... } else if condition { ... } else { ... }
+while condition { ... }
+for i in 0..10 { ... }         # zakres
+for x in a_list { ... }
+for k in a_map { ... }         # przechodzi po kluczach
+for c in "string" { ... }      # przechodzi po znakach
+break
+continue
+```
+
+## 8. Funkcje
+
+```myna
+fn add(a: int, b: int) -> int {        # adnotacje typów są opcjonalne
+  return a + b
+}
+print(add(1, 2))
+```
+
+## 9. Adnotacje typów
+
+| Zapis | Znaczenie |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Typy podstawowe |
+| `[T]` | Lista elementów typu T |
+| `{key: T, ...}` | Mapa, która ma te klucze. Klucze zapisuje się jako same nazwy: `{name: string}`. W cudzysłowy ujmuje się tylko klucze, których nie da się zapisać jako nazwy: `{"final score": int}` |
+| `["a", "b"]` | Jeden z tych ciągów znaków (podaj co najmniej dwa) |
+| `T?` | T albo `nil` |
+
+- Typy zapisuje się w `let name: type`, przy parametrach funkcji i w `-> return type` oraz w `ask(...) -> type`.
+- W czasie wykonania sprawdzane są tylko miejsca opatrzone adnotacją.
+- Zapis `"a"|"b"` nie istnieje.
+
+## 10. Konwersja typów
+
+Wywołanie nazwy typu jak funkcji konwertuje wartość na ten typ.
+
+| Wywołanie | Wynik |
+|---|---|
+| `string(value)` | Wartość jako tekst. `string(29)` → `"29"` |
+| `string(list, separator)` | Elementy połączone separatorem. `string(["a", "b"], ", ")` → `"a, b"` |
+| `number(value)` | Jako liczba. Ciąg znaków, którego nie da się odczytać, daje `nil`; `true`/`false` dają `1`/`0` |
+| `int(value)` | Jako liczba całkowita, z odrzuceniem części ułamkowej. `int("-2.9")` → `-2` |
+| `bool(value)` | Tylko `nil` i `false` dają `false`; wszystko inne daje `true` (także `0` i `""` dają `true`) |
+| `list(value)` | Lista jest kopiowana, ciąg znaków staje się listą swoich znaków, mapa listą swoich kluczy |
+| `map(value)` | Mapa jest kopiowana, lista postaci `[[key, value], ...]` staje się mapą |
+
+- Wartości rodzaju, którego nie da się przekonwertować (`number([1])`, `list(3)` i tak dalej), powodują błąd wykonania.
+- Kopie są płytkie.
+- `any` nie ma funkcji konwersji. Zapisanie samej nazwy typu, bez nawiasów, jest błędem kompilacji.
+
+## 11. Metody list i map
+
+Wywołuje się je wyłącznie w postaci `target.name(args)`. Wszystkie zmieniają obiekt docelowy w miejscu.
+
+| Wywołanie | Działanie | Zwraca |
+|---|---|---|
+| `xs.push(value)` | Dopisuje na końcu | `xs` |
+| `xs.push(list)` | Dopisuje elementy na końcu | `xs` |
+| `m.push(map)` | Scala mapę. Przy jednakowych kluczach wygrywa wartość z późniejszej mapy | `m` |
+| `xs.remove(value)` | Usuwa każdy element równy tej wartości | `xs` |
+| `xs.remove([value, ...])` | Usuwa wszystkie wartości znajdujące się na liście | `xs` |
+| `m.remove(key)` | Usuwa parę klucz:wartość według klucza | `m` |
+| `m.remove([key, ...])` | Usuwa klucze znajdujące się na liście | `m` |
+| `xs.sort()` | Sortuje według wartości | `xs` |
+| `m.sort()` | Sortuje według klucza | `m` |
+| `m.sort_by_value()` | Sortuje według wartości (tak jak `sort()` na liście) | `m` |
+| `xs.shift()` | Usuwa z początku (tylko listy) | Usunięta wartość (`nil`, jeśli lista jest pusta) |
+| `xs.pop()` | Usuwa z końca (tylko listy) | Usunięta wartość (`nil`, jeśli lista jest pusta) |
+
+- Ta sama nazwa robi to samo na listach i mapach: `push` dodaje, `remove` usuwa, `sort` sortuje.
+- Jedynym sposobem wstawienia do mapy pojedynczej pary klucz:wartość jest `m["key"] = value`. Nie ma `m.set` ani `m.add`.
+- Wszystkie metody oprócz `shift` i `pop` zwracają obiekt docelowy, więc wywołania można łączyć w łańcuch: `m.push({"a": 1}).remove("b")`.
+- Gdy `push` albo `remove` dostaje listę, zawsze przetwarza jej elementy pojedynczo. Aby potraktować samą listę jako jeden element, obejmij ją nawiasami jeszcze raz: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
+- `remove` po prostu pomija brakujące wartości, brakujące klucze i wartości, które nie mogą być kluczami (`nil` i tak dalej). W argumencie metody klucz jest wartością, więc zapisz go jako ciąg znaków: `m.remove("name")`.
+- Kolejność sortowania to wartości logiczne < liczby < ciągi znaków < wszystko inne, a równe wartości zachowują pierwotną kolejność. `nil`, listy, mapy i funkcje trafiają na koniec w pierwotnej kolejności.
+- Po kropce mogą wystąpić tylko te metody. Nazwy metod nie są słowami zastrzeżonymi, więc można ich używać jako nazw zmiennych.
+- Listę kluczy mapy uzyskasz za pomocą `list(m)`.
+
+Przypadki, które powodują błąd wykonania:
+
+| Wywołanie | Błąd wykonania |
+|---|---|
+| `push` | Obiekt docelowy nie jest ani listą, ani mapą; mapa dostała wartość, która nie jest mapą |
+| `remove` `sort` `sort_by_value` | Obiekt docelowy nie jest ani listą, ani mapą |
+| `shift` `pop` | Obiekt docelowy nie jest listą |
+
+Nieznana nazwa metody, błędna liczba argumentów i `xs.shift` bez nawiasów są błędami kompilacji.
+
+## 12. Funkcje wbudowane
+
+| Funkcja | Działanie |
+|---|---|
+| `print(value, ...)` | Wypisuje wartości w jednym wierszu |
+| `len(value)` | Liczba znaków w ciągu znaków, liczba elementów listy albo mapy |
+| `type(value)` | Nazwa typu jako ciąg znaków |
+| `split(string, separator)` | Lista fragmentów ciągu znaków |
+| `args()` | Argumenty podane przy uruchomieniu po nazwie skryptu (lista ciągów znaków) |
+| `input()`, `input(prompt text)` | Wczytuje jeden wiersz w trakcie wykonania. Zawsze ciąg znaków (`""` na końcu wejścia) |
+| `log(value, ...)` | Zapisuje jeden wiersz tylko do pliku logu, bez wypisywania go na ekranie |
+| `sleep(seconds)` | Wstrzymuje działanie na podany czas. Ułamki są dozwolone |
+| `to_json(value)`, `from_json(string)` | Konwertuje na JSON, odczytuje JSON |
+| `gc()` | Uruchamia GC od razu |
+| `clock()` `sqrt(x)` `floor(x)` | Czas CPU zużyty przez program (w sekundach), pierwiastek kwadratowy, zaokrąglenie w dół |
+
+### Plik logu
+
+Wszystko, co przewija się przez ekran podczas wykonania, jest zapisywane bez zmian także do pliku logu. Data i godzina pojawiają się tylko w wierszu początkowym i końcowym.
+
+```
+# report_card.myn
+
+(2026-01-02 03:04:05 start)
+
+== Term 1 report card ==
+Name: Minji
+start Minji
+[ask] helper: Look at the following report card and give one line of encouragement. …
+[answer] helper: Everyone did well!
+Runtime error: ...
+  [line 12] <script>
+
+(2026-01-02 03:04:12 end)
+```
+
+| Co jest zapisywane | Jak wygląda w logu |
+|---|---|
+| Wyjście `print()` | Tak samo jak na ekranie |
+| `input()` | Jak na ekranie, wpisany tekst zaraz po tekście zachęty: `Name: Minji` |
+| Błędy kompilacji, błędy wykonania | Tak samo jak na ekranie (łącznie ze śladem wywołań) |
+| `log(value, ...)` | Wartości w jednym wierszu. Niewidoczne na ekranie, zapisywane tylko w logu |
+| Prompt wysłany do agenta | `[ask] agent-name: prompt` — tylko pierwsze 100 znaków, a po nich `…`, jeśli jest dłuższy (znaki nowego wiersza stają się spacjami) |
+| Wynik zwrócony przez agenta | `[answer] agent-name: result` (w całości) |
+
+- Każde uruchomienie zaczyna się od `# script-file-name` i `(yyyy-mm-dd hh:mm:ss start)`, a kończy na `(yyyy-mm-dd hh:mm:ss end)`, z pustymi wierszami pomiędzy. Wiersz końcowy jest zapisywany także wtedy, gdy uruchomienie kończy się błędem.
+- Plik logu ustawia się przy uruchomieniu opcją `--log path`. Bez niej jest to nazwa skryptu, w której `.myn` zastąpiono przez `.log` (`a.myn` → `a.log`).
+- Plik nie jest czyszczony przy każdym uruchomieniu; nowe wyjście jest dopisywane na końcu.
+- Jeśli pliku logu nie da się otworzyć, Myna zgłasza to raz i działa dalej bez logowania (bezpośrednie wywołanie `log()` jest wtedy błędem wykonania).
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+## 13. Agenci
+
+Używanych agentów zadeklaruj za pomocą `agent` na początku pliku, a wywołuj ich za pomocą `ask`.
+
+```myna
+agent claude                                      # pierwszy zadeklarowany jest agentem domyślnym
+agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
+agent coder = codex
+agent gem = gemini
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
+
+let sum = ask(claude) -> int /*
+  What is the sum of the multiples of 3 from 1 to 100?
+*/
+let answer = ask() /* Ask the default agent and receive a string */
+```
+
+- Rodzaje: `claude`, `codex`, `gemini`, `cli`. Wszystkie działają przez uruchomienie programu wiersza poleceń.
+- Opcje: `cmd`, `args`, `model`, `system`, `dir` (wspólne), `tools`, `permission`, `bare` (tylko `claude`). `cmd` jest wymagane dla `cli`.
+- Jeśli nazwę w `ask(name)` zostawisz pustą, zostanie użyty agent domyślny. Nawiasów nie można pominąć.
+- Jeśli pominiesz `-> type`, odpowiedź wróci jako ciąg znaków. Zwrócona wartość jest sprawdzana pod kątem zgodności z typem.
+- To, co znajduje się wewnątrz `/* */`, nie jest komentarzem, lecz promptem. Może zajmować wiele wierszy; puste wiersze na początku i na końcu oraz wspólne wcięcie są usuwane.
+- `${expr}` wewnątrz promptu wstawia w tym miejscu wartość (listy i mapy jako JSON). Dosłowne `${` zapisz jako `\$`, a `*/`, które nie zamyka bloku, jako `\*/`.
+- `ask` jest wyrażeniem, więc można go użyć wszędzie: w `let`, `if`, `return` albo w argumencie funkcji. Użycie `agent` tam, gdzie oczekiwane jest wyrażenie, jest błędem kompilacji.

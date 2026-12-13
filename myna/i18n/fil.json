@@ -47,8 +47,9 @@
  "unit_s": "{n} seg.",
  "start_h2": "Magsimula",
  "start_p": "C compiler lang ang kailangan mo. Gumagana ang mga agent call kung naka-install at naka-sign in ang agent na gusto mong gamitin (Claude Code, Codex CLI, o Gemini CLI). Pag-aralan ang language nang paisa-isang hakbang sa <a href=\"guide.html\">gabay</a> at maghanap ng detalye sa <a href=\"grammar.html\">reference</a>.",
- "docs_note": "Sa ngayon, sa Korean lang available ang gabay at ang reference.",
  "c_sample": "sample na tumatakbo gamit ang pekeng agent",
  "foot_license": "Lisensyang MIT",
- "foot_tag": "Bytecode interpreter · isinulat sa C"
+ "foot_tag": "Bytecode interpreter · isinulat sa C",
+ "nav_home": "Home",
+ "toc": "Mga Nilalaman"
 }

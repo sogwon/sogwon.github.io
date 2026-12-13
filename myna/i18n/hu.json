@@ -47,8 +47,9 @@
  "unit_s": "{n} s",
  "start_h2": "Első lépések",
  "start_p": "Csak egy C fordítóra van szükség. Az ágenshívások ott működnek, ahol a használni kívánt ágens (Claude Code, Codex CLI vagy Gemini CLI) telepítve van, és be van jelentkezve. A nyelvet lépésről lépésre az <a href=\"guide.html\">útmutatóból</a> tanulhatja meg, a részleteknek pedig a <a href=\"grammar.html\">referenciában</a> nézhet utána.",
- "docs_note": "Az útmutató és a referencia jelenleg csak koreai nyelven érhető el.",
  "c_sample": "példa, amely hamis ágenssel fut",
  "foot_license": "MIT-licenc",
- "foot_tag": "Bájtkód-értelmező · C nyelven írva"
+ "foot_tag": "Bájtkód-értelmező · C nyelven írva",
+ "nav_home": "Kezdőlap",
+ "toc": "Tartalom"
 }

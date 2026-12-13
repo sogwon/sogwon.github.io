@@ -1,0 +1,366 @@
+# Hướng dẫn Myna
+
+Đây là hướng dẫn dành cho người lần đầu dùng Myna. Hãy đọc lần lượt từ trên xuống.
+Nếu chỉ cần tra nhanh các quy tắc, hãy xem [tài liệu tham khảo cú pháp](grammar.md).
+
+## 1. Myna là ngôn ngữ như thế nào
+
+Myna là một ngôn ngữ kịch bản nhỏ, trong đó **hỏi một agent AI chỉ cần một dòng code**.
+Câu trả lời của agent không đến dưới dạng văn xuôi mà là một giá trị như số, danh sách hay map, dùng được ngay trong phép tính và điều kiện.
+
+```myna
+agent claude
+
+let review = "Shipping was slow, but the quality is the best"
+let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sentiment of this review? ${review} */
+if sentiment == "positive" { print("Good review") }
+```
+
+Agent được gọi bằng cách chạy các chương trình dòng lệnh đã cài trên máy của bạn (Claude Code, Codex CLI, Gemini CLI, v.v.).
+Myna không xử lý khóa API; mỗi chương trình tự lo việc đăng nhập của mình.
+
+## 2. Cài đặt và chạy lần đầu
+
+Bạn chỉ cần một trình biên dịch C.
+
+```sh
+cc -O2 -o myna myna.c -lm
+```
+
+Tạo một tệp tên là `hello.myn`:
+
+```myna
+print("Hello, Myna!")
+```
+
+Rồi chạy nó.
+
+```sh
+./myna hello.myn
+```
+
+Có ba quy tắc cơ bản.
+
+- Mỗi dòng viết một câu lệnh. Không có dấu chấm phẩy.
+- Từ `#` đến hết dòng là chú thích.
+- Tên (biến, hàm) có thể viết bằng bất kỳ ngôn ngữ nào, không chỉ bằng chữ cái tiếng Anh.
+
+## 3. Giá trị và biến
+
+Biến được tạo bằng `let`.
+
+```myna
+let age = 29
+let height = 171.5
+let name = "Minji"
+let student = true
+let nothing = nil
+
+age = 30             # đổi giá trị
+age += 1             # += -= *= /=
+print(age, height, name, student, nothing)
+```
+
+Phép tính số học và phép so sánh hoạt động đúng như bạn nghĩ.
+
+```myna
+print(7 + 2, 7 - 2, 7 * 2, 7 / 2, 7 % 2)     # 9 5 14 3.5 1
+print(1 < 2, 1 == 1, 1 != 2)                 # true true true
+print(true and false, true or false, not true)
+```
+
+Để đổi loại của một giá trị, hãy gọi tên kiểu như một hàm.
+
+```myna
+print(int("42") + 1)          # 43
+print(number("3.5") * 2)      # 7
+print(string(29) + " years")  # 29 years
+print(int(7.9), bool(0))      # 7 true
+print(number("abc"))          # nil — là nil khi không đọc được thành số
+```
+
+## 4. Chuỗi
+
+Chuỗi được viết trong dấu nháy kép. Biểu thức bên trong `${ }` đặt giá trị của nó vào đúng vị trí đó.
+
+```myna
+let name = "Minji"
+let scores = [90, 85]
+print("name: ${name}, average: ${(scores[0] + scores[1]) / 2}")
+print("literally: \${name}")
+print("line\nbreak", "quotes \"inside\"")
+```
+
+Đây là những công cụ xử lý chuỗi bạn sẽ dùng nhiều nhất.
+
+```myna
+let text = "crème,brûlée"
+print(len(text))                     # 12 (số ký tự)
+print(split(text, ","))              # ["crème", "brûlée"]
+print(string(["a", "b"], "-"))       # a-b
+print("brûlée" in text)              # true
+for ch in "éü" { print(ch) }
+print(list("éü"))                    # ["é", "ü"]
+```
+
+## 5. Danh sách
+
+Danh sách chứa các giá trị theo thứ tự. Chỉ số bắt đầu từ 0.
+
+```myna
+let fruits = ["apple", "pear", "fig"]
+print(fruits[0], fruits[-1])   # apple fig  (-1 là phần tử đầu tiên tính từ cuối)
+print(fruits[9])               # nil — vị trí không tồn tại là nil
+fruits[0] = "grape"            # đổi giá trị của một vị trí đã có
+print(len(fruits), "pear" in fruits)
+```
+
+Để thay đổi danh sách, hãy dùng các phương thức có dạng `list.name(...)`.
+
+```myna
+let queue = [3, 1, 2]
+queue.push(5)              # thêm vào cuối                        [3, 1, 2, 5]
+queue.push([7, 1])         # thêm các phần tử của một danh sách   [3, 1, 2, 5, 7, 1]
+print(queue.pop())         # lấy ra từ cuối → 1
+print(queue.shift())       # lấy ra từ đầu → 3
+queue.remove(5)            # xóa mọi phần tử có giá trị là 5
+queue.sort()               # sắp xếp từ giá trị nhỏ nhất
+print(queue)               # [1, 2, 7]
+```
+
+Những điều cần biết:
+
+- Không thể nối danh sách bằng `+`. Hãy dùng `push`.
+- Khi `push` nhận một danh sách, các phần tử bên trong được thêm vào từng cái một. Để đưa cả danh sách vào như một phần tử duy nhất, hãy bọc thêm một lớp: `table.push([[1, 2]])`.
+- Gọi `pop()` hoặc `shift()` trên danh sách rỗng sẽ cho `nil`.
+
+## 6. Map
+
+Map chứa các khóa đi kèm giá trị. Khóa là văn bản nguyên văn thì đặt trong dấu nháy.
+
+```myna
+let person = {"name": "Minji", "age": 29}
+print(person["name"])          # Minji
+print(person["address"])       # nil — khóa không tồn tại là nil
+person["city"] = "Seoul"       # đặt một giá trị vào (nếu khóa đã có thì giá trị của nó thay đổi)
+person["age"] += 1
+print("age" in person, len(person))
+```
+
+**Tên không có dấu nháy là một biến.** Bạn có thể giữ khóa trong một biến rồi dùng nó.
+
+```myna
+let subject = "math"
+let grades = {"Korean": 90, subject: 85}   # giá trị của biến 'subject', tức "math", là khóa
+print(grades[subject], grades["math"])     # 85 85
+```
+
+Các phương thức của map có cùng tên với phương thức của danh sách.
+
+```myna
+let settings = {"color": "blue", "size": 10}
+settings.push({"size": 20, "bold": true})  # gộp map. Với khóa trùng nhau, giá trị sau được giữ
+settings.remove("bold")                    # xóa theo khóa
+settings.remove(["missing_key", "color"])  # xóa nhiều khóa. Khóa không tồn tại được bỏ qua
+print(settings)                            # {"size": 20}
+
+let scores = {"Minji": 90, "Garam": 82, "Haneul": 75}
+scores.sort()                  # sắp xếp theo khóa
+print(scores)
+scores.sort_by_value()         # sắp xếp theo giá trị
+print(scores)
+print(list(scores))            # danh sách các khóa
+```
+
+Văn bản trùng với từ dành riêng, chẳng hạn `if`, `list` hay `string`, không dùng làm khóa được.
+
+## 7. Điều kiện và vòng lặp
+
+```myna
+let score = 82
+if score >= 90 {
+  print("excellent")
+} else if score >= 80 {
+  print("average")
+} else {
+  print("needs work")
+}
+```
+
+`for` duyệt qua một khoảng, một danh sách, một map hoặc một chuỗi.
+
+```myna
+for i in 0..3 { print(i) }                    # 0 1 2
+
+let fruits = ["apple", "pear"]
+for name in fruits { print(name) }
+for i in 0..len(fruits) { print(i, fruits[i]) }
+
+let values = {"a": 1, "b": 2}
+for key in values { print(key, values[key]) } # map duyệt qua các khóa của nó
+```
+
+`while` lặp lại chừng nào điều kiện còn đúng. `break` thoát khỏi vòng lặp, còn `continue` chuyển sang lượt kế tiếp.
+
+```myna
+let n = 0
+while true {
+  n += 1
+  if n % 2 == 0 { continue }
+  if n > 7 { break }
+  print(n)                                    # 1 3 5 7
+}
+```
+
+## 8. Hàm và kiểu
+
+```myna
+fn add(a, b) {
+  return a + b
+}
+print(add(1, 2))
+```
+
+Nếu bạn ghi kiểu cho tham số và kết quả, chúng sẽ được kiểm tra khi chạy. Chỗ nào không ghi kiểu thì không kiểm tra.
+
+```myna
+fn average(points: [number]) -> number {
+  let sum = 0
+  for p in points { sum += p }
+  return sum / len(points)
+}
+
+let name: string = "Minji"
+let age: int? = nil                   # int hoặc nil
+print(average([90, 85.5]), name, age)
+```
+
+| Chú thích kiểu | Ý nghĩa |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Các kiểu cơ bản |
+| `[string]` | Danh sách các chuỗi |
+| `{name: string, age: int}` | Map có các khóa đó (trong kiểu, khóa không cần dấu nháy) |
+| `["positive", "negative"]` | Một trong các chuỗi này |
+| `int?` | `int` hoặc `nil` |
+
+Nếu kiểu không khớp, chương trình dừng lại và cho biết sai ở đâu.
+
+## 9. Hỏi agent
+
+### Khai báo
+
+Khai báo các agent sẽ dùng **ở đầu tệp**. Agent được khai báo đầu tiên là agent mặc định.
+
+```myna
+agent claude                                             # Claude Code
+agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
+agent coder = codex                                      # Codex CLI
+agent gem = gemini                                       # Gemini CLI
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # bất kỳ chương trình nào khác
+```
+
+Các tùy chọn gồm `cmd` (tệp thực thi), `args`, `model`, `system` (system prompt) và `dir` (thư mục làm việc),
+riêng `claude` còn có `tools`, `permission` và `bare`.
+
+### Gọi
+
+Gọi theo dạng `ask(name) -> type /* prompt */`.
+
+```myna
+agent claude
+
+let answer = ask() /* Why the sea is blue, in one sentence */    # nhận về dưới dạng chuỗi
+let sum = ask() -> int /* What is the sum of the multiples of 3 from 1 to 100? */
+print(sum + 1)                                                   # là số thật nên tính toán được ngay
+
+let schedule = ask(claude) -> [{time: string, place: string}] /*
+  Pull the appointments out of the following memo.
+
+  Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
+*/
+for item in schedule { print(item["time"], item["place"]) }
+```
+
+- Nếu để trống tên, như trong `ask()`, thì agent mặc định sẽ được hỏi.
+- Nếu viết `-> type`, bạn nhận về giá trị có dạng đó; nếu bỏ qua, bạn nhận về một chuỗi.
+- Phần nằm trong `/* */` không phải chú thích mà là văn bản gửi cho agent. Nó có thể kéo dài nhiều dòng.
+- `${expr}` trong văn bản được thay bằng giá trị của nó. Danh sách và map được chèn dưới dạng JSON.
+- `ask` dùng được ở bất cứ chỗ nào cần một giá trị: `if ask() -> bool /* ... */ { ... }`.
+
+Bọc lời gọi trong một hàm sẽ tiện dùng hơn.
+
+```myna
+agent claude
+
+fn summarize(text: string) -> [string] {
+  return ask() -> [string] /*
+    Pull out the key points of the following text in at most three lines.
+
+    ${text}
+  */
+}
+```
+
+### Dùng thử mà không cần cài gì
+
+Kho mã có sẵn các agent giả. Hãy dùng chúng để thử luồng chạy mà không cần agent thật.
+
+```myna
+agent mock = claude {cmd: "test/mock_claude.py"}
+print(ask() -> int /* any number */)
+```
+
+## 10. Nhập liệu, đối số và ghi log
+
+```myna
+let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
+let name = input("Name: ")           # đọc một dòng. Luôn là chuỗi
+let age = int(input("Age: "))        # chuyển đổi để dùng như một số
+log("received", name, age)           # chỉ ghi vào tệp log, không hiện ra màn hình
+sleep(0.5)                           # tạm dừng 0.5 giây
+```
+
+Mọi thứ hiện trên màn hình trong lúc chạy **cũng được tự động ghi vào tệp log.**
+Tệp log được tạo cạnh script với cùng tên (`a.myn` → `a.log`), và bạn có thể đổi bằng `--log`.
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+```
+# script.myn
+
+(2026-01-02 03:04:05 start)
+
+Name: Minji
+received Minji 29
+[ask] claude: Pull out the key points of the following text in at most three lines. …
+[answer] claude: ["first", "second"]
+
+(2026-01-02 03:04:12 end)
+```
+
+- Đầu ra của `print`, lời nhắc và dữ liệu nhập của `input`, cùng các thông báo lỗi được ghi lại đúng như đã hiện trên màn hình.
+- Prompt gửi cho agent được ghi dưới dạng `[ask]`, tối đa 100 ký tự, còn kết quả trả về được ghi dưới dạng `[answer]`.
+- Tệp không bị xóa trắng mỗi lần chạy; đầu ra mới được nối vào cuối.
+
+## 11. Giải phóng biến
+
+Khi đã dùng xong một giá trị lớn, bạn có thể xóa biến bằng `free`.
+
+```myna
+let lines = []
+for i in 0..1000 { lines.push("line ${i}") }
+let count = len(lines)
+free lines               # từ đây trở đi, 'lines' không còn là biến nữa
+gc()                     # khi muốn lấy lại bộ nhớ ngay
+print(count)
+```
+
+Dù không dùng `free`, các biến tạo bên trong một khối cũng biến mất khi khối kết thúc.
+
+## 12. Xem thêm
+
+- [`examples/sample.myn`](../examples/sample.myn) — ví dụ bảng điểm, gom những gì hướng dẫn này đề cập vào một chương trình
+- [`examples/features.myn`](../examples/features.myn) — các ví dụ ngắn cho từng tính năng
+- [tài liệu tham khảo cú pháp](grammar.md) — mọi quy tắc được tổng hợp thành bảng

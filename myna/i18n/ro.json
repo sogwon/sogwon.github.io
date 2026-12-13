@@ -47,8 +47,9 @@
  "unit_s": "{n} s",
  "start_h2": "Primii pași",
  "start_p": "Ai nevoie doar de un compilator C. Apelurile către agenți funcționează acolo unde agentul dorit (Claude Code, Codex CLI sau Gemini CLI) este instalat și autentificat. Înveți limbajul pas cu pas din <a href=\"guide.html\">ghid</a> și cauți detalii în <a href=\"grammar.html\">referință</a>.",
- "docs_note": "Ghidul și referința sunt disponibile momentan doar în coreeană.",
  "c_sample": "un exemplu care rulează cu un agent fals",
  "foot_license": "Licență MIT",
- "foot_tag": "Interpretor de bytecode · scris în C"
+ "foot_tag": "Interpretor de bytecode · scris în C",
+ "nav_home": "Acasă",
+ "toc": "Cuprins"
 }

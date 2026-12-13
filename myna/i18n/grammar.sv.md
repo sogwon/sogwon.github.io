@@ -1,0 +1,251 @@
+# Mynas grammatik
+
+Det här är den fullständiga grammatiken för språket Myna. Är du ny, börja med [guiden](guide.md). Installation, körning och anteckningar om implementationen finns i [README](../README.md).
+
+## 1. Grundregler
+
+- En sats per rad, inga semikolon. Block använder `{ }`.
+- En kommentar går från `#` till radens slut.
+- Identifierare kan skrivas på vilket språk som helst, inte bara med engelska bokstäver.
+- Anrop skrivs alltid med parenteser: `f(x)`, `print(a, b)`, `ask()`.
+
+## 2. Reserverade ord
+
+| Grupp | Reserverade ord |
+|---|---|
+| Deklarera och frigöra | `agent` `let` `fn` `free` |
+| Flöde | `if` `else` `while` `for` `in` `break` `continue` `return` |
+| Anrop | `ask` `print` |
+| Värden | `true` `false` `nil` |
+| Logik | `and` `or` `not` |
+| Typer | `int` `number` `string` `bool` `any` `list` `map` |
+
+Ett reserverat ord kan inte användas som namn på en variabel eller funktion, och inte heller som nyckel i en map.
+
+## 3. Värden
+
+| Sort | Notation |
+|---|---|
+| Tal | `42`, `3.5`, `-1` |
+| Sträng | `"text"` — `${expr}` sätter in ett värde; ett bokstavligt `${` skrivs `\$` |
+| Booleskt värde, ingenting | `true`, `false`, `nil` |
+| Lista | `[1, 2, 3]` |
+| Map | `{"name": "Minji", 1: "a", key_var: 85, "final " + subject: 70}` |
+| Funktion | En förstaklassfunktion som deklareras med `fn` (inga closures) |
+
+Nycklar i en map är vanliga uttryck. Nycklar som är bokstavlig text skrivs inom citattecken, och ett namn utan citattecken läses som en variabel: i `{subject: 85}` är nyckeln värdet på variabeln `subject`. Strängar, tal och booleska värden kan vara nycklar.
+
+## 4. Variabler
+
+```myna
+let x = 1
+let name: string = "Minji"     # typannoteringen är valfri
+x = 2
+x += 1                         # += -= *= /=
+free x                         # frigör den. free a, b fungerar också
+```
+
+- Att använda en frigjord variabel är ett fel (ett kompileringsfel för lokala variabler, ett körtidsfel för globala variabler). Deklarerar du den igen med `let` går den att använda igen.
+- En lokal variabel kan bara frigöras i det block där den deklarerades. Globala variabler kan frigöras var som helst.
+- Funktioner kan inte frigöras.
+- Även utan `free` försvinner lokala variabler när deras block tar slut.
+
+## 5. Operatorer
+
+| Grupp | Operatorer |
+|---|---|
+| Aritmetik | `+` `-` `*` `/` `%`, unärt `-` |
+| Strängsammanfogning | `"a" + value` |
+| Jämförelse | `==` `!=` `<` `<=` `>` `>=` |
+| Logik | `and` `or` `not` |
+| Tillhörighet | `value in list`, `key in map`, `character in string` |
+
+- `==` och `!=` jämför innehållet i listor och map:ar (nycklarnas ordning spelar ingen roll för map:ar).
+- `+` och `-` kan inte användas på listor och map:ar. De ändras bara via metoder.
+
+## 6. Åtkomst med hakparenteser
+
+Det som står inom hakparenteser är ett vanligt uttryck. För en lista skriver du index (från 0), för en map skriver du nyckeln.
+
+```myna
+m["name"]                      # texten "name" är nyckeln
+xs[0]   xs[-1]                 # tal som de är
+m[key_var]   xs[i]   xs[i + 1] # värdet på en variabel eller ett uttryck
+m["name"] = "value"            # skrivning. += och liknande fungerar också
+```
+
+- `m[name]` använder värdet på variabeln `name` som nyckel. Nycklar som är bokstavlig text skrivs inom citattecken.
+- Notationen `m.name` finns inte. `${ }` används inte på nyckelns plats (`${ }` används bara i strängar och prompter).
+- Att läsa en plats som inte finns ger `nil` för både listor och map:ar: `xs[99]`, `m["missing_key"]`. Att lägga ett värde på en plats som inte finns i en lista (`xs[99] = 1`) är ett fel; för att lägga till använder du `xs.push(value)`.
+- Du kan inte plocka ut ett tecken ur en sträng med hakparenteser. Använd `for character in string` eller `list(string)`.
+
+## 7. Flödeskontroll
+
+```myna
+if condition { ... } else if condition { ... } else { ... }
+while condition { ... }
+for i in 0..10 { ... }         # ett intervall
+for x in a_list { ... }
+for k in a_map { ... }         # går igenom nycklarna
+for c in "string" { ... }      # går igenom tecknen
+break
+continue
+```
+
+## 8. Funktioner
+
+```myna
+fn add(a: int, b: int) -> int {        # typannoteringar är valfria
+  return a + b
+}
+print(add(1, 2))
+```
+
+## 9. Typannoteringar
+
+| Notation | Betydelse |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Grundtyper |
+| `[T]` | En lista av T |
+| `{key: T, ...}` | En map som har de nycklarna. Nycklar skrivs som rena namn: `{name: string}`. Bara nycklar som inte kan skrivas som ett namn får citattecken: `{"final score": int}` |
+| `["a", "b"]` | En av de här strängarna (skriv minst två) |
+| `T?` | T eller `nil` |
+
+- Typer skrivs i `let name: type`, på funktionsparametrar och `-> return type`, och i `ask(...) -> type`.
+- Bara det du annoterar kontrolleras vid körning.
+- Notationen `"a"|"b"` finns inte.
+
+## 10. Typkonvertering
+
+Att anropa ett typnamn som en funktion konverterar ett värde till den typen.
+
+| Anrop | Resultat |
+|---|---|
+| `string(value)` | Värdet som text. `string(29)` → `"29"` |
+| `string(list, separator)` | Elementen sammanfogade med avgränsaren. `string(["a", "b"], ", ")` → `"a, b"` |
+| `number(value)` | Som ett tal. En sträng som inte kan läsas ger `nil`; `true`/`false` ger `1`/`0` |
+| `int(value)` | Som ett heltal, decimaldelen stryks. `int("-2.9")` → `-2` |
+| `bool(value)` | Bara `nil` och `false` är `false`; allt annat är `true` (även `0` och `""` är `true`) |
+| `list(value)` | En lista kopieras, en sträng blir sina tecken, en map blir sina nycklar |
+| `map(value)` | En map kopieras, en lista på formen `[[key, value], ...]` blir en map |
+
+- Värden av en sort som inte kan konverteras (`number([1])`, `list(3)` och så vidare) ger ett körtidsfel.
+- Kopior är grunda.
+- `any` har ingen konverteringsfunktion. Att skriva enbart ett typnamn, utan parenteser, är ett kompileringsfel.
+
+## 11. Metoder för listor och map:ar
+
+De anropas bara på formen `target.name(args)`. Alla ändrar målet på plats.
+
+| Anrop | Vad det gör | Returnerar |
+|---|---|---|
+| `xs.push(value)` | Lägg till sist | `xs` |
+| `xs.push(list)` | Lägg till elementen sist | `xs` |
+| `m.push(map)` | Slå ihop med en map. Vid lika nycklar vinner värdet från den senare | `m` |
+| `xs.remove(value)` | Ta bort alla element som är lika med värdet | `xs` |
+| `xs.remove([value, ...])` | Ta bort alla värden som finns i listan | `xs` |
+| `m.remove(key)` | Ta bort paret nyckel:värde via nyckeln | `m` |
+| `m.remove([key, ...])` | Ta bort nycklarna i listan | `m` |
+| `xs.sort()` | Sortera efter värde | `xs` |
+| `m.sort()` | Sortera efter nyckel | `m` |
+| `m.sort_by_value()` | Sortera efter värde (samma som `sort()` på en lista) | `m` |
+| `xs.shift()` | Ta bort från början (endast listor) | Det borttagna värdet (`nil` om listan är tom) |
+| `xs.pop()` | Ta bort från slutet (endast listor) | Det borttagna värdet (`nil` om listan är tom) |
+
+- Samma namn gör samma sak på listor och map:ar: `push` lägger till, `remove` tar bort, `sort` sorterar.
+- Det enda sättet att lägga in ett enskilt par nyckel:värde i en map är `m["key"] = value`. Det finns ingen `m.set` eller `m.add`.
+- Allt utom `shift` och `pop` returnerar målet, så anrop kan kedjas: `m.push({"a": 1}).remove("b")`.
+- När `push` eller `remove` får en lista hanteras alltid elementen i den ett i taget. Vill du behandla själva listan som ett enda element omsluter du den en gång till: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
+- `remove` hoppar helt enkelt över värden som saknas, nycklar som saknas och värden som inte kan vara nycklar (`nil` och så vidare). I ett metodargument är en nyckel ett värde, så skriv den som en sträng: `m.remove("name")`.
+- Sorteringsordningen är booleska värden < tal < strängar < allt annat, och lika värden behåller sin ursprungliga ordning. `nil`, listor, map:ar och funktioner hamnar sist i sin ursprungliga ordning.
+- Bara de här metoderna kan stå efter en punkt. Metodnamn är inte reserverade ord, så de kan användas som variabelnamn.
+- Listan med en maps nycklar får du med `list(m)`.
+
+Fall som ger ett körtidsfel:
+
+| Anrop | Körtidsfel |
+|---|---|
+| `push` | Målet är varken en lista eller en map; en map fick ett värde som inte är en map |
+| `remove` `sort` `sort_by_value` | Målet är varken en lista eller en map |
+| `shift` `pop` | Målet är inte en lista |
+
+Ett okänt metodnamn, fel antal argument och `xs.shift` utan parenteser är kompileringsfel.
+
+## 12. Inbyggda funktioner
+
+| Funktion | Vad den gör |
+|---|---|
+| `print(value, ...)` | Skriv ut värdena på en rad |
+| `len(value)` | Antalet tecken i en sträng, antalet element i en lista eller map |
+| `type(value)` | Typnamnet som en sträng |
+| `split(string, separator)` | En lista med strängens delar |
+| `args()` | Argumenten som skrevs efter skriptnamnet vid start (en lista av strängar) |
+| `input()`, `input(prompt text)` | Läs en rad under körning. Alltid en sträng (`""` vid slutet av inmatningen) |
+| `log(value, ...)` | Skriv en rad enbart till loggfilen, utan att skriva ut den på skärmen |
+| `sleep(seconds)` | Pausa så länge. Decimaler är tillåtna |
+| `to_json(value)`, `from_json(string)` | Konvertera till JSON, läs JSON |
+| `gc()` | Kör GC direkt |
+| `clock()` `sqrt(x)` `floor(x)` | CPU-tid som programmet har använt (sekunder), kvadratrot, avrundning nedåt |
+
+### Loggfil
+
+Allt som passerar skärmen under en körning skrivs också oförändrat till loggfilen. Datum och tid står bara på start- och slutraden.
+
+```
+# report_card.myn
+
+(2026-01-02 03:04:05 start)
+
+== Term 1 report card ==
+Name: Minji
+start Minji
+[ask] helper: Look at the following report card and give one line of encouragement. …
+[answer] helper: Everyone did well!
+Runtime error: ...
+  [line 12] <script>
+
+(2026-01-02 03:04:12 end)
+```
+
+| Vad som sparas | Hur det ser ut i loggen |
+|---|---|
+| Utdata från `print()` | Samma som på skärmen |
+| `input()` | Som på skärmen, den inmatade texten direkt efter prompten: `Name: Minji` |
+| Kompileringsfel, körtidsfel | Samma som på skärmen (inklusive anropskedjan) |
+| `log(value, ...)` | Värdena på en rad. Visas inte på skärmen, sparas bara i loggen |
+| Prompt som skickas till en agent | `[ask] agent-name: prompt` — bara de första 100 tecknen, följt av `…` om den är längre (radbrytningar blir mellanslag) |
+| Resultat som en agent returnerar | `[answer] agent-name: result` (i sin helhet) |
+
+- Varje körning börjar med `# script-file-name` och `(yyyy-mm-dd hh:mm:ss start)` och slutar med `(yyyy-mm-dd hh:mm:ss end)`, med tomma rader emellan. Slutraden skrivs även när körningen slutar med ett fel.
+- Du anger loggfilen med `--log path` vid start. Gör du inte det blir den skriptnamnet med `.myn` utbytt mot `.log` (`a.myn` → `a.log`).
+- Filen töms inte vid varje körning; ny utdata läggs till i slutet.
+- Om loggfilen inte kan öppnas meddelar Myna det en gång och fortsätter köra utan loggning (att anropa `log()` direkt är då ett körtidsfel).
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+## 13. Agenter
+
+Deklarera agenterna du använder med `agent` överst i filen och anropa dem med `ask`.
+
+```myna
+agent claude                                      # den som deklareras först är standardagenten
+agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
+agent coder = codex
+agent gem = gemini
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
+
+let sum = ask(claude) -> int /*
+  What is the sum of the multiples of 3 from 1 to 100?
+*/
+let answer = ask() /* Ask the default agent and receive a string */
+```
+
+- Sorter: `claude`, `codex`, `gemini`, `cli`. Alla fungerar genom att köra ett kommandoradsprogram.
+- Alternativ: `cmd`, `args`, `model`, `system`, `dir` (gemensamma), `tools`, `permission`, `bare` (endast `claude`). `cmd` är obligatoriskt för `cli`.
+- Om du lämnar namnet i `ask(name)` tomt används standardagenten. Parenteserna kan inte utelämnas.
+- Om du utelämnar `-> type` kommer svaret tillbaka som en sträng. Det returnerade värdet kontrolleras mot typen.
+- Det som står inom `/* */` är inte en kommentar utan prompten. Den kan sträcka sig över flera rader; tomma rader i början och slutet och den gemensamma indenteringen tas bort.
+- `${expr}` i en prompt sätter in värdet på den platsen (listor och map:ar som JSON). Skriv ett bokstavligt `${` som `\$`, och ett `*/` som inte avslutar blocket som `\*/`.
+- `ask` är ett uttryck och kan därför användas överallt: i `let`, `if`, `return` eller ett funktionsargument. Att använda `agent` där ett uttryck väntas är ett kompileringsfel.

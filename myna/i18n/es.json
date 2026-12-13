@@ -47,8 +47,9 @@
  "unit_s": "{n} s",
  "start_h2": "Primeros pasos",
  "start_p": "Solo necesitas un compilador de C. Las llamadas a agentes funcionan donde el agente que quieras usar (Claude Code, Codex CLI o Gemini CLI) esté instalado y con la sesión iniciada. Aprende el lenguaje paso a paso en la <a href=\"guide.html\">guía</a> y consulta los detalles en la <a href=\"grammar.html\">referencia</a>.",
- "docs_note": "Por ahora, la guía y la referencia solo están disponibles en coreano.",
  "c_sample": "un ejemplo que funciona con un agente simulado",
  "foot_license": "Licencia MIT",
- "foot_tag": "Intérprete de bytecode · escrito en C"
+ "foot_tag": "Intérprete de bytecode · escrito en C",
+ "nav_home": "Inicio",
+ "toc": "Contenido"
 }

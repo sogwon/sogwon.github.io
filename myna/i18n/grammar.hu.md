@@ -1,0 +1,251 @@
+# Myna nyelvtan
+
+Ez a Myna nyelv teljes nyelvtana. Ha még új vagy, kezdd az [útmutatóval](guide.md). A telepítés, a futtatás módja és a megvalósítással kapcsolatos megjegyzések a [README](../README.md) fájlban találhatók.
+
+## 1. Alapszabályok
+
+- Soronként egy utasítás, pontosvessző nélkül. A blokkokat `{ }` jelöli.
+- A megjegyzés a `#` jeltől a sor végéig tart.
+- Az azonosítók bármilyen nyelven írhatók, nem csak angol betűkkel.
+- A hívásokhoz mindig zárójel kell: `f(x)`, `print(a, b)`, `ask()`.
+
+## 2. Foglalt szavak
+
+| Csoport | Foglalt szavak |
+|---|---|
+| Deklarálás és felszabadítás | `agent` `let` `fn` `free` |
+| Vezérlés | `if` `else` `while` `for` `in` `break` `continue` `return` |
+| Hívások | `ask` `print` |
+| Értékek | `true` `false` `nil` |
+| Logika | `and` `or` `not` |
+| Típusok | `int` `number` `string` `bool` `any` `list` `map` |
+
+Foglalt szó nem használható változó- vagy függvénynévként, és leképezés kulcsaként sem.
+
+## 3. Értékek
+
+| Fajta | Jelölés |
+|---|---|
+| Szám | `42`, `3.5`, `-1` |
+| Sztring | `"text"` — a `${expr}` értéket szúr be; a szó szerinti `${` írásmódja `\$` |
+| Logikai érték, semmi | `true`, `false`, `nil` |
+| Lista | `[1, 2, 3]` |
+| Leképezés | `{"name": "Minji", 1: "a", key_var: 85, "final " + subject: 70}` |
+| Függvény | `fn` kulcsszóval deklarált elsőrendű függvény (lezárások nincsenek) |
+
+A leképezés kulcsai közönséges kifejezések. A szó szerinti szöveges kulcsok idézőjelet kapnak, az idézőjel nélküli név pedig változóként értelmeződik: a `{subject: 85}` esetében a kulcs a `subject` változó értéke. Kulcs lehet sztring, szám és logikai érték.
+
+## 4. Változók
+
+```myna
+let x = 1
+let name: string = "Minji"     # a típusjelölés elhagyható
+x = 2
+x += 1                         # += -= *= /=
+free x                         # felszabadítás. free a, b is működik
+```
+
+- Felszabadított változó használata hiba (helyi változónál fordítási, globális változónál futásidejű hiba). Ha `let` utasítással újra deklarálod, ismét használható.
+- Helyi változó csak abban a blokkban szabadítható fel, ahol deklarálták. Globális változó bárhol felszabadítható.
+- Függvények nem szabadíthatók fel.
+- A helyi változók `free` nélkül is megszűnnek, amikor a blokkjuk véget ér.
+
+## 5. Operátorok
+
+| Csoport | Operátorok |
+|---|---|
+| Számtani | `+` `-` `*` `/` `%`, egyoperandusú `-` |
+| Sztringösszefűzés | `"a" + value` |
+| Összehasonlítás | `==` `!=` `<` `<=` `>` `>=` |
+| Logika | `and` `or` `not` |
+| Tartalmazás | `value in list`, `key in map`, `character in string` |
+
+- Az `==` és a `!=` a listák és a leképezések tartalmát hasonlítja össze (leképezéseknél a kulcsok sorrendje nem számít).
+- A `+` és a `-` nem használható listákon és leképezéseken. Ezek csak metódusokkal módosíthatók.
+
+## 6. Hozzáférés szögletes zárójellel
+
+A szögletes zárójelbe közönséges kifejezés kerül. Listánál az indexet (0-tól kezdve), leképezésnél a kulcsot írd.
+
+```myna
+m["name"]                      # a "name" szöveg a kulcs
+xs[0]   xs[-1]                 # számok, ahogy vannak
+m[key_var]   xs[i]   xs[i + 1] # változó vagy kifejezés értéke
+m["name"] = "value"            # írás. A += és társai is működnek
+```
+
+- Az `m[name]` a `name` változó értékét használja kulcsként. A szó szerinti szöveges kulcsok idézőjelet kapnak.
+- `m.name` jelölés nincs. A `${ }` kulcs helyén nem használható (a `${ }` csak sztringekben és promptokban használatos).
+- Nem létező hely olvasása listánál és leképezésnél egyaránt `nil` értéket ad: `xs[99]`, `m["missing_key"]`. Érték beírása egy lista nem létező helyére (`xs[99] = 1`) hiba; hozzáfűzéshez használd ezt: `xs.push(value)`.
+- Sztringből nem lehet szögletes zárójellel karaktert kivenni. Használd a `for character in string` vagy a `list(string)` formát.
+
+## 7. Vezérlés
+
+```myna
+if condition { ... } else if condition { ... } else { ... }
+while condition { ... }
+for i in 0..10 { ... }         # tartomány
+for x in a_list { ... }
+for k in a_map { ... }         # a kulcsokon megy végig
+for c in "string" { ... }      # a karaktereken megy végig
+break
+continue
+```
+
+## 8. Függvények
+
+```myna
+fn add(a: int, b: int) -> int {        # a típusjelölések elhagyhatók
+  return a + b
+}
+print(add(1, 2))
+```
+
+## 9. Típusjelölések
+
+| Jelölés | Jelentés |
+|---|---|
+| `int` `number` `string` `bool` `any` `list` `map` `fn` | Alaptípusok |
+| `[T]` | T típusú elemek listája |
+| `{key: T, ...}` | Olyan leképezés, amelyben megvannak ezek a kulcsok. A kulcsokat puszta névként írjuk: `{name: string}`. Csak a névként nem írható kulcsok kapnak idézőjelet: `{"final score": int}` |
+| `["a", "b"]` | E sztringek egyike (legalább kettőt írj) |
+| `T?` | T vagy `nil` |
+
+- Típus írható a `let name: type` alakban, a függvényparamétereknél és a `-> return type` részben, valamint az `ask(...) -> type` alakban.
+- Futásidőben csak a típusjelöléssel ellátott helyek ellenőrződnek.
+- `"a"|"b"` jelölés nincs.
+
+## 10. Típuskonverzió
+
+Ha egy típus nevét függvényként hívod meg, az értéket arra a típusra alakítja.
+
+| Hívás | Eredmény |
+|---|---|
+| `string(value)` | Az érték szövegként. `string(29)` → `"29"` |
+| `string(list, separator)` | Az elemek az elválasztóval összefűzve. `string(["a", "b"], ", ")` → `"a, b"` |
+| `number(value)` | Számként. A nem olvasható sztring eredménye `nil`; a `true`/`false` eredménye `1`/`0` |
+| `int(value)` | Egész számként, a törtrész elhagyásával. `int("-2.9")` → `-2` |
+| `bool(value)` | Csak a `nil` és a `false` lesz `false`; minden más `true` (a `0` és a `""` is `true`) |
+| `list(value)` | A listát lemásolja, a sztringből a karakterei, a leképezésből a kulcsai lesznek |
+| `map(value)` | A leképezést lemásolja, a `[[key, value], ...]` alakú listából leképezés lesz |
+
+- A nem átalakítható fajtájú értékek (`number([1])`, `list(3)` stb.) futásidejű hibát okoznak.
+- A másolatok sekélyek.
+- Az `any` típusnak nincs konverziós függvénye. Ha egy típusnevet önmagában, zárójel nélkül írsz, az fordítási hiba.
+
+## 11. A listák és a leképezések metódusai
+
+Csak `target.name(args)` alakban hívhatók. Mindegyik helyben módosítja a célt.
+
+| Hívás | Mit csinál | Visszatérési érték |
+|---|---|---|
+| `xs.push(value)` | Hozzáfűzés a végéhez | `xs` |
+| `xs.push(list)` | Az elemek hozzáfűzése a végéhez | `xs` |
+| `m.push(map)` | A leképezés beolvasztása. Azonos kulcsnál a későbbi leképezés értéke érvényes | `m` |
+| `xs.remove(value)` | Minden, az értékkel egyenlő elem eltávolítása | `xs` |
+| `xs.remove([value, ...])` | A listában szereplő összes érték eltávolítása | `xs` |
+| `m.remove(key)` | A kulcs:érték pár törlése kulcs alapján | `m` |
+| `m.remove([key, ...])` | A listában szereplő kulcsok törlése | `m` |
+| `xs.sort()` | Rendezés érték szerint | `xs` |
+| `m.sort()` | Rendezés kulcs szerint | `m` |
+| `m.sort_by_value()` | Rendezés érték szerint (ugyanaz, mint listán a `sort()`) | `m` |
+| `xs.shift()` | Eltávolítás az elejéről (csak listán) | Az eltávolított érték (`nil`, ha üres) |
+| `xs.pop()` | Eltávolítás a végéről (csak listán) | Az eltávolított érték (`nil`, ha üres) |
+
+- Ugyanaz a név ugyanazt végzi listán és leképezésen: a `push` hozzáad, a `remove` eltávolít, a `sort` rendez.
+- Egyetlen kulcs:érték párt csak így lehet leképezésbe tenni: `m["key"] = value`. Nincs `m.set` és `m.add`.
+- A `shift` és a `pop` kivételével mindegyik a célt adja vissza, így a hívások láncolhatók: `m.push({"a": 1}).remove("b")`.
+- Ha a `push` vagy a `remove` listát kap, mindig a benne lévő elemeket kezeli egyenként. Ha magát a listát akarod egyetlen elemként kezelni, csomagold be még egyszer: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
+- A `remove` egyszerűen kihagyja a hiányzó értékeket, a hiányzó kulcsokat és a kulcsként nem használható értékeket (`nil` stb.). Metódus argumentumában a kulcs érték, ezért sztringként írd: `m.remove("name")`.
+- A rendezési sorrend: logikai értékek < számok < sztringek < minden más; az egyenlő értékek megtartják eredeti sorrendjüket. A `nil`, a listák, a leképezések és a függvények a végére kerülnek, eredeti sorrendjükben.
+- Pont után csak ezek a metódusok állhatnak. A metódusnevek nem foglalt szavak, így változónévként használhatók.
+- A leképezés kulcsainak listáját a `list(m)` adja.
+
+Futásidejű hibát okozó esetek:
+
+| Hívás | Futásidejű hiba |
+|---|---|
+| `push` | A cél se nem lista, se nem leképezés; egy leképezés olyan értéket kapott, amely nem leképezés |
+| `remove` `sort` `sort_by_value` | A cél se nem lista, se nem leképezés |
+| `shift` `pop` | A cél nem lista |
+
+Az ismeretlen metódusnév, a hibás argumentumszám és a zárójel nélküli `xs.shift` fordítási hiba.
+
+## 12. Beépített függvények
+
+| Függvény | Mit csinál |
+|---|---|
+| `print(value, ...)` | Kiírja az értékeket egy sorba |
+| `len(value)` | Sztring karaktereinek száma, lista vagy leképezés elemeinek száma |
+| `type(value)` | A típus neve sztringként |
+| `split(string, separator)` | A sztring darabjainak listája |
+| `args()` | Az indításkor a szkript neve után írt argumentumok (sztringek listája) |
+| `input()`, `input(prompt text)` | Egy sor beolvasása futás közben. Mindig sztring (a bemenet végén `""`) |
+| `log(value, ...)` | Egy sort ír csak a naplófájlba, a képernyőre nem írja ki |
+| `sleep(seconds)` | Ennyi ideig vár. Törtérték is megadható |
+| `to_json(value)`, `from_json(string)` | Átalakítás JSON-ná, JSON beolvasása |
+| `gc()` | Azonnal lefuttatja a GC-t |
+| `clock()` `sqrt(x)` `floor(x)` | A program által felhasznált CPU-idő (másodperc), négyzetgyök, lefelé kerekítés |
+
+### Naplófájl
+
+Minden, ami futás közben megjelenik a képernyőn, változatlanul a naplófájlba is bekerül. Dátum és idő csak a kezdő és a záró sorban szerepel.
+
+```
+# report_card.myn
+
+(2026-01-02 03:04:05 start)
+
+== Term 1 report card ==
+Name: Minji
+start Minji
+[ask] helper: Look at the following report card and give one line of encouragement. …
+[answer] helper: Everyone did well!
+Runtime error: ...
+  [line 12] <script>
+
+(2026-01-02 03:04:12 end)
+```
+
+| Mi kerül rögzítésre | Hogyan jelenik meg a naplóban |
+|---|---|
+| `print()` kimenete | Ugyanúgy, mint a képernyőn |
+| `input()` | Mint a képernyőn: a beírt szöveg közvetlenül a prompt után áll: `Name: Minji` |
+| Fordítási hibák, futásidejű hibák | Ugyanúgy, mint a képernyőn (a hívási láncot is beleértve) |
+| `log(value, ...)` | Az értékek egy sorban. A képernyőn nem jelenik meg, csak a naplóba kerül |
+| Ágensnek küldött prompt | `[ask] agent-name: prompt` — csak az első 100 karakter, ha hosszabb, utána `…` áll (a sortörésekből szóköz lesz) |
+| Ágens által visszaadott eredmény | `[answer] agent-name: result` (teljes egészében) |
+
+- Minden futás a `# script-file-name` és a `(yyyy-mm-dd hh:mm:ss start)` sorral kezdődik, és a `(yyyy-mm-dd hh:mm:ss end)` sorral ér véget, köztük üres sorokkal. A záró sor akkor is kiíródik, ha a futás hibával ér véget.
+- A naplófájlt indításkor a `--log path` kapcsolóval adod meg. Ha nem adod meg, a szkript neve lesz az, amelyben a `.myn` helyén `.log` áll (`a.myn` → `a.log`).
+- A fájl nem ürül ki minden futáskor; az új kimenet a végéhez fűződik.
+- Ha a naplófájl nem nyitható meg, a Myna ezt egyszer jelzi, és naplózás nélkül fut tovább (a `log()` közvetlen hívása ilyenkor futásidejű hiba).
+
+```sh
+./myna --log run.log script.myn arg1 arg2
+```
+
+## 13. Ágensek
+
+A használt ágenseket a fájl elején az `agent` kulcsszóval deklaráld, és az `ask` segítségével hívd meg őket.
+
+```myna
+agent claude                                      # az elsőként deklarált az alapértelmezett ágens
+agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
+agent coder = codex
+agent gem = gemini
+agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
+
+let sum = ask(claude) -> int /*
+  What is the sum of the multiples of 3 from 1 to 100?
+*/
+let answer = ask() /* Ask the default agent and receive a string */
+```
+
+- Fajták: `claude`, `codex`, `gemini`, `cli`. Mindegyik egy parancssori program futtatásával működik.
+- Beállítások: `cmd`, `args`, `model`, `system`, `dir` (közös), `tools`, `permission`, `bare` (csak `claude`). A `cmd` megadása kötelező a `cli` esetében.
+- Ha az `ask(name)` hívásban a nevet üresen hagyod, az alapértelmezett ágens kapja a kérdést. A zárójel nem hagyható el.
+- Ha elhagyod a `-> type` részt, a válasz sztringként érkezik. A visszaadott értéket a rendszer a típus alapján ellenőrzi.
+- A `/* */` közötti rész nem megjegyzés, hanem a prompt. Több soros is lehet; az elején és a végén álló üres sorok, valamint a közös behúzás törlődnek.
+- A promptban lévő `${expr}` azon a helyen beszúrja az értéket (a listákat és a leképezéseket JSON formában). A szó szerinti `${` írásmódja `\$`, a blokkot nem lezáró `*/` írásmódja pedig `\*/`.
+- Az `ask` kifejezés, ezért bárhol használható: `let`, `if`, `return` utasításban vagy függvényargumentumként. Ha `agent` áll ott, ahol kifejezés várható, az fordítási hiba.
