@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 Pe Windows, compilați cu GCC (MinGW) sau MSVC: `gcc -O2 -o myna.exe myna.c` sau `cl /O2 /std:c11 /utf-8 myna.c`.
 
+Sau descărcați un program gata compilat pentru Linux, macOS sau Windows de pe [pagina de versiuni](https://github.com/sogwon/myna/releases).
+
 Creați un fișier numit `hello.myn`:
 
 ```myna

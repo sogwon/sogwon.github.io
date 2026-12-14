@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 على Windows، ابنِ باستخدام GCC (MinGW) أو MSVC: `gcc -O2 -o myna.exe myna.c` أو `cl /O2 /std:c11 /utf-8 myna.c`.
 
+أو نزّل برنامجًا جاهزًا لـ Linux أو macOS أو Windows من [صفحة الإصدارات](https://github.com/sogwon/myna/releases).
+
 أنشئ ملفًا باسم `hello.myn`:
 
 ```myna

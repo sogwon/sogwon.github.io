@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 Windows'ta GCC (MinGW) veya MSVC ile derleyin: `gcc -O2 -o myna.exe myna.c` veya `cl /O2 /std:c11 /utf-8 myna.c`.
 
+Ya da Linux, macOS veya Windows için hazır derlenmiş programı [sürümler sayfasından](https://github.com/sogwon/myna/releases) indirin.
+
 `hello.myn` adında bir dosya oluşturun:
 
 ```myna

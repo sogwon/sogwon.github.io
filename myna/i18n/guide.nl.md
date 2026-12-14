@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 Op Windows bouw je met GCC (MinGW) of MSVC: `gcc -O2 -o myna.exe myna.c` of `cl /O2 /std:c11 /utf-8 myna.c`.
 
+Of download een kant-en-klaar programma voor Linux, macOS of Windows van de [releasepagina](https://github.com/sogwon/myna/releases).
+
 Maak een bestand met de naam `hello.myn`:
 
 ```myna

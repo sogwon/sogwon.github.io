@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 在 Windows 上，用 GCC（MinGW）或 MSVC 构建：`gcc -O2 -o myna.exe myna.c` 或 `cl /O2 /std:c11 /utf-8 myna.c`。
 
+或者从[发布页面](https://github.com/sogwon/myna/releases)下载已构建好的 Linux、macOS 或 Windows 程序。
+
 创建一个名为 `hello.myn` 的文件：
 
 ```myna

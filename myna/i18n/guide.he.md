@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 ב-Windows בונים עם GCC (MinGW) או MSVC: `gcc -O2 -o myna.exe myna.c` או `cl /O2 /std:c11 /utf-8 myna.c`.
 
+או הורידו תוכנית מוכנה ל-Linux, ל-macOS או ל-Windows מ[דף הגרסאות](https://github.com/sogwon/myna/releases).
+
 צרו קובץ בשם `hello.myn`:
 
 ```myna

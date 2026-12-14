@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 Ve Windows sestavte pomocí GCC (MinGW) nebo MSVC: `gcc -O2 -o myna.exe myna.c` nebo `cl /O2 /std:c11 /utf-8 myna.c`.
 
+Nebo si stáhněte hotový program pro Linux, macOS nebo Windows ze [stránky vydání](https://github.com/sogwon/myna/releases).
+
 Vytvořte soubor s názvem `hello.myn`:
 
 ```myna

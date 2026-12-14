@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 บน Windows ให้ build ด้วย GCC (MinGW) หรือ MSVC: `gcc -O2 -o myna.exe myna.c` หรือ `cl /O2 /std:c11 /utf-8 myna.c`
 
+หรือดาวน์โหลดโปรแกรมที่ build ไว้แล้วสำหรับ Linux, macOS หรือ Windows จาก[หน้ารีลีส](https://github.com/sogwon/myna/releases)
+
 สร้างไฟล์ชื่อ `hello.myn`:
 
 ```myna

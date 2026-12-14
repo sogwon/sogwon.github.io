@@ -29,6 +29,8 @@ cc -O2 -o myna myna.c -lm
 
 Windowson GCC-vel (MinGW) vagy MSVC-vel fordíts: `gcc -O2 -o myna.exe myna.c` vagy `cl /O2 /std:c11 /utf-8 myna.c`.
 
+Vagy tölts le egy kész programot Linuxra, macOS-re vagy Windowsra a [kiadások oldaláról](https://github.com/sogwon/myna/releases).
+
 Hozz létre egy `hello.myn` nevű fájlt:
 
 ```myna
