@@ -1,7 +1,8 @@
 /* myna 저장소의 docs/ 를 사이트로 가져온다. 원본은 docs/, 사이트는 복제.
+ * (_ 로 시작하는 폴더는 GitHub Pages 가 내보내지 않는다.)
  *
- *   node sync-docs.js [docs 폴더]     가져오기   (기본: ../../myna/docs)
- *   node sync-docs.js --check         번역이 남은 줄 보기
+ *   node _tools/sync-docs.js [docs 폴더]     가져오기   (기본: 사이트 저장소 옆의 myna/docs)
+ *   node _tools/sync-docs.js --check         번역이 남은 줄 보기
  *
  * 가져오기가 하는 일
  *   1. docs/guide.md, docs/grammar.md 를 i18n/guide.en.md, i18n/grammar.en.md 와 줄 단위로 비교한다.
@@ -16,7 +17,7 @@
  * 그 밖의 첫 페이지 문구(제목, 소개 문단 등)는 여기서 다루지 않는다.
  */
 var fs = require("fs"), path = require("path");
-var here = __dirname, dir = path.join(here, "i18n");
+var here = path.join(__dirname, ".."), dir = path.join(here, "i18n");   /* here: 사이트의 myna 폴더 */
 var DOCS = ["guide", "grammar"];
 var PENDING = path.join(dir, "pending.json");
 
@@ -129,7 +130,7 @@ function sync(docs) {
   var left = save(pending);
   require("./build-docs.js");
   home();
-  console.log(left ? "번역할 줄 " + left + "개 → i18n/pending.json  (번역 후: node sync-docs.js --check)" : "번역할 줄 없음");
+  console.log(left ? "번역할 줄 " + left + "개 → i18n/pending.json  (번역 후: node _tools/sync-docs.js --check)" : "번역할 줄 없음");
 }
 
 function check() {
@@ -159,7 +160,7 @@ function check() {
 
 /* 첫 페이지 문구를 가이드의 문장으로 맞춘다 */
 function home() {
-  var render = require("./i18n.js").render;
+  var render = require("../i18n.js").render;
   var en = read(path.join(dir, "guide.en.md")), where = {}, changed = 0;
   Object.keys(HOME).forEach(function (key) {
     where[key] = HOME[key].map(function (start) {

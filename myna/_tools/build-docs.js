@@ -1,9 +1,9 @@
 /* guide.html 과 grammar.html 을 i18n/guide.en.md, i18n/grammar.en.md 에서 만든다.
- * 영어 본문을 고친 뒤:  node build-docs.js
+ * 영어 본문을 고친 뒤:  node _tools/build-docs.js
  * 다른 언어의 본문(i18n/*.<언어>.md)은 브라우저가 받아서 바로 바꾸므로 다시 만들 필요가 없다. */
 var fs = require("fs"), path = require("path");
-var i18n = require("./i18n.js");
-var here = __dirname;
+var i18n = require("../i18n.js");
+var here = path.join(__dirname, "..");   /* 사이트의 myna 폴더 */
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
 var PAGES = { guide: "MYNA · GUIDE", grammar: "MYNA · REFERENCE" };

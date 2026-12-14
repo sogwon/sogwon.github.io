@@ -49,7 +49,7 @@
  "unit_s": "{n} 秒",
  "start_h2": "はじめる",
  "start_p": "必要なのは C コンパイラだけです。エージェント機能は、Claude Code、Codex CLI、Gemini CLI のうち使いたいものがインストールされ、ログイン済みの環境で動作します。文法は<a href=\"guide.html\">ガイド</a>で順を追って学び、<a href=\"grammar.html\">文法リファレンス</a>で調べられます。",
- "c_sample": "ダミーのエージェントで動くサンプル",
+ "c_sample": "モックのエージェントで動くサンプル",
  "foot_license": "MIT ライセンス",
  "foot_tag": "バイトコードインタープリタ · C 実装",
  "nav_home": "ホーム",

@@ -49,7 +49,7 @@
  "unit_s": "{n} s",
  "start_h2": "Kom igång",
  "start_p": "Allt du behöver är en C-kompilator. Agentanrop fungerar där agenten du vill använda (Claude Code, Codex CLI eller Gemini CLI) är installerad och inloggad. Lär dig språket steg för steg i <a href=\"guide.html\">guiden</a> och slå upp detaljer i <a href=\"grammar.html\">referensen</a>.",
- "c_sample": "ett exempel som körs med en låtsasagent",
+ "c_sample": "ett exempel som körs med en mock-agent",
  "foot_license": "MIT-licens",
  "foot_tag": "Bytekodstolk · skriven i C",
  "nav_home": "Hem",
