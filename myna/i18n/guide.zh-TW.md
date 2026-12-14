@@ -128,11 +128,7 @@ queue.sort()               # 由小到大排序
 print(queue)               # [1, 2, 7]
 ```
 
-需要知道的幾件事：
-
-- 不能用 `+` 串接串列，請使用 `push`。
-- 把串列傳給 `push` 時，裡面的元素會逐一加入。要把整個串列當成單一元素放進去，就再包一層：`table.push([[1, 2]])`。
-- 對空串列呼叫 `pop()` 或 `shift()` 會得到 `nil`。
+所有方法及其傳回值都列在[語法參考](grammar.md)中。
 
 ## 6. 映射
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # 依值排序
 print(scores)
 print(list(scores))            # 鍵的串列
 ```
-
-與保留字相同的文字（例如 `if`、`list`、`string`）不能當作鍵。
 
 ## 7. 條件與迴圈
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int 或 nil
 print(average([90, 85.5]), name, age)
 ```
 
-| 型別標註 | 意義 |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | 基本型別 |
-| `[string]` | 字串的串列 |
-| `{name: string, age: int}` | 具有這些鍵的映射（在型別中，鍵不加引號） |
-| `["positive", "negative"]` | 這些字串的其中之一 |
-| `int?` | `int` 或 `nil` |
-
-如果型別不符，執行會停止，並告訴你哪裡出了問題。
+其他型別寫法都列在[語法參考](grammar.md)中。
 
 ## 9. 向代理提問
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # 其他任何程式
 ```
-
-選項有 `cmd`（可執行檔）、`args`、`model`、`system`（系統提示詞）和 `dir`（工作資料夾），
-`claude` 另外還有 `tools`、`permission` 和 `bare`。
 
 ### 呼叫
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- 如果像 `ask()` 這樣把名稱留空，就會向預設代理提問。
-- 寫了 `-> type`，就會得到該形狀的值；省略則得到字串。
 - `/* */` 裡面的內容不是註解，而是傳送給代理的文字。它可以跨越多行。
 - 文字中的 `${expr}` 會被替換成它的值。串列和映射會以 JSON 形式放入。
-- 只要是需要值的地方都可以使用 `ask`：`if ask() -> bool /* ... */ { ... }`。
 
 把呼叫包成函式，用起來更方便。
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- 要重複使用一個變數，不加 `let` 再指派一次即可：`pros = async ask() -> [string] /* ... */`。
-- 如果某個代理失敗，錯誤會出現在等待它的值的那一行。
-- 最多同時執行 8 個代理；下一個 `async ask` 會等到有空位為止。腳本結束時仍在執行的代理會被停止。
 - 同時修改同一個資料夾中檔案的代理可能會互相覆寫。請把 `async` 用於讀取和思考，或者用 `dir` 選項給每個代理各自的資料夾。
 
 ### 不安裝任何東西也能試用
@@ -353,27 +330,6 @@ sleep(0.5)                           # 暫停 0.5 秒
 
 執行期間螢幕上出現的所有內容，**也會自動寫入日誌檔**。
 日誌檔建立在腳本旁邊，名稱相同（`a.myn` → `a.log`），可以用 `--log` 變更。
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- `print` 的輸出、`input` 的提示文字和輸入內容，以及錯誤訊息，都會照螢幕上顯示的樣子原樣記錄。
-- 傳送給代理的提示詞會記錄為 `[ask]`，最多 100 個字元；傳回的結果則記錄為 `[answer]`。
-- 檔案不會在每次執行時清空；新的輸出會附加到尾端。
 
 ## 11. 釋放變數
 

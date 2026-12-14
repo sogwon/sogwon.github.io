@@ -128,11 +128,7 @@ queue.sort()               # i-sort mula sa pinakamaliit na value
 print(queue)               # [1, 2, 7]
 ```
 
-Mga dapat tandaan:
-
-- Hindi puwedeng pagdugtungin ang mga list gamit ang `+`. Gamitin ang `push`.
-- Kapag list ang ibinigay sa `push`, isa-isang pumapasok ang mga element sa loob nito. Para ipasok ang buong list bilang iisang element, balutin pa ito nang isang beses: `table.push([[1, 2]])`.
-- Ang `pop()` o `shift()` sa list na walang laman ay nagbibigay ng `nil`.
+Nakalista sa [grammar reference](grammar.md) ang bawat method, kasama ang ibinabalik nito.
 
 ## 6. Mga map
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # i-sort ayon sa value
 print(scores)
 print(list(scores))            # ang list ng mga key
 ```
-
-Ang tekstong kapareho ng reserved word, gaya ng `if`, `list`, o `string`, ay hindi puwedeng gamitin bilang key.
 
 ## 7. Mga kondisyon at loop
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int o nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Type annotation | Kahulugan |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Mga pangunahing type |
-| `[string]` | List ng mga string |
-| `{name: string, age: int}` | Map na may ganoong mga key (sa type, walang quotes ang mga key) |
-| `["positive", "negative"]` | Isa sa mga string na ito |
-| `int?` | `int` o `nil` |
-
-Kapag hindi tumugma ang type, hihinto ang pagtakbo at sasabihin sa iyo kung ano ang mali.
+Nakalista sa [grammar reference](grammar.md) ang iba pang type notation.
 
 ## 9. Pagtatanong sa agent
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # kahit anong ibang program
 ```
-
-Ang mga option ay `cmd` (ang executable), `args`, `model`, `system` (system prompt), at `dir` (working folder),
-at ang `claude` ay may `tools`, `permission`, at `bare` din.
 
 ### Pagtawag
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Kapag iniwan mong walang laman ang pangalan, gaya ng sa `ask()`, ang default na agent ang tatanungin.
-- Kapag isinulat mo ang `-> type`, makakatanggap ka ng value na may ganoong hugis; kapag inalis mo ito, string ang matatanggap mo.
 - Ang nasa loob ng `/* */` ay hindi comment kundi ang tekstong ipinapadala sa agent. Puwede itong umabot ng maraming linya.
 - Ang `${expr}` sa loob ng teksto ay pinapalitan ng value nito. Pumapasok bilang JSON ang mga list at map.
-- Magagamit ang `ask` kahit saan kailangan ng value: `if ask() -> bool /* ... */ { ... }`.
 
 Mas madali itong gamitin kapag ibinalot ang tawag sa isang function.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Para magamit ulit ang isang variable, mag-assign lang ulit nang walang `let`: `pros = async ask() -> [string] /* ... */`.
-- Kapag pumalya ang isang agent, lalabas ang error sa linya kung saan hinihintay ang value nito.
-- Hanggang 8 agent lang ang sabay-sabay na tumatakbo; maghihintay ng bakanteng puwesto ang susunod na `async ask`. Ihinihinto ang mga agent na tumatakbo pa kapag natapos ang script.
 - Puwedeng magkapatungan ang gawa ng mga agent na sabay na nagbabago ng mga file sa iisang folder. Gamitin ang `async` para sa pagbabasa at pag-iisip, o bigyan ang bawat agent ng sarili nitong folder gamit ang option na `dir`.
 
 ### Pagsubok nang walang ini-install
@@ -353,27 +330,6 @@ sleep(0.5)                           # huminto nang 0.5 segundo
 
 Lahat ng lumalabas sa screen habang tumatakbo ay **awtomatikong isinusulat din sa log file.**
 Ginagawa ang log file sa tabi ng script na may kaparehong pangalan (`a.myn` → `a.log`), at mapapalitan mo ito gamit ang `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Ang output ng `print`, ang prompt text at input ng `input`, at ang mga error message ay nire-record nang eksakto kung paano lumabas sa screen.
-- Ang prompt na ipinadala sa agent ay nire-record bilang `[ask]`, hanggang 100 character, at ang ibinalik na resulta bilang `[answer]`.
-- Hindi binubura ang laman ng file sa bawat pagtakbo; idinadagdag sa dulo ang bagong output.
 
 ## 11. Pag-free ng mga variable
 

@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # freigeben. free a, b geht auch
 ```
 
+- `free` löst die Verbindung zwischen einer Variablen und ihrem Wert. Der Speicher wird beim nächsten GC-Lauf zurückgewonnen, wenn nichts anderes mehr auf den Wert verweist.
 - Eine freigegebene Variable zu verwenden ist ein Fehler (ein Kompilierfehler bei lokalen Variablen, ein Laufzeitfehler bei globalen Variablen). Wird sie mit `let` erneut deklariert, ist sie wieder verwendbar.
 - Eine lokale Variable kann nur in dem Block freigegeben werden, in dem sie deklariert wurde. Globale Variablen können überall freigegeben werden.
 - Funktionen können nicht freigegeben werden.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Arten: `claude`, `codex`, `gemini`, `cli`. Alle funktionieren, indem ein Kommandozeilenprogramm gestartet wird.
-- Optionen: `cmd`, `args`, `model`, `system`, `dir` (gemeinsam), `tools`, `permission`, `bare` (nur `claude`). `cmd` ist für `cli` Pflicht.
+| Art | Ausgeführter Befehl | Wie das Ergebnis empfangen wird |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON-Ausgabe; der Typ wird übergeben mit `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardausgabe |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standardausgabe |
+| `cli` | Jedes andere Programm: `cmd [args...] prompt` | Standardausgabe |
+
+- Agenten werden vor allen anderen Anweisungen deklariert. Jede Art führt ein Kommandozeilenprogramm aus, ohne den Umweg über eine Shell, sodass ein Prompt sicher ist, egal welche Zeichen er enthält.
+- Optionen werden als Literale geschrieben (ein String, `true`/`false` oder eine Liste von Strings). Allgemein: `cmd` (das ausführbare Programm; für `cli` erforderlich), `args` (zusätzliche Kommandozeilenargumente), `model`, `system` (System-Prompt), `dir` (Arbeitsverzeichnis). Nur für `claude`: `tools` (erlaubte Tools), `permission`, `bare`. `cli` hat keine Option `model`.
+- Bei den Arten, die über die Standardausgabe antworten, hängt `-> type` eine JSON-Schema-Anweisung an das Ende des Prompts an, und das JSON wird aus dem zurückgegebenen Text extrahiert. `system` wird dem Prompt vorangestellt.
 - Lässt du den Namen in `ask(name)` leer, wird der Standardagent verwendet. Die Klammern dürfen nicht weggelassen werden.
 - Lässt du `-> type` weg, kommt die Antwort als String zurück. Der zurückgegebene Wert wird gegen den Typ geprüft.
 - Was in `/* */` steht, ist kein Kommentar, sondern der Prompt. Er darf über mehrere Zeilen gehen; Leerzeilen am Anfang und Ende sowie die gemeinsame Einrückung werden entfernt.

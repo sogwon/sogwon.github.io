@@ -128,11 +128,7 @@ queue.sort()               # 小さい値から順に並べ替え
 print(queue)               # [1, 2, 7]
 ```
 
-知っておきたい点:
-
-- `+` でリストを連結することはできません。`push` を使います。
-- `push` にリストを渡すと、中の要素が 1 つずつ入ります。リスト全体を 1 つの要素として入れるには、もう一重囲みます: `table.push([[1, 2]])`。
-- 空のリストに対する `pop()` や `shift()` は `nil` を返します。
+すべてのメソッドとその戻り値は、[文法リファレンス](grammar.md)にまとめてあります。
 
 ## 6. マップ
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # 値で並べ替え
 print(scores)
 print(list(scores))            # キーのリスト
 ```
-
-`if`、`list`、`string` などの予約語と同じテキストは、キーとして使えません。
 
 ## 7. 条件とループ
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int または nil
 print(average([90, 85.5]), name, age)
 ```
 
-| 型注釈 | 意味 |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | 基本の型 |
-| `[string]` | 文字列のリスト |
-| `{name: string, age: int}` | これらのキーを持つマップ（型の中では、キーに引用符を付けません） |
-| `["positive", "negative"]` | これらの文字列のいずれか |
-| `int?` | `int` または `nil` |
-
-型が合わないと実行が止まり、何が違っていたかが表示されます。
+そのほかの型の表記は、[文法リファレンス](grammar.md)にまとめてあります。
 
 ## 9. エージェントに尋ねる
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # その他の任意のプログラム
 ```
-
-オプションは `cmd`（実行ファイル）、`args`、`model`、`system`（システムプロンプト）、`dir`（作業フォルダ）で、
-`claude` にはさらに `tools`、`permission`、`bare` があります。
 
 ### 呼び出し
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- `ask()` のように名前を空にすると、デフォルトのエージェントに尋ねます。
-- `-> type` を書くと、その形の値を受け取ります。省略すると文字列を受け取ります。
 - `/* */` の中身はコメントではなく、エージェントに送るテキストです。複数行にわたって書けます。
 - テキスト中の `${expr}` は、その値に置き換えられます。リストとマップは JSON として入ります。
-- `ask` は、値が必要な場所ならどこでも使えます: `if ask() -> bool /* ... */ { ... }`。
 
 呼び出しを関数で包むと、使いやすくなります。
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- 変数を再利用するには、`let` を付けずにもう一度代入するだけです: `pros = async ask() -> [string] /* ... */`。
-- エージェントが失敗すると、その値を待つ行でエラーが表示されます。
-- 同時に実行されるエージェントは最大 8 個です。次の `async ask` は空きができるまで待ちます。スクリプトの終了時にまだ実行中のエージェントは停止されます。
 - 同じフォルダのファイルを同時に変更するエージェントは、互いの変更を上書きしてしまうことがあります。`async` は読み取りや思考に使うか、`dir` オプションでエージェントごとに専用のフォルダを与えてください。
 
 ### 何もインストールせずに試す
@@ -353,27 +330,6 @@ sleep(0.5)                           # 0.5 秒間停止する
 
 実行中に画面に表示されたものはすべて、**ログファイルにも自動的に書き込まれます**。
 ログファイルはスクリプトの隣に同じ名前で作られ（`a.myn` → `a.log`）、`--log` で変更できます。
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- `print` の出力、`input` のプロンプトテキストと入力内容、エラーメッセージは、画面に表示されたとおりに記録されます。
-- エージェントに送ったプロンプトは `[ask]` として先頭 100 文字まで、返ってきた結果は `[answer]` として記録されます。
-- ファイルは実行のたびに消去されることはなく、新しい出力は末尾に追記されます。
 
 ## 11. 変数の解放
 

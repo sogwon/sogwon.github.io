@@ -128,11 +128,7 @@ queue.sort()               # rendezés a legkisebb értéktől
 print(queue)               # [1, 2, 7]
 ```
 
-Tudnivalók:
-
-- Listákat nem lehet a `+` jellel összefűzni. Használd a `push` metódust.
-- Ha a `push` listát kap, a benne lévő elemek egyenként kerülnek be. Ha az egész listát egyetlen elemként akarod betenni, csomagold be még egyszer: `table.push([[1, 2]])`.
-- Üres listán a `pop()` és a `shift()` eredménye `nil`.
+Az összes metódus, a visszatérési értékével együtt, a [nyelvtani referenciában](grammar.md) található.
 
 ## 6. Leképezések
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # rendezés érték szerint
 print(scores)
 print(list(scores))            # a kulcsok listája
 ```
-
-Foglalt szóval megegyező szöveg, például `if`, `list` vagy `string`, nem használható kulcsként.
 
 ## 7. Feltételek és ciklusok
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int vagy nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Típusjelölés | Jelentés |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Alaptípusok |
-| `[string]` | Sztringek listája |
-| `{name: string, age: int}` | Olyan leképezés, amelyben megvannak ezek a kulcsok (típusban a kulcsok nem kapnak idézőjelet) |
-| `["positive", "negative"]` | E sztringek egyike |
-| `int?` | `int` vagy `nil` |
-
-Ha egy típus nem egyezik, a futás leáll, és megmondja, mi volt a hiba.
+A többi típusjelölés a [nyelvtani referenciában](grammar.md) található.
 
 ## 9. Ágens megkérdezése
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # bármely más program
 ```
-
-A beállítások: `cmd` (a futtatható program), `args`, `model`, `system` (rendszerprompt) és `dir` (munkamappa),
-a `claude` esetében pedig még `tools`, `permission` és `bare`.
 
 ### Hívás
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Ha a nevet üresen hagyod, mint az `ask()` esetében, az alapértelmezett ágens kapja a kérdést.
-- Ha megadod a `-> type` részt, ilyen alakú értéket kapsz; ha elhagyod, sztringet.
 - A `/* */` közötti rész nem megjegyzés, hanem az ágensnek küldött szöveg. Több soros is lehet.
 - A szövegben lévő `${expr}` helyére az értéke kerül. A listák és a leképezések JSON formában kerülnek be.
-- Az `ask` bárhol használható, ahol értékre van szükség: `if ask() -> bool /* ... */ { ... }`.
 
 Ha a hívást függvénybe csomagolod, kényelmesebben használható.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Ha újra fel akarsz használni egy változót, egyszerűen adj neki új értéket `let` nélkül: `pros = async ask() -> [string] /* ... */`.
-- Ha egy ágens hibával leáll, a hiba abban a sorban jelenik meg, ahol a program az értékére vár.
-- Egyszerre legfeljebb 8 ágens fut; a következő `async ask` szabad helyre vár. A szkript végén még futó ágenseket a Myna leállítja.
 - Az ugyanabban a mappában egyszerre fájlokat módosító ágensek felülírhatják egymás munkáját. Az `async` szót olvasásra és gondolkodásra használd, vagy adj minden ágensnek saját mappát a `dir` beállítással.
 
 ### Kipróbálás telepítés nélkül
@@ -353,27 +330,6 @@ sleep(0.5)                           # szünet 0.5 másodpercig
 
 Minden, ami futás közben megjelenik a képernyőn, **automatikusan a naplófájlba is bekerül.**
 A naplófájl a szkript mellett, azonos néven jön létre (`a.myn` → `a.log`), és a `--log` kapcsolóval módosítható.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- A `print` kimenete, az `input` promptszövege és bemenete, valamint a hibaüzenetek pontosan úgy kerülnek a naplóba, ahogy a képernyőn megjelentek.
-- Az ágensnek küldött prompt `[ask]` jelöléssel, legfeljebb 100 karakterig kerül a naplóba, a visszakapott eredmény pedig `[answer]` jelöléssel.
-- A fájl nem ürül ki minden futáskor; az új kimenet a végéhez fűződik.
 
 ## 11. Változók felszabadítása
 

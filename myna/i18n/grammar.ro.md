@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # eliberare. Merge și free a, b
 ```
 
+- `free` rupe legătura dintre o variabilă și valoarea ei. Memoria este recuperată la următoarea rulare a GC, dacă nimic altceva nu mai referă valoarea.
 - Folosirea unei variabile eliberate este o eroare (eroare de compilare pentru variabilele locale, eroare la rulare pentru cele globale). Dacă o declarați din nou cu `let`, poate fi folosită iarăși.
 - O variabilă locală poate fi eliberată doar în interiorul blocului în care a fost declarată. Variabilele globale pot fi eliberate oriunde.
 - Funcțiile nu pot fi eliberate.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Feluri: `claude`, `codex`, `gemini`, `cli`. Toate funcționează rulând un program în linie de comandă.
-- Opțiuni: `cmd`, `args`, `model`, `system`, `dir` (comune), `tools`, `permission`, `bare` (doar `claude`). `cmd` este obligatorie pentru `cli`.
+| Tip | Comanda pe care o rulează | Cum este primit rezultatul |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Ieșire JSON; tipul este transmis cu `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Ieșirea standard |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Ieșirea standard |
+| `cli` | Orice alt program: `cmd [args...] prompt` | Ieșirea standard |
+
+- Agenții se declară înaintea oricărei alte instrucțiuni. Fiecare tip funcționează rulând un program în linie de comandă, fără a trece printr-un shell, așa că un prompt este sigur indiferent ce caractere conține.
+- Opțiunile se scriu ca literali (un șir, `true`/`false` sau o listă de șiruri). Comune: `cmd` (executabilul; obligatorie pentru `cli`), `args` (argumente suplimentare în linia de comandă), `model`, `system` (promptul de sistem), `dir` (directorul de lucru). Doar pentru `claude`: `tools` (instrumentele permise), `permission`, `bare`. `cli` nu are opțiunea `model`.
+- Pentru tipurile care răspund pe ieșirea standard, `-> type` adaugă la sfârșitul promptului o instrucțiune JSON Schema, iar JSON-ul este extras din textul returnat. `system` este pus înaintea promptului.
 - Dacă lăsați gol numele din `ask(name)`, se folosește agentul implicit. Parantezele nu pot fi omise.
 - Dacă omiteți `-> type`, răspunsul vine ca șir. Valoarea returnată este verificată față de tip.
 - Ce se află în interiorul `/* */` nu este un comentariu, ci promptul. Se poate întinde pe mai multe linii; liniile goale de la început și de la sfârșit și indentarea comună sunt eliminate.

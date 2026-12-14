@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # felszabadítás. free a, b is működik
 ```
 
+- A `free` megszünteti a kapcsolatot a változó és az értéke között. A memória a következő GC során szabadul fel, ha semmi más nem hivatkozik az értékre.
 - Felszabadított változó használata hiba (helyi változónál fordítási, globális változónál futásidejű hiba). Ha `let` utasítással újra deklarálod, ismét használható.
 - Helyi változó csak abban a blokkban szabadítható fel, ahol deklarálták. Globális változó bárhol felszabadítható.
 - Függvények nem szabadíthatók fel.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Fajták: `claude`, `codex`, `gemini`, `cli`. Mindegyik egy parancssori program futtatásával működik.
-- Beállítások: `cmd`, `args`, `model`, `system`, `dir` (közös), `tools`, `permission`, `bare` (csak `claude`). A `cmd` megadása kötelező a `cli` esetében.
+| Fajta | A futtatott parancs | Az eredmény fogadásának módja |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON kimenet; a típust a `--json-schema` adja át |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Szabványos kimenet |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Szabványos kimenet |
+| `cli` | Bármely más program: `cmd [args...] prompt` | Szabványos kimenet |
+
+- Az ágenseket minden más utasítás előtt kell deklarálni. Mindegyik fajta egy parancssori programot futtat, shell közbeiktatása nélkül, ezért a prompt biztonságos, bármilyen karaktereket tartalmaz is.
+- A beállításokat literálként kell megadni (sztring, `true`/`false` vagy sztringek listája). Közös: `cmd` (a futtatható program; `cli` esetén kötelező), `args` (további parancssori argumentumok), `model`, `system` (rendszerprompt), `dir` (munkamappa). Csak `claude` esetén: `tools` (engedélyezett eszközök), `permission`, `bare`. A `cli` fajtának nincs `model` beállítása.
+- A szabványos kimeneten válaszoló fajtáknál a `-> type` egy JSON Schema utasítást fűz a prompt végéhez, a JSON-t pedig a rendszer a visszakapott szövegből nyeri ki. A `system` a prompt elejére kerül.
 - Ha az `ask(name)` hívásban a nevet üresen hagyod, az alapértelmezett ágens kapja a kérdést. A zárójel nem hagyható el.
 - Ha elhagyod a `-> type` részt, a válasz sztringként érkezik. A visszaadott értéket a rendszer a típus alapján ellenőrzi.
 - A `/* */` közötti rész nem megjegyzés, hanem a prompt. Több soros is lehet; az elején és a végén álló üres sorok, valamint a közös behúzás törlődnek.

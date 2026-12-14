@@ -128,11 +128,7 @@ queue.sort()               # sortera från det minsta värdet
 print(queue)               # [1, 2, 7]
 ```
 
-Bra att veta:
-
-- Du kan inte slå ihop listor med `+`. Använd `push`.
-- När `push` får en lista läggs elementen i den till ett i taget. Vill du lägga till hela listan som ett enda element omsluter du den en gång till: `table.push([[1, 2]])`.
-- `pop()` eller `shift()` på en tom lista ger `nil`.
+Alla metoder, och vad de returnerar, finns i [grammatikreferensen](grammar.md).
 
 ## 6. Map:ar
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # sortera efter värde
 print(scores)
 print(list(scores))            # listan med nycklar
 ```
-
-Text som sammanfaller med ett reserverat ord, till exempel `if`, `list` eller `string`, kan inte användas som nyckel.
 
 ## 7. Villkor och loopar
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int eller nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Typannotering | Betydelse |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Grundtyper |
-| `[string]` | En lista av strängar |
-| `{name: string, age: int}` | En map som har de nycklarna (i en typ skrivs nycklar utan citattecken) |
-| `["positive", "negative"]` | En av de här strängarna |
-| `int?` | `int` eller `nil` |
-
-Om en typ inte stämmer avbryts körningen och du får veta vad som var fel.
+De övriga typnotationerna finns i [grammatikreferensen](grammar.md).
 
 ## 9. Fråga en agent
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # vilket annat program som helst
 ```
-
-Alternativen är `cmd` (den körbara filen), `args`, `model`, `system` (systemprompt) och `dir` (arbetsmapp),
-och `claude` har dessutom `tools`, `permission` och `bare`.
 
 ### Anrop
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Om du lämnar namnet tomt, som i `ask()`, går frågan till standardagenten.
-- Om du skriver `-> type` får du ett värde med den formen; utelämnar du det får du en sträng.
 - Det som står inom `/* */` är inte en kommentar utan texten som skickas till agenten. Den kan sträcka sig över flera rader.
 - `${expr}` i texten ersätts med sitt värde. Listor och map:ar sätts in som JSON.
-- `ask` kan användas överallt där ett värde behövs: `if ask() -> bool /* ... */ { ... }`.
 
 Ett anrop blir smidigt att använda om du lägger det i en funktion.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Vill du återanvända en variabel tilldelar du bara igen utan `let`: `pros = async ask() -> [string] /* ... */`.
-- Om en agent misslyckas visas felet på den rad där dess värde väntas in.
-- Högst 8 agenter körs samtidigt; nästa `async ask` väntar på en ledig plats. Agenter som fortfarande körs när skriptet tar slut stoppas.
 - Agenter som ändrar filer i samma mapp samtidigt kan skriva över varandras ändringar. Använd `async` för att läsa och tänka, eller ge varje agent en egen mapp med alternativet `dir`.
 
 ### Prova utan att installera något
@@ -353,27 +330,6 @@ sleep(0.5)                           # pausa i 0.5 sekunder
 
 Allt som visas på skärmen under en körning **skrivs också automatiskt till loggfilen.**
 Loggfilen skapas bredvid skriptet med samma namn (`a.myn` → `a.log`), och du kan ändra det med `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Utdata från `print`, prompttexten och inmatningen för `input` samt felmeddelanden sparas precis som de visades på skärmen.
-- En prompt som skickas till en agent sparas som `[ask]`, upp till 100 tecken, och det returnerade resultatet som `[answer]`.
-- Filen töms inte vid varje körning; ny utdata läggs till i slutet.
 
 ## 11. Frigöra variabler
 

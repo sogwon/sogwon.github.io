@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # 释放它。free a, b 也可以
 ```
 
+- `free` 会断开变量与其值之间的联系。如果没有其他地方引用这个值，内存会在下一次 GC 时回收。
 - 使用已释放的变量是错误（局部变量是编译错误，全局变量是运行时错误）。用 `let` 重新声明后可以再次使用。
 - 局部变量只能在声明它的代码块内释放。全局变量可以在任何地方释放。
 - 函数不能释放。
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- 种类：`claude`、`codex`、`gemini`、`cli`。它们都通过运行命令行程序来工作。
-- 选项：`cmd`、`args`、`model`、`system`、`dir`（通用），`tools`、`permission`、`bare`（仅 `claude`）。`cmd` 对 `cli` 是必需的。
+| 种类 | 运行的命令 | 接收结果的方式 |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 输出；类型通过 `--json-schema` 传递 |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 标准输出 |
+| `gemini` | Gemini CLI: `gemini -p prompt` | 标准输出 |
+| `cli` | 其他任何程序: `cmd [args...] prompt` | 标准输出 |
+
+- 智能体要在其他所有语句之前声明。每个种类都是通过运行命令行程序来工作的，不经过 shell，所以无论提示词包含什么字符都是安全的。
+- 选项用字面量书写（字符串、`true`/`false` 或字符串列表）。通用：`cmd`（可执行文件；对 `cli` 是必需的）、`args`（额外的命令行参数）、`model`、`system`（系统提示词）、`dir`（工作目录）。仅限 `claude`：`tools`（允许的工具）、`permission`、`bare`。`cli` 没有 `model` 选项。
+- 对于通过标准输出回答的种类，`-> type` 会在提示词末尾追加一条 JSON Schema 指示，并从返回的文本中提取 JSON。`system` 会加在提示词的开头。
 - 如果把 `ask(name)` 中的名称留空，就使用默认智能体。括号不能省略。
 - 如果省略 `-> type`，回答以字符串形式返回。返回的值会按该类型检查。
 - `/* */` 里面的内容不是注释，而是提示词。它可以跨多行；开头和结尾的空行以及公共缩进会被去掉。

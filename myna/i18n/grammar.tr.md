@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # serbest bırak. free a, b de çalışır
 ```
 
+- `free`, bir değişken ile değeri arasındaki bağı koparır. Değere başka hiçbir şey başvurmuyorsa bellek bir sonraki GC çalışmasında geri alınır.
 - Serbest bırakılmış bir değişkeni kullanmak hatadır (yerel değişkenlerde derleme hatası, genel değişkenlerde çalışma zamanı hatası). Değişken `let` ile yeniden bildirilirse tekrar kullanılabilir.
 - Yerel bir değişken yalnızca bildirildiği blok içinde serbest bırakılabilir. Genel değişkenler her yerde serbest bırakılabilir.
 - Fonksiyonlar serbest bırakılamaz.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Çeşitler: `claude`, `codex`, `gemini`, `cli`. Hepsi bir komut satırı programı çalıştırarak çalışır.
-- Seçenekler: `cmd`, `args`, `model`, `system`, `dir` (ortak), `tools`, `permission`, `bare` (yalnızca `claude`). `cmd`, `cli` için zorunludur.
+| Çeşit | Çalıştırdığı komut | Sonucun nasıl alındığı |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON çıktısı; tür `--json-schema` ile iletilir |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standart çıktı |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standart çıktı |
+| `cli` | Başka herhangi bir program: `cmd [args...] prompt` | Standart çıktı |
+
+- Ajanlar diğer bütün deyimlerden önce bildirilir. Her çeşit, shell üzerinden geçmeden bir komut satırı programı çalıştırarak işler; bu yüzden istem, hangi karakterleri içerirse içersin güvenlidir.
+- Seçenekler değişmez değer olarak yazılır (bir dize, `true`/`false` veya dizelerden oluşan bir liste). Ortak: `cmd` (çalıştırılabilir dosya; `cli` için zorunludur), `args` (ek komut satırı argümanları), `model`, `system` (sistem istemi), `dir` (çalışma dizini). Yalnızca `claude`: `tools` (izin verilen araçlar), `permission`, `bare`. `cli` için `model` seçeneği yoktur.
+- Standart çıktıdan yanıt veren çeşitlerde `-> type`, istemin sonuna bir JSON Schema yönergesi ekler ve JSON, dönen metinden ayıklanır. `system` ise istemin başına eklenir.
 - `ask(name)` içinde adı boş bırakırsanız varsayılan ajan kullanılır. Parantezler atlanamaz.
 - `-> type` yazılmazsa yanıt dize olarak döner. Dönen değer türe göre denetlenir.
 - `/* */` içindeki kısım yorum değil, istemdir. Birden çok satıra yayılabilir; baştaki ve sondaki boş satırlar ile ortak girinti atılır.

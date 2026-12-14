@@ -128,11 +128,7 @@ queue.sort()               # isih dari nilai terkecil
 print(queue)               # [1, 2, 7]
 ```
 
-Perkara yang perlu diketahui:
-
-- Senarai tidak boleh dicantum dengan `+`. Gunakan `push`.
-- Apabila `push` diberi senarai, unsur di dalamnya dimasukkan satu demi satu. Untuk memasukkan seluruh senarai sebagai satu unsur, balut sekali lagi: `table.push([[1, 2]])`.
-- `pop()` atau `shift()` pada senarai kosong memberikan `nil`.
+Setiap kaedah, bersama apa yang dikembalikannya, disenaraikan dalam [rujukan tatabahasa](grammar.md).
 
 ## 6. Peta
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # isih mengikut nilai
 print(scores)
 print(list(scores))            # senarai kunci
 ```
-
-Teks yang sama dengan kata simpanan, seperti `if`, `list` atau `string`, tidak boleh digunakan sebagai kunci.
 
 ## 7. Syarat dan gelung
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int atau nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Anotasi jenis | Maksud |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Jenis asas |
-| `[string]` | Senarai rentetan |
-| `{name: string, age: int}` | Peta yang mempunyai kunci tersebut (dalam jenis, kunci tidak memakai tanda petikan) |
-| `["positive", "negative"]` | Salah satu daripada rentetan ini |
-| `int?` | `int` atau `nil` |
-
-Jika jenis tidak sepadan, larian berhenti dan memberitahu anda apa yang salah.
+Notasi jenis yang lain disenaraikan dalam [rujukan tatabahasa](grammar.md).
 
 ## 9. Bertanya kepada ejen
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # mana-mana atur cara lain
 ```
-
-Pilihannya ialah `cmd` (fail boleh laku), `args`, `model`, `system` (gesaan sistem) dan `dir` (folder kerja),
-dan `claude` juga mempunyai `tools`, `permission` dan `bare`.
 
 ### Panggilan
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Jika nama dibiarkan kosong, seperti dalam `ask()`, ejen lalai yang ditanya.
-- Jika anda menulis `-> type`, anda menerima nilai dengan bentuk itu; jika ditinggalkan, anda menerima rentetan.
 - Kandungan di dalam `/* */` bukan komen tetapi teks yang dihantar kepada ejen. Teks itu boleh merangkumi beberapa baris.
 - `${expr}` di dalam teks digantikan dengan nilainya. Senarai dan peta dimasukkan sebagai JSON.
-- `ask` boleh digunakan di mana-mana sahaja nilai diperlukan: `if ask() -> bool /* ... */ { ... }`.
 
 Membalut panggilan dalam fungsi menjadikannya mudah digunakan.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Untuk menggunakan semula pemboleh ubah, umpukkan sekali lagi tanpa `let`: `pros = async ask() -> [string] /* ... */`.
-- Jika ejen gagal, ralat muncul pada baris tempat nilainya ditunggu.
-- Paling banyak 8 ejen berjalan serentak; `async ask` seterusnya menunggu sehingga ada tempat kosong. Ejen yang masih berjalan apabila skrip tamat akan dihentikan.
 - Ejen yang mengubah fail dalam folder yang sama pada masa yang sama boleh saling menimpa. Gunakan `async` untuk membaca dan berfikir, atau berikan setiap ejen foldernya sendiri dengan pilihan `dir`.
 
 ### Mencuba tanpa memasang apa-apa
@@ -353,27 +330,6 @@ sleep(0.5)                           # jeda selama 0.5 saat
 
 Semua yang muncul pada skrin semasa larian **juga ditulis ke fail log secara automatik.**
 Fail log dicipta di sebelah skrip dengan nama yang sama (`a.myn` → `a.log`), dan anda boleh menukarnya dengan `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Output `print`, teks gesaan dan input bagi `input`, serta mesej ralat direkodkan tepat seperti yang muncul pada skrin.
-- Gesaan yang dihantar kepada ejen direkodkan sebagai `[ask]`, sehingga 100 aksara, dan hasil yang dikembalikan sebagai `[answer]`.
-- Fail tidak dikosongkan pada setiap larian; output baharu ditambah di hujung.
 
 ## 11. Membebaskan pemboleh ubah
 

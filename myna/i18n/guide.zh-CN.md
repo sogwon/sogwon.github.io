@@ -128,11 +128,7 @@ queue.sort()               # 从小到大排序
 print(queue)               # [1, 2, 7]
 ```
 
-需要了解的几点：
-
-- 不能用 `+` 拼接列表，请使用 `push`。
-- 给 `push` 传入列表时，里面的元素会逐个加入。要把整个列表作为单个元素放进去，就再包一层：`table.push([[1, 2]])`。
-- 对空列表调用 `pop()` 或 `shift()` 会得到 `nil`。
+所有方法及其返回值都列在[语法参考](grammar.md)中。
 
 ## 6. 映射
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # 按值排序
 print(scores)
 print(list(scores))            # 键的列表
 ```
-
-与保留字相同的文本（如 `if`、`list`、`string`）不能用作键。
 
 ## 7. 条件与循环
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int 或 nil
 print(average([90, 85.5]), name, age)
 ```
 
-| 类型标注 | 含义 |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | 基本类型 |
-| `[string]` | 字符串列表 |
-| `{name: string, age: int}` | 具有这些键的映射（在类型中，键不加引号） |
-| `["positive", "negative"]` | 这些字符串之一 |
-| `int?` | `int` 或 `nil` |
-
-如果类型不匹配，运行会停止，并告诉你哪里出了问题。
+其他类型写法都列在[语法参考](grammar.md)中。
 
 ## 9. 向智能体提问
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # 其他任意程序
 ```
-
-选项有 `cmd`（可执行文件）、`args`、`model`、`system`（系统提示词）和 `dir`（工作目录），
-`claude` 还有 `tools`、`permission` 和 `bare`。
 
 ### 调用
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- 如果像 `ask()` 这样把名称留空，就向默认智能体提问。
-- 写了 `-> type`，就会得到该形状的值；省略则得到字符串。
 - `/* */` 里面的内容不是注释，而是发送给智能体的文本。它可以跨多行。
 - 文本中的 `${expr}` 会被替换为它的值。列表和映射以 JSON 形式放入。
-- 凡是需要值的地方都可以使用 `ask`：`if ask() -> bool /* ... */ { ... }`。
 
 把调用包装成函数，用起来更方便。
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- 要重复使用一个变量，不加 `let` 再赋值一次即可：`pros = async ask() -> [string] /* ... */`。
-- 如果某个智能体失败，错误会出现在等待它的值的那一行。
-- 最多同时运行 8 个智能体；下一个 `async ask` 会等到有空位为止。脚本结束时仍在运行的智能体会被停止。
 - 同时修改同一目录中文件的智能体可能会互相覆盖。请把 `async` 用于读取和思考，或者用 `dir` 选项给每个智能体各自的目录。
 
 ### 不安装任何东西也能试用
@@ -353,27 +330,6 @@ sleep(0.5)                           # 暂停 0.5 秒
 
 运行期间屏幕上出现的所有内容，**也会自动写入日志文件**。
 日志文件创建在脚本旁边，名称相同（`a.myn` → `a.log`），可以用 `--log` 更改。
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- `print` 的输出、`input` 的提示文本和输入内容，以及错误信息，都按屏幕上显示的样子原样记录。
-- 发送给智能体的提示词记录为 `[ask]`，最多 100 个字符；返回的结果记录为 `[answer]`。
-- 文件不会在每次运行时清空；新的输出追加到末尾。
 
 ## 11. 释放变量
 

@@ -128,11 +128,7 @@ queue.sort()               # sorteren vanaf de kleinste waarde
 print(queue)               # [1, 2, 7]
 ```
 
-Goed om te weten:
-
-- Je kunt lijsten niet samenvoegen met `+`. Gebruik `push`.
-- Als `push` een lijst krijgt, worden de elementen daarin een voor een toegevoegd. Om de hele lijst als één element toe te voegen, zet je er nog een paar haken omheen: `table.push([[1, 2]])`.
-- `pop()` of `shift()` op een lege lijst geeft `nil`.
+Alle methoden, met wat ze teruggeven, staan in de [grammaticanaslag](grammar.md).
 
 ## 6. Maps
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # sorteren op waarde
 print(scores)
 print(list(scores))            # de lijst met sleutels
 ```
-
-Tekst die gelijk is aan een gereserveerd woord, zoals `if`, `list` of `string`, kan niet als sleutel worden gebruikt.
 
 ## 7. Voorwaarden en lussen
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int of nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Typeannotatie | Betekenis |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Basistypes |
-| `[string]` | Een lijst van strings |
-| `{name: string, age: int}` | Een map met die sleutels (in een type krijgen sleutels geen aanhalingstekens) |
-| `["positive", "negative"]` | Een van deze strings |
-| `int?` | `int` of `nil` |
-
-Als een type niet klopt, stopt de uitvoering en krijg je te zien wat er mis was.
+De overige typenotaties staan in de [grammaticanaslag](grammar.md).
 
 ## 9. Een agent iets vragen
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # elk ander programma
 ```
-
-De opties zijn `cmd` (het uitvoerbare programma), `args`, `model`, `system` (systeemprompt) en `dir` (werkmap),
-en `claude` heeft daarnaast `tools`, `permission` en `bare`.
 
 ### Aanroepen
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Als je de naam leeg laat, zoals in `ask()`, gaat de vraag naar de standaardagent.
-- Als je `-> type` schrijft, krijg je een waarde van die vorm; laat je het weg, dan krijg je een string.
 - Wat binnen `/* */` staat, is geen commentaar maar de tekst die naar de agent gaat. Die mag meerdere regels beslaan.
 - `${expr}` in de tekst wordt vervangen door de waarde ervan. Lijsten en maps worden als JSON ingevoegd.
-- `ask` kan overal staan waar een waarde nodig is: `if ask() -> bool /* ... */ { ... }`.
 
 Als je een aanroep in een functie verpakt, is hij handig in gebruik.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Wil je een variabele hergebruiken, wijs dan gewoon opnieuw toe zonder `let`: `pros = async ask() -> [string] /* ... */`.
-- Als een agent mislukt, verschijnt de fout op de regel waar op zijn waarde wordt gewacht.
-- Er draaien hoogstens 8 agents tegelijk; de volgende `async ask` wacht op een vrije plek. Agents die nog draaien wanneer het script eindigt, worden gestopt.
 - Agents die tegelijk bestanden in dezelfde map wijzigen, kunnen elkaars werk overschrijven. Gebruik `async` voor lezen en nadenken, of geef elke agent een eigen map met de optie `dir`.
 
 ### Uitproberen zonder iets te installeren
@@ -353,27 +330,6 @@ sleep(0.5)                           # 0.5 seconden pauzeren
 
 Alles wat tijdens het uitvoeren op het scherm verschijnt, wordt **automatisch ook naar het logbestand geschreven.**
 Het logbestand komt naast het script te staan, onder dezelfde naam (`a.myn` → `a.log`), en met `--log` kun je dat wijzigen.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- De uitvoer van `print`, de prompttekst en de invoer van `input` en foutmeldingen worden precies zo vastgelegd als ze op het scherm verschenen.
-- Een prompt die naar een agent gaat, wordt vastgelegd als `[ask]`, tot 100 tekens, en het teruggegeven resultaat als `[answer]`.
-- Het bestand wordt niet bij elke uitvoering geleegd; nieuwe uitvoer wordt aan het einde toegevoegd.
 
 ## 11. Variabelen vrijgeven
 

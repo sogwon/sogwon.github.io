@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # 解放する。free a, b も可
 ```
 
+- `free` は変数とその値の結び付きを切ります。その値をほかに参照するものがなければ、メモリは次の GC で回収されます。
 - 解放した変数を使うとエラーになります（ローカル変数ではコンパイルエラー、グローバル変数では実行時エラー）。`let` でもう一度宣言すれば、再び使えます。
 - ローカル変数は、宣言したブロックの中でだけ解放できます。グローバル変数はどこでも解放できます。
 - 関数は解放できません。
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- 種類: `claude`、`codex`、`gemini`、`cli`。いずれもコマンドラインプログラムを実行することで動作します。
-- オプション: `cmd`、`args`、`model`、`system`、`dir`（共通）、`tools`、`permission`、`bare`（`claude` のみ）。`cmd` は `cli` では必須です。
+| 種類 | 実行するコマンド | 結果の受け取り方 |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 出力。型は `--json-schema` で渡す |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 標準出力 |
+| `gemini` | Gemini CLI: `gemini -p prompt` | 標準出力 |
+| `cli` | そのほかのプログラム: `cmd [args...] prompt` | 標準出力 |
+
+- エージェントは、ほかのどの文よりも前に宣言します。どの種類も、シェルを介さずにコマンドラインプログラムを実行する仕組みなので、プロンプトにどんな文字が含まれていても安全です。
+- オプションはリテラル（文字列、`true`/`false`、文字列のリスト）で書きます。共通: `cmd`（実行ファイル。`cli` では必須）、`args`（追加のコマンドライン引数）、`model`、`system`（システムプロンプト）、`dir`（作業フォルダ）。`claude` のみ: `tools`（許可するツール）、`permission`、`bare`。`cli` には `model` オプションがありません。
+- 標準出力で答える種類では、`-> type` を付けるとプロンプトの末尾に JSON Schema の指示が追加され、返ってきたテキストから JSON が取り出されます。`system` はプロンプトの先頭に付きます。
 - `ask(name)` の名前を空にすると、デフォルトのエージェントが使われます。括弧は省略できません。
 - `-> type` を省略すると、答えは文字列として返ります。返ってきた値は型と照合されます。
 - `/* */` の中身はコメントではなくプロンプトです。複数行にわたって書け、前後の空行と共通のインデントは取り除かれます。

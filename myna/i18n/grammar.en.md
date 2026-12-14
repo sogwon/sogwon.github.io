@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # free it. free a, b works too
 ```
 
+- `free` breaks the link between a variable and its value. The memory is reclaimed at the next GC if nothing else refers to the value.
 - Using a freed variable is an error (a compile error for local variables, a runtime error for global variables). Declaring it again with `let` makes it usable again.
 - A local variable can be freed only inside the block where it was declared. Global variables can be freed anywhere.
 - Functions cannot be freed.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Kinds: `claude`, `codex`, `gemini`, `cli`. All of them work by running a command-line program.
-- Options: `cmd`, `args`, `model`, `system`, `dir` (common), `tools`, `permission`, `bare` (`claude` only). `cmd` is required for `cli`.
+| Kind | Command it runs | How the result is received |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON output; the type is passed with `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standard output |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standard output |
+| `cli` | Any other program: `cmd [args...] prompt` | Standard output |
+
+- Agents are declared before any other statement. Every kind works by running a command-line program, without going through a shell, so a prompt is safe no matter what characters it contains.
+- Options are written as literals (a string, `true`/`false`, or a list of strings). Common: `cmd` (the executable; required for `cli`), `args` (extra command-line arguments), `model`, `system` (system prompt), `dir` (working directory). `claude` only: `tools` (allowed tools), `permission`, `bare`. `cli` has no `model` option.
+- For the kinds that answer on standard output, `-> type` appends a JSON Schema instruction to the end of the prompt, and the JSON is extracted from the returned text. `system` is prepended to the prompt.
 - If you leave the name in `ask(name)` empty, the default agent is used. The parentheses cannot be omitted.
 - If you omit `-> type`, the answer comes back as a string. The returned value is checked against the type.
 - What is inside `/* */` is not a comment but the prompt. It can span multiple lines; leading and trailing blank lines and the common indentation are stripped.

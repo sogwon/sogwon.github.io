@@ -128,11 +128,7 @@ queue.sort()               # sắp xếp từ giá trị nhỏ nhất
 print(queue)               # [1, 2, 7]
 ```
 
-Những điều cần biết:
-
-- Không thể nối danh sách bằng `+`. Hãy dùng `push`.
-- Khi `push` nhận một danh sách, các phần tử bên trong được thêm vào từng cái một. Để đưa cả danh sách vào như một phần tử duy nhất, hãy bọc thêm một lớp: `table.push([[1, 2]])`.
-- Gọi `pop()` hoặc `shift()` trên danh sách rỗng sẽ cho `nil`.
+Mọi phương thức, cùng giá trị mà nó trả về, đều được liệt kê trong [tài liệu tham khảo cú pháp](grammar.md).
 
 ## 6. Map
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # sắp xếp theo giá trị
 print(scores)
 print(list(scores))            # danh sách các khóa
 ```
-
-Văn bản trùng với từ dành riêng, chẳng hạn `if`, `list` hay `string`, không dùng làm khóa được.
 
 ## 7. Điều kiện và vòng lặp
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int hoặc nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Chú thích kiểu | Ý nghĩa |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Các kiểu cơ bản |
-| `[string]` | Danh sách các chuỗi |
-| `{name: string, age: int}` | Map có các khóa đó (trong kiểu, khóa không cần dấu nháy) |
-| `["positive", "negative"]` | Một trong các chuỗi này |
-| `int?` | `int` hoặc `nil` |
-
-Nếu kiểu không khớp, chương trình dừng lại và cho biết sai ở đâu.
+Các cách ghi kiểu khác được liệt kê trong [tài liệu tham khảo cú pháp](grammar.md).
 
 ## 9. Hỏi agent
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # bất kỳ chương trình nào khác
 ```
-
-Các tùy chọn gồm `cmd` (tệp thực thi), `args`, `model`, `system` (system prompt) và `dir` (thư mục làm việc),
-riêng `claude` còn có `tools`, `permission` và `bare`.
 
 ### Gọi
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Nếu để trống tên, như trong `ask()`, thì agent mặc định sẽ được hỏi.
-- Nếu viết `-> type`, bạn nhận về giá trị có dạng đó; nếu bỏ qua, bạn nhận về một chuỗi.
 - Phần nằm trong `/* */` không phải chú thích mà là văn bản gửi cho agent. Nó có thể kéo dài nhiều dòng.
 - `${expr}` trong văn bản được thay bằng giá trị của nó. Danh sách và map được chèn dưới dạng JSON.
-- `ask` dùng được ở bất cứ chỗ nào cần một giá trị: `if ask() -> bool /* ... */ { ... }`.
 
 Bọc lời gọi trong một hàm sẽ tiện dùng hơn.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Để dùng lại một biến, chỉ cần gán lại mà không có `let`: `pros = async ask() -> [string] /* ... */`.
-- Nếu một agent thất bại, lỗi xuất hiện ở dòng mà giá trị của nó được chờ.
-- Tối đa 8 agent chạy cùng lúc; `async ask` tiếp theo sẽ chờ đến khi có chỗ trống. Những agent vẫn đang chạy khi script kết thúc sẽ bị dừng.
 - Các agent cùng lúc sửa tệp trong cùng một thư mục có thể ghi đè lên nhau. Hãy dùng `async` cho việc đọc và suy nghĩ, hoặc cho mỗi agent một thư mục riêng bằng tùy chọn `dir`.
 
 ### Dùng thử mà không cần cài gì
@@ -353,27 +330,6 @@ sleep(0.5)                           # tạm dừng 0.5 giây
 
 Mọi thứ hiện trên màn hình trong lúc chạy **cũng được tự động ghi vào tệp log.**
 Tệp log được tạo cạnh script với cùng tên (`a.myn` → `a.log`), và bạn có thể đổi bằng `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Đầu ra của `print`, lời nhắc và dữ liệu nhập của `input`, cùng các thông báo lỗi được ghi lại đúng như đã hiện trên màn hình.
-- Prompt gửi cho agent được ghi dưới dạng `[ask]`, tối đa 100 ký tự, còn kết quả trả về được ghi dưới dạng `[answer]`.
-- Tệp không bị xóa trắng mỗi lần chạy; đầu ra mới được nối vào cuối.
 
 ## 11. Giải phóng biến
 

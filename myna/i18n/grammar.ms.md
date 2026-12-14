@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # bebaskan. free a, b juga boleh
 ```
 
+- `free` memutuskan hubungan antara pemboleh ubah dengan nilainya. Ingatan dituntut semula pada GC seterusnya jika tiada apa-apa lagi yang merujuk nilai itu.
 - Menggunakan pemboleh ubah yang telah dibebaskan ialah ralat (ralat kompil bagi pemboleh ubah setempat, ralat masa larian bagi pemboleh ubah global). Mengisytiharkannya semula dengan `let` membolehkannya digunakan semula.
 - Pemboleh ubah setempat hanya boleh dibebaskan di dalam blok tempat ia diisytiharkan. Pemboleh ubah global boleh dibebaskan di mana-mana.
 - Fungsi tidak boleh dibebaskan.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Jenis: `claude`, `codex`, `gemini`, `cli`. Semuanya berfungsi dengan menjalankan atur cara baris perintah.
-- Pilihan: `cmd`, `args`, `model`, `system`, `dir` (umum), `tools`, `permission`, `bare` (`claude` sahaja). `cmd` wajib bagi `cli`.
+| Kategori | Perintah yang dijalankan | Cara hasil diterima |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Output JSON; jenis dihantar dengan `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Output standard |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Output standard |
+| `cli` | Mana-mana atur cara lain: `cmd [args...] prompt` | Output standard |
+
+- Ejen diisytiharkan sebelum sebarang pernyataan lain. Setiap kategori berfungsi dengan menjalankan atur cara baris perintah, tanpa melalui shell, jadi gesaan selamat tidak kira apa-apa aksara yang terkandung di dalamnya.
+- Pilihan ditulis sebagai literal (rentetan, `true`/`false` atau senarai rentetan). Umum: `cmd` (fail boleh laku; wajib bagi `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (gesaan sistem), `dir` (folder kerja). `claude` sahaja: `tools` (alat yang dibenarkan), `permission`, `bare`. `cli` tidak mempunyai pilihan `model`.
+- Bagi kategori yang menjawab melalui output standard, `-> type` menambahkan arahan JSON Schema di hujung gesaan, dan JSON diekstrak daripada teks yang dikembalikan. `system` diletakkan di awal gesaan.
 - Jika nama dalam `ask(name)` dibiarkan kosong, ejen lalai digunakan. Tanda kurung tidak boleh ditinggalkan.
 - Jika `-> type` ditinggalkan, jawapan dikembalikan sebagai rentetan. Nilai yang dikembalikan disemak terhadap jenis itu.
 - Kandungan di dalam `/* */` bukan komen tetapi gesaan. Gesaan boleh merangkumi beberapa baris; baris kosong di awal dan di akhir serta inden sepunya dibuang.

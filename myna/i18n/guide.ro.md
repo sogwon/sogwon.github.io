@@ -128,11 +128,7 @@ queue.sort()               # sortează începând cu cea mai mică valoare
 print(queue)               # [1, 2, 7]
 ```
 
-De reținut:
-
-- Listele nu pot fi unite cu `+`. Folosiți `push`.
-- Când `push` primește o listă, elementele ei sunt adăugate unul câte unul. Pentru a adăuga întreaga listă ca un singur element, împachetați-o încă o dată: `table.push([[1, 2]])`.
-- `pop()` sau `shift()` pe o listă goală dă `nil`.
+Toate metodele, împreună cu ce returnează fiecare, sunt enumerate în [referința gramaticii](grammar.md).
 
 ## 6. Dicționare
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # sortează după valoare
 print(scores)
 print(list(scores))            # lista cheilor
 ```
-
-Un text care coincide cu un cuvânt rezervat, cum ar fi `if`, `list` sau `string`, nu poate fi folosit drept cheie.
 
 ## 7. Condiții și bucle
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int sau nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Adnotare de tip | Semnificație |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Tipuri de bază |
-| `[string]` | O listă de șiruri |
-| `{name: string, age: int}` | Un dicționar care are aceste chei (într-un tip, cheile se scriu fără ghilimele) |
-| `["positive", "negative"]` | Unul dintre aceste șiruri |
-| `int?` | `int` sau `nil` |
-
-Dacă un tip nu se potrivește, rularea se oprește și vă spune ce a fost greșit.
+Celelalte notații de tip sunt enumerate în [referința gramaticii](grammar.md).
 
 ## 9. Întrebări adresate unui agent
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # orice alt program
 ```
-
-Opțiunile sunt `cmd` (executabilul), `args`, `model`, `system` (promptul de sistem) și `dir` (dosarul de lucru),
-iar `claude` are în plus `tools`, `permission` și `bare`.
 
 ### Apelare
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Dacă lăsați numele gol, ca în `ask()`, întrebarea ajunge la agentul implicit.
-- Dacă scrieți `-> type`, primiți o valoare de această formă; dacă îl omiteți, primiți un șir.
 - Ce se află în interiorul `/* */` nu este un comentariu, ci textul trimis agentului. Se poate întinde pe mai multe linii.
 - `${expr}` din interiorul textului este înlocuit cu valoarea sa. Listele și dicționarele sunt inserate ca JSON.
-- `ask` poate fi folosit oriunde este nevoie de o valoare: `if ask() -> bool /* ... */ { ... }`.
 
 Un apel devine comod de folosit dacă îl împachetați într-o funcție.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Pentru a refolosi o variabilă, atribuiți-i pur și simplu din nou, fără `let`: `pros = async ask() -> [string] /* ... */`.
-- Dacă un agent eșuează, eroarea apare la linia în care se așteaptă valoarea lui.
-- Cel mult 8 agenți rulează în același timp; următorul `async ask` așteaptă un loc liber. Agenții care încă rulează când se termină scriptul sunt opriți.
 - Agenții care modifică în același timp fișiere din același dosar își pot suprascrie munca unii altora. Folosiți `async` pentru citit și gândit sau dați fiecărui agent propriul dosar cu opțiunea `dir`.
 
 ### Încercare fără a instala nimic
@@ -353,27 +330,6 @@ sleep(0.5)                           # pauză de 0.5 secunde
 
 Tot ce apare pe ecran în timpul unei rulări este **scris automat și în fișierul jurnal.**
 Fișierul jurnal este creat lângă script, cu același nume (`a.myn` → `a.log`), și îl puteți schimba cu `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Ieșirea lui `print`, textul de solicitare și datele introduse la `input`, precum și mesajele de eroare sunt înregistrate exact așa cum au apărut pe ecran.
-- Un prompt trimis unui agent este înregistrat ca `[ask]`, cel mult 100 de caractere, iar rezultatul returnat ca `[answer]`.
-- Fișierul nu este golit la fiecare rulare; ieșirea nouă este adăugată la sfârșit.
 
 ## 11. Eliberarea variabilelor
 

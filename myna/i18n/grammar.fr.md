@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # la libère. free a, b fonctionne aussi
 ```
 
+- `free` rompt le lien entre une variable et sa valeur. La mémoire est récupérée au prochain GC si rien d'autre ne fait référence à la valeur.
 - Utiliser une variable libérée est une erreur (erreur de compilation pour les variables locales, erreur d'exécution pour les variables globales). La déclarer à nouveau avec `let` la rend de nouveau utilisable.
 - Une variable locale ne peut être libérée que dans le bloc où elle a été déclarée. Les variables globales peuvent être libérées n'importe où.
 - Les fonctions ne peuvent pas être libérées.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Sortes : `claude`, `codex`, `gemini`, `cli`. Toutes fonctionnent en exécutant un programme en ligne de commande.
-- Options : `cmd`, `args`, `model`, `system`, `dir` (communes), `tools`, `permission`, `bare` (`claude` uniquement). `cmd` est obligatoire pour `cli`.
+| Genre | Commande exécutée | Réception du résultat |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code) : `claude -p --output-format json ... -- prompt` | Sortie JSON ; le type est transmis avec `--json-schema` |
+| `codex` | Codex CLI : `codex exec --skip-git-repo-check -- prompt` | Sortie standard |
+| `gemini` | Gemini CLI : `gemini -p prompt` | Sortie standard |
+| `cli` | Tout autre programme : `cmd [args...] prompt` | Sortie standard |
+
+- Les agents se déclarent avant toute autre instruction. Chaque genre fonctionne en exécutant un programme en ligne de commande, sans passer par un shell ; un prompt est donc sûr quels que soient les caractères qu'il contient.
+- Les options s'écrivent sous forme de littéraux (une chaîne, `true`/`false` ou une liste de chaînes). Communes : `cmd` (l'exécutable ; obligatoire pour `cli`), `args` (arguments supplémentaires de la ligne de commande), `model`, `system` (prompt système), `dir` (dossier de travail). Pour `claude` uniquement : `tools` (outils autorisés), `permission`, `bare`. `cli` n'a pas d'option `model`.
+- Pour les genres qui répondent sur la sortie standard, `-> type` ajoute à la fin du prompt une consigne contenant le JSON Schema, et le JSON est extrait du texte renvoyé. `system` est placé avant le prompt.
 - Si vous laissez vide le nom dans `ask(name)`, l'agent par défaut est utilisé. Les parenthèses ne peuvent pas être omises.
 - Si vous omettez `-> type`, la réponse revient sous forme de chaîne. La valeur renvoyée est vérifiée par rapport au type.
 - Ce qui se trouve dans `/* */` n'est pas un commentaire mais le prompt. Il peut s'étendre sur plusieurs lignes ; les lignes vides de début et de fin ainsi que l'indentation commune sont supprimées.

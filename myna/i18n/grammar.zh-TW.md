@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # 釋放它。free a, b 也可以
 ```
 
+- `free` 會切斷變數與其值之間的連結。如果沒有其他地方參照這個值，記憶體會在下一次 GC 時回收。
 - 使用已釋放的變數是錯誤（區域變數是編譯錯誤，全域變數是執行期錯誤）。用 `let` 重新宣告後就可以再次使用。
 - 區域變數只能在宣告它的區塊內釋放。全域變數可以在任何地方釋放。
 - 函式不能釋放。
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- 種類：`claude`、`codex`、`gemini`、`cli`。它們都是透過執行命令列程式來運作。
-- 選項：`cmd`、`args`、`model`、`system`、`dir`（通用），`tools`、`permission`、`bare`（僅限 `claude`）。`cmd` 對 `cli` 是必要的。
+| 種類 | 執行的命令 | 接收結果的方式 |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 輸出；型別透過 `--json-schema` 傳遞 |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 標準輸出 |
+| `gemini` | Gemini CLI: `gemini -p prompt` | 標準輸出 |
+| `cli` | 其他任何程式: `cmd [args...] prompt` | 標準輸出 |
+
+- 代理要在其他所有陳述式之前宣告。每個種類都是透過執行命令列程式來運作的，不經過 shell，所以無論提示詞包含什麼字元都是安全的。
+- 選項以字面值書寫（字串、`true`/`false` 或字串串列）。通用：`cmd`（可執行檔；對 `cli` 是必要的）、`args`（額外的命令列引數）、`model`、`system`（系統提示詞）、`dir`（工作資料夾）。僅限 `claude`：`tools`（允許的工具）、`permission`、`bare`。`cli` 沒有 `model` 選項。
+- 對於透過標準輸出回答的種類，`-> type` 會在提示詞結尾附加一條 JSON Schema 指示，並從傳回的文字中擷取 JSON。`system` 會加在提示詞的開頭。
 - 如果把 `ask(name)` 中的名稱留空，就會使用預設代理。括號不能省略。
 - 如果省略 `-> type`，回答會以字串形式傳回。傳回的值會依該型別檢查。
 - `/* */` 裡面的內容不是註解，而是提示詞。它可以跨越多行；開頭和結尾的空行以及共同的縮排會被去掉。

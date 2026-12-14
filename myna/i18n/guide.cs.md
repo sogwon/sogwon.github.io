@@ -128,11 +128,7 @@ queue.sort()               # seřadí od nejmenší hodnoty
 print(queue)               # [1, 2, 7]
 ```
 
-Co je dobré vědět:
-
-- Seznamy nelze spojovat pomocí `+`. Použijte `push`.
-- Když `push` dostane seznam, jeho prvky se přidají jeden po druhém. Chcete-li vložit celý seznam jako jediný prvek, obalte ho ještě jednou: `table.push([[1, 2]])`.
-- `pop()` nebo `shift()` na prázdném seznamu vrátí `nil`.
+Všechny metody i s tím, co vracejí, jsou uvedeny v [přehledu gramatiky](grammar.md).
 
 ## 6. Mapy
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # seřadí podle hodnoty
 print(scores)
 print(list(scores))            # seznam klíčů
 ```
-
-Text, který se shoduje s vyhrazeným slovem, například `if`, `list` nebo `string`, nelze použít jako klíč.
 
 ## 7. Podmínky a cykly
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int nebo nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Typová anotace | Význam |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Základní typy |
-| `[string]` | Seznam řetězců |
-| `{name: string, age: int}` | Mapa, která má tyto klíče (v typu se klíče píšou bez uvozovek) |
-| `["positive", "negative"]` | Jeden z těchto řetězců |
-| `int?` | `int` nebo `nil` |
-
-Pokud typ nesouhlasí, běh se zastaví a oznámí, co bylo špatně.
+Ostatní zápisy typů jsou uvedeny v [přehledu gramatiky](grammar.md).
 
 ## 9. Dotaz na agenta
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # jakýkoli jiný program
 ```
-
-Volby jsou `cmd` (spustitelný soubor), `args`, `model`, `system` (systémový prompt) a `dir` (pracovní složka),
-a `claude` má navíc `tools`, `permission` a `bare`.
 
 ### Volání
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Když název vynecháte, jako v `ask()`, dotaz jde výchozímu agentovi.
-- Když napíšete `-> type`, dostanete hodnotu v tomto tvaru; když ho vynecháte, dostanete řetězec.
 - To, co je uvnitř `/* */`, není komentář, ale text odeslaný agentovi. Může mít více řádků.
 - `${expr}` uvnitř textu se nahradí svou hodnotou. Seznamy a mapy se vkládají jako JSON.
-- `ask` lze použít všude, kde je potřeba hodnota: `if ask() -> bool /* ... */ { ... }`.
 
 Volání je praktické zabalit do funkce.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Chcete-li proměnnou použít znovu, prostě do ní přiřaďte znovu bez `let`: `pros = async ask() -> [string] /* ... */`.
-- Pokud agent selže, chyba se objeví na řádku, kde se čeká na jeho hodnotu.
-- Současně běží nejvýše 8 agentů; další `async ask` čeká na volné místo. Agenti, kteří ještě běží, když skript skončí, jsou zastaveni.
 - Agenti, kteří současně mění soubory ve stejné složce, si je mohou navzájem přepsat. Používejte `async` pro čtení a přemýšlení, nebo dejte každému agentovi vlastní složku pomocí volby `dir`.
 
 ### Vyzkoušení bez jakékoli instalace
@@ -353,27 +330,6 @@ sleep(0.5)                           # pauza 0.5 sekundy
 
 Vše, co se během běhu objeví na obrazovce, se **automaticky zapisuje i do souboru logu.**
 Soubor logu se vytvoří vedle skriptu pod stejným názvem (`a.myn` → `a.log`) a změnit ho lze pomocí `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Výstup `print`, text výzvy a vstup `input` a chybová hlášení se zaznamenávají přesně tak, jak se objevily na obrazovce.
-- Prompt odeslaný agentovi se zaznamená jako `[ask]`, nejvýše 100 znaků, a vrácený výsledek jako `[answer]`.
-- Soubor se při každém spuštění nemaže; nový výstup se připojuje na konec.
 
 ## 11. Uvolňování proměnných
 

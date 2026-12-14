@@ -128,11 +128,7 @@ queue.sort()               # küçükten büyüğe sırala
 print(queue)               # [1, 2, 7]
 ```
 
-Bilinmesi gerekenler:
-
-- Listeler `+` ile birleştirilemez. `push` kullanın.
-- `push` metoduna bir liste verildiğinde içindeki öğeler tek tek eklenir. Listenin tamamını tek bir öğe olarak eklemek için onu bir kez daha sarın: `table.push([[1, 2]])`.
-- Boş bir listede `pop()` veya `shift()` çağrısı `nil` verir.
+Bütün metotlar, döndürdükleri değerlerle birlikte [dil bilgisi başvurusunda](grammar.md) listelenmiştir.
 
 ## 6. Eşlemler
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # değere göre sırala
 print(scores)
 print(list(scores))            # anahtarların listesi
 ```
-
-`if`, `list` veya `string` gibi bir ayrılmış sözcükle aynı olan metin, anahtar olarak kullanılamaz.
 
 ## 7. Koşullar ve döngüler
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int veya nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Tür bildirimi | Anlamı |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Temel türler |
-| `[string]` | Dizelerden oluşan bir liste |
-| `{name: string, age: int}` | Bu anahtarları içeren bir eşlem (türde anahtarlar tırnak almaz) |
-| `["positive", "negative"]` | Bu dizelerden biri |
-| `int?` | `int` veya `nil` |
-
-Bir tür uyuşmazsa çalışma durur ve neyin yanlış olduğu bildirilir.
+Diğer tür gösterimleri [dil bilgisi başvurusunda](grammar.md) listelenmiştir.
 
 ## 9. Ajana soru sormak
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # başka herhangi bir program
 ```
-
-Seçenekler şunlardır: `cmd` (çalıştırılabilir dosya), `args`, `model`, `system` (sistem istemi) ve `dir` (çalışma klasörü);
-`claude` için ayrıca `tools`, `permission` ve `bare` vardır.
 
 ### Çağırma
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Adı `ask()` örneğindeki gibi boş bırakırsanız varsayılan ajana sorulur.
-- `-> type` yazarsanız o biçimde bir değer alırsınız; yazmazsanız bir dize alırsınız.
 - `/* */` içindeki kısım yorum değil, ajana gönderilen metindir. Birden çok satıra yayılabilir.
 - Metnin içindeki `${expr}`, değeriyle değiştirilir. Listeler ve eşlemler JSON olarak eklenir.
-- `ask`, değer gereken her yerde kullanılabilir: `if ask() -> bool /* ... */ { ... }`.
 
 Bir çağrıyı fonksiyonla sarmak kullanımı kolaylaştırır.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Bir değişkeni yeniden kullanmak için `let` olmadan yeniden atamanız yeterlidir: `pros = async ask() -> [string] /* ... */`.
-- Bir ajan başarısız olursa hata, değerinin beklendiği satırda ortaya çıkar.
-- Aynı anda en çok 8 ajan çalışır; sonraki `async ask` boş bir yer açılmasını bekler. Betik bittiğinde hâlâ çalışan ajanlar durdurulur.
 - Aynı klasördeki dosyaları aynı anda değiştiren ajanlar birbirinin yazdıklarının üzerine yazabilir. `async` özelliğini okuma ve düşünme işleri için kullanın ya da `dir` seçeneğiyle her ajana kendi klasörünü verin.
 
 ### Hiçbir şey kurmadan denemek
@@ -353,27 +330,6 @@ sleep(0.5)                           # 0.5 saniye bekle
 
 Çalışma sırasında ekranda görünen her şey **otomatik olarak günlük dosyasına da yazılır.**
 Günlük dosyası, betiğin yanında aynı adla oluşturulur (`a.myn` → `a.log`); bunu `--log` ile değiştirebilirsiniz.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- `print` çıktısı, `input` için gösterilen istem metni ile girilen girdi ve hata iletileri, ekranda göründükleri gibi kaydedilir.
-- Bir ajana gönderilen istem, en fazla 100 karakter olacak şekilde `[ask]` olarak, dönen sonuç ise `[answer]` olarak kaydedilir.
-- Dosya her çalıştırmada temizlenmez; yeni çıktı sona eklenir.
 
 ## 11. Değişkenleri serbest bırakmak
 

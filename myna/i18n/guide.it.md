@@ -128,11 +128,7 @@ queue.sort()               # ordina dal valore più piccolo
 print(queue)               # [1, 2, 7]
 ```
 
-Cose da sapere:
-
-- Non si possono unire le liste con `+`. Usa `push`.
-- Quando `push` riceve una lista, i suoi elementi vengono inseriti uno alla volta. Per inserire l'intera lista come un unico elemento, racchiudila ancora una volta: `table.push([[1, 2]])`.
-- `pop()` o `shift()` su una lista vuota restituisce `nil`.
+Tutti i metodi, con ciò che restituiscono, sono elencati nel [riferimento della grammatica](grammar.md).
 
 ## 6. Mappe
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # ordina per valore
 print(scores)
 print(list(scores))            # la lista delle chiavi
 ```
-
-Un testo che coincide con una parola riservata, come `if`, `list` o `string`, non può essere usato come chiave.
 
 ## 7. Condizioni e cicli
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int oppure nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Annotazione di tipo | Significato |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Tipi di base |
-| `[string]` | Una lista di stringhe |
-| `{name: string, age: int}` | Una mappa che ha quelle chiavi (in un tipo, le chiavi non vanno tra virgolette) |
-| `["positive", "negative"]` | Una di queste stringhe |
-| `int?` | `int` oppure `nil` |
-
-Se un tipo non corrisponde, l'esecuzione si ferma e ti dice che cosa non andava.
+Le altre notazioni di tipo sono elencate nel [riferimento della grammatica](grammar.md).
 
 ## 9. Interrogare un agente
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # qualsiasi altro programma
 ```
-
-Le opzioni sono `cmd` (l'eseguibile), `args`, `model`, `system` (prompt di sistema) e `dir` (cartella di lavoro),
-e `claude` ha anche `tools`, `permission` e `bare`.
 
 ### Chiamata
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Se lasci vuoto il nome, come in `ask()`, viene interrogato l'agente predefinito.
-- Se scrivi `-> type`, ricevi un valore di quella forma; se lo ometti, ricevi una stringa.
 - Ciò che sta dentro `/* */` non è un commento, ma il testo inviato all'agente. Può occupare più righe.
 - `${expr}` dentro il testo viene sostituito dal suo valore. Liste e mappe vengono inserite come JSON.
-- `ask` si può usare ovunque serva un valore: `if ask() -> bool /* ... */ { ... }`.
 
 Racchiudere una chiamata in una funzione la rende comoda da usare.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Per riutilizzare una variabile, basta assegnare di nuovo senza `let`: `pros = async ask() -> [string] /* ... */`.
-- Se un agente fallisce, l'errore compare alla riga in cui si aspetta il suo valore.
-- Al massimo 8 agenti sono in esecuzione contemporaneamente; il successivo `async ask` aspetta che si liberi un posto. Gli agenti ancora in esecuzione quando lo script finisce vengono fermati.
 - Gli agenti che modificano file nella stessa cartella nello stesso momento possono sovrascriversi a vicenda. Usa `async` per leggere e ragionare, oppure dai a ogni agente la propria cartella con l'opzione `dir`.
 
 ### Provarlo senza installare nulla
@@ -353,27 +330,6 @@ sleep(0.5)                           # pausa di 0.5 secondi
 
 Tutto ciò che compare sullo schermo durante un'esecuzione **viene scritto automaticamente anche nel file di log.**
 Il file di log viene creato accanto allo script con lo stesso nome (`a.myn` → `a.log`), e puoi cambiarlo con `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- L'output di `print`, il testo del prompt e l'input di `input`, e i messaggi di errore vengono registrati esattamente come sono apparsi sullo schermo.
-- Un prompt inviato a un agente viene registrato come `[ask]`, fino a 100 caratteri, e il risultato restituito come `[answer]`.
-- Il file non viene svuotato a ogni esecuzione; il nuovo output viene aggiunto in fondo.
 
 ## 11. Liberare le variabili
 

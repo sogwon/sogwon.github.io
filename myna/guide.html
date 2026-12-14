@@ -117,8 +117,7 @@ queue.push([7, 1])         <span class="c"># append the elements of a list    [3
 queue.remove(5)            <span class="c"># remove every element whose value is 5</span>
 queue.sort()               <span class="c"># sort from the smallest value</span>
 <span class="k">print</span>(queue)               <span class="c"># [1, 2, 7]</span></pre>
-<p>Things to know:</p>
-<ul><li>You cannot join lists with <code>+</code>. Use <code>push</code>.</li><li>When <code>push</code> is given a list, the elements inside go in one by one. To put the whole list in as a single element, wrap it once more: <code>table.push([[1, 2]])</code>.</li><li><code>pop()</code> or <code>shift()</code> on an empty list gives <code>nil</code>.</li></ul>
+<p>Every method, with what it returns, is listed in the <a href="grammar.html">grammar reference</a>.</p>
 <h2 id="s6">6. Maps</h2>
 <p>A map holds keys paired with values. Literal text keys take quotes.</p>
 <pre class="code"><span class="k">let</span> person = {<span class="s">&quot;name&quot;</span>: <span class="s">&quot;Minji&quot;</span>, <span class="s">&quot;age&quot;</span>: 29}
@@ -144,7 +143,6 @@ scores.sort()                  <span class="c"># sort by key</span>
 scores.sort_by_value()         <span class="c"># sort by value</span>
 <span class="k">print</span>(scores)
 <span class="k">print</span>(list(scores))            <span class="c"># the list of keys</span></pre>
-<p>Text that matches a reserved word, such as <code>if</code>, <code>list</code>, or <code>string</code>, cannot be used as a key.</p>
 <h2 id="s7">7. Conditions and loops</h2>
 <pre class="code"><span class="k">let</span> score = 82
 <span class="k">if</span> score &gt;= 90 {
@@ -186,8 +184,7 @@ scores.sort_by_value()         <span class="c"># sort by value</span>
 <span class="k">let</span> name: string = <span class="s">&quot;Minji&quot;</span>
 <span class="k">let</span> age: int? = <span class="k">nil</span>                   <span class="c"># int or nil</span>
 <span class="k">print</span>(average([90, 85.5]), name, age)</pre>
-<div class="tw"><table><thead><tr><th>Type annotation</th><th>Meaning</th></tr></thead><tbody><tr><td><code>int</code> <code>number</code> <code>string</code> <code>bool</code> <code>any</code> <code>list</code> <code>map</code> <code>fn</code></td><td>Basic types</td></tr><tr><td><code>[string]</code></td><td>A list of strings</td></tr><tr><td><code>{name: string, age: int}</code></td><td>A map that has those keys (in a type, keys do not take quotes)</td></tr><tr><td><code>[&quot;positive&quot;, &quot;negative&quot;]</code></td><td>One of these strings</td></tr><tr><td><code>int?</code></td><td><code>int</code> or <code>nil</code></td></tr></tbody></table></div>
-<p>If a type does not match, the run stops and tells you what was wrong.</p>
+<p>The other type notations are listed in the <a href="grammar.html">grammar reference</a>.</p>
 <h2 id="s9">9. Asking an agent</h2>
 <h3>Declaration</h3>
 <p>Declare the agents you use <strong>at the top of the file</strong>. The first one declared is the default agent.</p>
@@ -196,7 +193,6 @@ scores.sort_by_value()         <span class="c"># sort by value</span>
 <span class="k">agent</span> coder = codex                                      <span class="c"># Codex CLI</span>
 <span class="k">agent</span> gem = gemini                                       <span class="c"># Gemini CLI</span>
 <span class="k">agent</span> mine = cli {cmd: <span class="s">&quot;my-agent&quot;</span>, args: [<span class="s">&quot;--quiet&quot;</span>]}    <span class="c"># any other program</span></pre>
-<p>The options are <code>cmd</code> (the executable), <code>args</code>, <code>model</code>, <code>system</code> (system prompt), and <code>dir</code> (working folder), and <code>claude</code> also has <code>tools</code>, <code>permission</code>, and <code>bare</code>.</p>
 <h3>Calling</h3>
 <p>Call in the form <code>ask(name) -&gt; type /* prompt */</code>.</p>
 <pre class="code"><span class="k">agent</span> claude
@@ -211,7 +207,7 @@ scores.sort_by_value()         <span class="c"># sort by value</span>
   Tomorrow 10 o'clock meeting room A, 3 in the afternoon at the cafe
 */
 <span class="k">for</span> item <span class="k">in</span> schedule { <span class="k">print</span>(item[<span class="s">&quot;time&quot;</span>], item[<span class="s">&quot;place&quot;</span>]) }</pre>
-<ul><li>If you leave the name empty, as in <code>ask()</code>, the default agent is asked.</li><li>If you write <code>-&gt; type</code>, you receive a value of that shape; if you omit it, you receive a string.</li><li>What is inside <code>/* */</code> is not a comment but the text sent to the agent. It can span multiple lines.</li><li><code>${expr}</code> inside the text is replaced by its value. Lists and maps go in as JSON.</li><li><code>ask</code> can be used anywhere a value is needed: <code>if ask() -&gt; bool /* ... */ { ... }</code>.</li></ul>
+<ul><li>What is inside <code>/* */</code> is not a comment but the text sent to the agent. It can span multiple lines.</li><li><code>${expr}</code> inside the text is replaced by its value. Lists and maps go in as JSON.</li></ul>
 <p>Wrapping a call in a function makes it handy to use.</p>
 <pre class="code"><span class="k">agent</span> claude
 
@@ -237,7 +233,7 @@ await(pros, cons)                <span class="c"># both agents work at the same 
 }
 await(summaries)
 <span class="k">for</span> s <span class="k">in</span> summaries { <span class="k">print</span>(s) }</pre>
-<ul><li>To reuse a variable, just assign again without <code>let</code>: <code>pros = async ask() -&gt; [string] /* ... */</code>.</li><li>If an agent fails, the error appears at the line where its value is waited for.</li><li>At most 8 agents run at the same time; the next <code>async ask</code> waits for a free place. Agents still running when the script ends are stopped.</li><li>Agents that change files in the same folder at the same time can overwrite each other. Use <code>async</code> for reading and thinking, or give each agent its own folder with the <code>dir</code> option.</li></ul>
+<ul><li>Agents that change files in the same folder at the same time can overwrite each other. Use <code>async</code> for reading and thinking, or give each agent its own folder with the <code>dir</code> option.</li></ul>
 <h3>Trying it without installing anything</h3>
 <p>The repository includes mock agents. Use them to try out the flow without a real agent.</p>
 <pre class="code"><span class="k">agent</span> mock = claude {cmd: <span class="s">&quot;test/mock_claude.py&quot;</span>}
@@ -249,18 +245,6 @@ await(summaries)
 log(<span class="s">&quot;received&quot;</span>, name, age)           <span class="c"># write to the log file only, not to the screen</span>
 sleep(0.5)                           <span class="c"># pause for 0.5 seconds</span></pre>
 <p>Everything that appears on the screen during a run is <strong>also written to the log file automatically.</strong> The log file is created next to the script under the same name (<code>a.myn</code> → <code>a.log</code>), and you can change it with <code>--log</code>.</p>
-<pre class="code">./myna --log run.log script.myn arg1 arg2</pre>
-<pre class="code"># script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: [&quot;first&quot;, &quot;second&quot;]
-
-(2026-01-02 03:04:12 end)</pre>
-<ul><li><code>print</code> output, the prompt text and input of <code>input</code>, and error messages are recorded exactly as they appeared on screen.</li><li>A prompt sent to an agent is recorded as <code>[ask]</code>, up to 100 characters, and the returned result as <code>[answer]</code>.</li><li>The file is not cleared on each run; new output is appended to the end.</li></ul>
 <h2 id="s11">11. Freeing variables</h2>
 <p>When you are done with a large value, you can remove the variable with <code>free</code>.</p>
 <pre class="code"><span class="k">let</span> lines = []

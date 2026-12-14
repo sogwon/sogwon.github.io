@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # 해제. free a, b도 가능
 ```
 
+- `free`는 변수와 값의 연결을 끊습니다. 그 값을 가리키는 것이 더 없으면 다음 GC 때 메모리가 회수됩니다.
 - 해제한 변수를 쓰면 오류입니다(지역 변수는 컴파일 오류, 전역 변수는 실행 오류). `let`으로 새로 선언하면 다시 쓸 수 있습니다.
 - 지역 변수는 선언한 블록 안에서만 해제할 수 있습니다. 전역 변수는 어디서든 해제할 수 있습니다.
 - 함수는 해제할 수 없습니다.
@@ -244,8 +245,16 @@ let 합 = ask(claude) -> int /*
 let 답 = ask() /* 기본 에이전트에게 묻고 문자열로 받기 */
 ```
 
-- 종류: `claude`, `codex`, `gemini`, `cli`. 모두 명령줄 프로그램을 실행하는 방식입니다.
-- 옵션: `cmd`, `args`, `model`, `system`, `dir` (공통), `tools`, `permission`, `bare` (`claude` 전용). `cli`는 `cmd`가 필수입니다.
+| 종류 | 실행하는 명령 | 결과를 받는 방식 |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 출력. 유형은 `--json-schema`로 넘긴다 |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 표준 출력 |
+| `gemini` | Gemini CLI: `gemini -p prompt` | 표준 출력 |
+| `cli` | 그 밖의 프로그램: `cmd [args...] prompt` | 표준 출력 |
+
+- 에이전트는 다른 모든 문장보다 먼저 선언합니다. 어느 종류든 셸을 거치지 않고 명령줄 프로그램을 실행하는 방식이라, 프롬프트에 어떤 글자가 들어 있어도 안전합니다.
+- 옵션은 리터럴(문자열, `true`/`false`, 문자열 리스트)로 적습니다. 공통: `cmd`(실행 파일. `cli`에서는 필수), `args`(추가 명령줄 인자), `model`, `system`(시스템 프롬프트), `dir`(작업 폴더). `claude` 전용: `tools`(허용할 도구), `permission`, `bare`. `cli`에는 `model` 옵션이 없습니다.
+- 표준 출력으로 답하는 종류에서는 `-> 유형`이 프롬프트 끝에 JSON Schema 지시문을 덧붙이고, 돌아온 텍스트에서 JSON을 추출합니다. `system`은 프롬프트 앞에 붙습니다.
 - `ask(이름)`의 이름을 비우면 기본 에이전트를 씁니다. 괄호는 생략할 수 없습니다.
 - `-> 유형`을 생략하면 문자열로 받습니다. 돌아온 값이 유형과 맞는지 검사합니다.
 - `/* */` 안은 주석이 아니라 프롬프트입니다. 여러 줄을 쓸 수 있고, 앞뒤 빈 줄과 공통 들여쓰기는 걷어냅니다.

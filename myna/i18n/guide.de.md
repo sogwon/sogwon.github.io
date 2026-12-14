@@ -128,11 +128,7 @@ queue.sort()               # aufsteigend ab dem kleinsten Wert sortieren
 print(queue)               # [1, 2, 7]
 ```
 
-Gut zu wissen:
-
-- Listen lassen sich nicht mit `+` verbinden. Verwende `push`.
-- Bekommt `push` eine Liste, werden die enthaltenen Elemente einzeln angehängt. Um die ganze Liste als ein einziges Element einzufügen, klammere sie noch einmal ein: `table.push([[1, 2]])`.
-- `pop()` oder `shift()` auf einer leeren Liste ergibt `nil`.
+Alle Methoden und ihre Rückgabewerte sind in der [Grammatikreferenz](grammar.md) aufgeführt.
 
 ## 6. Maps
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # nach Wert sortieren
 print(scores)
 print(list(scores))            # die Liste der Schlüssel
 ```
-
-Text, der einem reservierten Wort wie `if`, `list` oder `string` entspricht, kann nicht als Schlüssel verwendet werden.
 
 ## 7. Bedingungen und Schleifen
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int oder nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Typannotation | Bedeutung |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Grundtypen |
-| `[string]` | Eine Liste von Strings |
-| `{name: string, age: int}` | Eine Map mit diesen Schlüsseln (in einem Typ stehen Schlüssel ohne Anführungszeichen) |
-| `["positive", "negative"]` | Einer dieser Strings |
-| `int?` | `int` oder `nil` |
-
-Passt ein Typ nicht, bricht die Ausführung ab und meldet, was falsch war.
+Die übrigen Typschreibweisen sind in der [Grammatikreferenz](grammar.md) aufgeführt.
 
 ## 9. Einen Agenten fragen
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # jedes andere Programm
 ```
-
-Die Optionen sind `cmd` (das ausführbare Programm), `args`, `model`, `system` (System-Prompt) und `dir` (Arbeitsordner),
-und `claude` hat zusätzlich `tools`, `permission` und `bare`.
 
 ### Aufruf
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Lässt du den Namen leer, wie in `ask()`, wird der Standardagent gefragt.
-- Schreibst du `-> type`, bekommst du einen Wert dieser Form; lässt du es weg, bekommst du einen String.
 - Was in `/* */` steht, ist kein Kommentar, sondern der Text, der an den Agenten geschickt wird. Er darf über mehrere Zeilen gehen.
 - `${expr}` im Text wird durch seinen Wert ersetzt. Listen und Maps werden als JSON eingesetzt.
-- `ask` kann überall stehen, wo ein Wert gebraucht wird: `if ask() -> bool /* ... */ { ... }`.
 
 In eine Funktion verpackt, lässt sich ein Aufruf bequem wiederverwenden.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Um eine Variable wiederzuverwenden, weise ihr einfach ohne `let` erneut etwas zu: `pros = async ask() -> [string] /* ... */`.
-- Schlägt ein Agent fehl, erscheint der Fehler in der Zeile, in der auf seinen Wert gewartet wird.
-- Höchstens 8 Agenten laufen gleichzeitig; das nächste `async ask` wartet auf einen freien Platz. Agenten, die am Ende des Skripts noch laufen, werden beendet.
 - Agenten, die gleichzeitig Dateien im selben Ordner ändern, können sich gegenseitig überschreiben. Verwende `async` zum Lesen und Nachdenken, oder gib jedem Agenten mit der Option `dir` einen eigenen Ordner.
 
 ### Ausprobieren, ohne etwas zu installieren
@@ -353,27 +330,6 @@ sleep(0.5)                           # 0.5 Sekunden pausieren
 
 Alles, was während der Ausführung auf dem Bildschirm erscheint, wird **automatisch auch in die Logdatei geschrieben.**
 Die Logdatei wird neben dem Skript unter demselben Namen angelegt (`a.myn` → `a.log`); mit `--log` kannst du das ändern.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Die Ausgabe von `print`, der Prompt-Text und die Eingabe von `input` sowie Fehlermeldungen werden genau so aufgezeichnet, wie sie auf dem Bildschirm erschienen sind.
-- Ein an einen Agenten geschickter Prompt wird als `[ask]` aufgezeichnet, mit höchstens 100 Zeichen, das zurückgegebene Ergebnis als `[answer]`.
-- Die Datei wird nicht bei jedem Lauf geleert; neue Ausgaben werden am Ende angehängt.
 
 ## 11. Variablen freigeben
 

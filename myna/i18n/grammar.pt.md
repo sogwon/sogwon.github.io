@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # libera a variável. free a, b também funciona
 ```
 
+- `free` desfaz o vínculo entre uma variável e o seu valor. A memória é recuperada no próximo GC se nada mais fizer referência ao valor.
 - Usar uma variável liberada é um erro (erro de compilação para variáveis locais, erro em tempo de execução para variáveis globais). Declará-la de novo com `let` permite usá-la outra vez.
 - Uma variável local só pode ser liberada dentro do bloco em que foi declarada. Variáveis globais podem ser liberadas em qualquer lugar.
 - Funções não podem ser liberadas.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Espécies: `claude`, `codex`, `gemini`, `cli`. Todas funcionam executando um programa de linha de comando.
-- Opções: `cmd`, `args`, `model`, `system`, `dir` (comuns), `tools`, `permission`, `bare` (só `claude`). `cmd` é obrigatório para `cli`.
+| Classe | Comando executado | Como o resultado é recebido |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Saída JSON; o tipo é passado com `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Saída padrão |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Saída padrão |
+| `cli` | Qualquer outro programa: `cmd [args...] prompt` | Saída padrão |
+
+- Os agentes são declarados antes de qualquer outra instrução. Todas as classes funcionam executando um programa de linha de comando, sem passar por um shell, então um prompt é seguro, não importa quais caracteres contenha.
+- As opções são escritas como literais (uma string, `true`/`false` ou uma lista de strings). Comuns: `cmd` (o executável; obrigatório para `cli`), `args` (argumentos extras de linha de comando), `model`, `system` (prompt de sistema), `dir` (pasta de trabalho). Só para `claude`: `tools` (ferramentas permitidas), `permission`, `bare`. `cli` não tem a opção `model`.
+- Nas classes que respondem pela saída padrão, `-> type` acrescenta ao fim do prompt uma instrução com o JSON Schema, e o JSON é extraído do texto devolvido. `system` é colocado antes do prompt.
 - Se você deixar vazio o nome em `ask(name)`, o agente padrão é usado. Os parênteses não podem ser omitidos.
 - Se você omitir `-> type`, a resposta volta como string. O valor retornado é verificado em relação ao tipo.
 - O que está dentro de `/* */` não é um comentário, e sim o prompt. Pode ocupar várias linhas; as linhas em branco do início e do fim e a indentação comum são removidas.

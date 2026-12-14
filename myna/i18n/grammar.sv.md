@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # frigör den. free a, b fungerar också
 ```
 
+- `free` bryter kopplingen mellan en variabel och dess värde. Minnet återtas vid nästa GC om inget annat refererar till värdet.
 - Att använda en frigjord variabel är ett fel (ett kompileringsfel för lokala variabler, ett körtidsfel för globala variabler). Deklarerar du den igen med `let` går den att använda igen.
 - En lokal variabel kan bara frigöras i det block där den deklarerades. Globala variabler kan frigöras var som helst.
 - Funktioner kan inte frigöras.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Sorter: `claude`, `codex`, `gemini`, `cli`. Alla fungerar genom att köra ett kommandoradsprogram.
-- Alternativ: `cmd`, `args`, `model`, `system`, `dir` (gemensamma), `tools`, `permission`, `bare` (endast `claude`). `cmd` är obligatoriskt för `cli`.
+| Sort | Kommando som körs | Hur resultatet tas emot |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON-utdata; typen skickas med `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardutdata |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standardutdata |
+| `cli` | Vilket annat program som helst: `cmd [args...] prompt` | Standardutdata |
+
+- Agenter deklareras före alla andra satser. Varje sort fungerar genom att köra ett kommandoradsprogram, utan att gå via ett skal, så en prompt är säker oavsett vilka tecken den innehåller.
+- Alternativ skrivs som literaler (en sträng, `true`/`false` eller en lista av strängar). Gemensamma: `cmd` (den körbara filen; krävs för `cli`), `args` (extra kommandoradsargument), `model`, `system` (systemprompt), `dir` (arbetsmapp). Endast `claude`: `tools` (tillåtna verktyg), `permission`, `bare`. `cli` har inget alternativ `model`.
+- För de sorter som svarar på standardutdata lägger `-> type` till en JSON Schema-instruktion i slutet av prompten, och JSON-datan extraheras ur den returnerade texten. `system` läggs in före prompten.
 - Om du lämnar namnet i `ask(name)` tomt används standardagenten. Parenteserna kan inte utelämnas.
 - Om du utelämnar `-> type` kommer svaret tillbaka som en sträng. Det returnerade värdet kontrolleras mot typen.
 - Det som står inom `/* */` är inte en kommentar utan prompten. Den kan sträcka sig över flera rader; tomma rader i början och slutet och den gemensamma indenteringen tas bort.

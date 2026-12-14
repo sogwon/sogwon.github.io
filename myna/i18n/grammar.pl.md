@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # zwolnienie. free a, b też działa
 ```
 
+- `free` zrywa powiązanie między zmienną a jej wartością. Pamięć zostaje odzyskana przy następnym przebiegu GC, jeśli nic innego nie odwołuje się do tej wartości.
 - Użycie zwolnionej zmiennej jest błędem (błędem kompilacji w przypadku zmiennych lokalnych, błędem wykonania w przypadku zmiennych globalnych). Po ponownym zadeklarowaniu za pomocą `let` można jej znowu używać.
 - Zmienną lokalną można zwolnić tylko w bloku, w którym została zadeklarowana. Zmienne globalne można zwalniać w dowolnym miejscu.
 - Funkcji nie można zwalniać.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Rodzaje: `claude`, `codex`, `gemini`, `cli`. Wszystkie działają przez uruchomienie programu wiersza poleceń.
-- Opcje: `cmd`, `args`, `model`, `system`, `dir` (wspólne), `tools`, `permission`, `bare` (tylko `claude`). `cmd` jest wymagane dla `cli`.
+| Rodzaj | Uruchamiane polecenie | Sposób odbioru wyniku |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Wyjście w formacie JSON; typ jest przekazywany za pomocą `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardowe wyjście |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standardowe wyjście |
+| `cli` | Dowolny inny program: `cmd [args...] prompt` | Standardowe wyjście |
+
+- Agentów deklaruje się przed wszystkimi innymi instrukcjami. Każdy rodzaj działa przez uruchomienie programu wiersza poleceń, bez pośrednictwa powłoki, więc prompt jest bezpieczny niezależnie od tego, jakie znaki zawiera.
+- Opcje zapisuje się jako literały (ciąg znaków, `true`/`false` albo lista ciągów znaków). Wspólne: `cmd` (plik wykonywalny; wymagany dla `cli`), `args` (dodatkowe argumenty wiersza poleceń), `model`, `system` (prompt systemowy), `dir` (folder roboczy). Tylko `claude`: `tools` (dozwolone narzędzia), `permission`, `bare`. `cli` nie ma opcji `model`.
+- W przypadku rodzajów, które odpowiadają na standardowym wyjściu, `-> type` dopisuje na końcu promptu instrukcję z JSON Schema, a JSON jest wyodrębniany ze zwróconego tekstu. `system` jest dodawany na początku promptu.
 - Jeśli nazwę w `ask(name)` zostawisz pustą, zostanie użyty agent domyślny. Nawiasów nie można pominąć.
 - Jeśli pominiesz `-> type`, odpowiedź wróci jako ciąg znaków. Zwrócona wartość jest sprawdzana pod kątem zgodności z typem.
 - To, co znajduje się wewnątrz `/* */`, nie jest komentarzem, lecz promptem. Może zajmować wiele wierszy; puste wiersze na początku i na końcu oraz wspólne wcięcie są usuwane.

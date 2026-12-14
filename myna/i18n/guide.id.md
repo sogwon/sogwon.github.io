@@ -128,11 +128,7 @@ queue.sort()               # urutkan dari nilai terkecil
 print(queue)               # [1, 2, 7]
 ```
 
-Hal yang perlu diketahui:
-
-- List tidak bisa digabung dengan `+`. Gunakan `push`.
-- Jika `push` diberi list, elemen di dalamnya masuk satu per satu. Untuk memasukkan seluruh list sebagai satu elemen, bungkus sekali lagi: `table.push([[1, 2]])`.
-- `pop()` atau `shift()` pada list kosong menghasilkan `nil`.
+Semua metode, beserta apa yang dikembalikannya, tercantum di [referensi tata bahasa](grammar.md).
 
 ## 6. Map
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # urutkan berdasarkan nilai
 print(scores)
 print(list(scores))            # list kuncinya
 ```
-
-Teks yang sama dengan kata tercadang, seperti `if`, `list`, atau `string`, tidak bisa dipakai sebagai kunci.
 
 ## 7. Kondisi dan perulangan
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int atau nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Anotasi tipe | Arti |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Tipe dasar |
-| `[string]` | List berisi string |
-| `{name: string, age: int}` | Map yang memiliki kunci-kunci itu (di dalam tipe, kunci tidak diberi tanda kutip) |
-| `["positive", "negative"]` | Salah satu dari string ini |
-| `int?` | `int` atau `nil` |
-
-Jika tipe tidak cocok, program berhenti dan memberi tahu apa yang salah.
+Notasi tipe lainnya tercantum di [referensi tata bahasa](grammar.md).
 
 ## 9. Bertanya ke agen
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # program lain apa pun
 ```
-
-Opsinya adalah `cmd` (file yang dijalankan), `args`, `model`, `system` (system prompt), dan `dir` (folder kerja),
-dan `claude` juga punya `tools`, `permission`, dan `bare`.
 
 ### Pemanggilan
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Jika nama dikosongkan, seperti pada `ask()`, yang ditanya adalah agen default.
-- Jika Anda menulis `-> type`, Anda menerima nilai berbentuk itu; jika dihilangkan, Anda menerima string.
 - Isi `/* */` bukan komentar, melainkan teks yang dikirim ke agen. Boleh lebih dari satu baris.
 - `${expr}` di dalam teks diganti dengan nilainya. List dan map masuk sebagai JSON.
-- `ask` bisa dipakai di mana pun sebuah nilai dibutuhkan: `if ask() -> bool /* ... */ { ... }`.
 
 Membungkus pemanggilan dalam fungsi membuatnya praktis dipakai.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Untuk memakai ulang variabel, cukup isi lagi tanpa `let`: `pros = async ask() -> [string] /* ... */`.
-- Jika sebuah agen gagal, error muncul di baris tempat nilainya ditunggu.
-- Paling banyak 8 agen berjalan bersamaan; `async ask` berikutnya menunggu sampai ada tempat kosong. Agen yang masih berjalan saat skrip berakhir dihentikan.
 - Agen yang mengubah file di folder yang sama pada waktu bersamaan bisa saling menimpa. Pakai `async` untuk membaca dan berpikir, atau beri tiap agen folder sendiri dengan opsi `dir`.
 
 ### Mencoba tanpa memasang apa pun
@@ -353,27 +330,6 @@ sleep(0.5)                           # jeda selama 0.5 detik
 
 Semua yang muncul di layar selama program berjalan **juga ditulis otomatis ke file log.**
 File log dibuat di samping skrip dengan nama yang sama (`a.myn` → `a.log`), dan bisa diganti dengan `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Output `print`, teks prompt dan masukan dari `input`, serta pesan error dicatat persis seperti yang tampil di layar.
-- Prompt yang dikirim ke agen dicatat sebagai `[ask]`, maksimal 100 karakter, dan hasil yang dikembalikan sebagai `[answer]`.
-- File tidak dikosongkan setiap kali dijalankan; output baru ditambahkan di akhir.
 
 ## 11. Membebaskan variabel
 

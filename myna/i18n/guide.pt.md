@@ -128,11 +128,7 @@ queue.sort()               # ordena do menor para o maior
 print(queue)               # [1, 2, 7]
 ```
 
-O que você precisa saber:
-
-- Não é possível juntar listas com `+`. Use `push`.
-- Quando `push` recebe uma lista, os elementos dela entram um a um. Para colocar a lista inteira como um único elemento, envolva-a mais uma vez: `table.push([[1, 2]])`.
-- `pop()` ou `shift()` em uma lista vazia resulta em `nil`.
+Todos os métodos, com o que cada um retorna, estão listados na [referência da gramática](grammar.md).
 
 ## 6. Mapas
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # ordena por valor
 print(scores)
 print(list(scores))            # a lista de chaves
 ```
-
-Um texto igual a uma palavra reservada, como `if`, `list` ou `string`, não pode ser usado como chave.
 
 ## 7. Condições e laços
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int ou nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Anotação de tipo | Significado |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Tipos básicos |
-| `[string]` | Uma lista de strings |
-| `{name: string, age: int}` | Um mapa que tem essas chaves (em um tipo, as chaves não levam aspas) |
-| `["positive", "negative"]` | Uma destas strings |
-| `int?` | `int` ou `nil` |
-
-Se um tipo não corresponder, a execução para e informa o que estava errado.
+As demais notações de tipo estão listadas na [referência da gramática](grammar.md).
 
 ## 9. Perguntando a um agente
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # qualquer outro programa
 ```
-
-As opções são `cmd` (o executável), `args`, `model`, `system` (prompt de sistema) e `dir` (pasta de trabalho),
-e `claude` também tem `tools`, `permission` e `bare`.
 
 ### Chamada
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Se você deixar o nome vazio, como em `ask()`, a pergunta vai para o agente padrão.
-- Se você escrever `-> type`, recebe um valor nesse formato; se omitir, recebe uma string.
 - O que está dentro de `/* */` não é um comentário, e sim o texto enviado ao agente. Pode ocupar várias linhas.
 - `${expr}` dentro do texto é substituído pelo seu valor. Listas e mapas entram como JSON.
-- `ask` pode ser usado em qualquer lugar onde se espera um valor: `if ask() -> bool /* ... */ { ... }`.
 
 Envolver uma chamada em uma função facilita o uso.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Para reutilizar uma variável, basta atribuir de novo sem `let`: `pros = async ask() -> [string] /* ... */`.
-- Se um agente falhar, o erro aparece na linha em que o valor dele é esperado.
-- No máximo 8 agentes executam ao mesmo tempo; o próximo `async ask` espera por uma vaga. Os agentes que ainda estiverem em execução quando o script termina são interrompidos.
 - Agentes que alteram arquivos na mesma pasta ao mesmo tempo podem sobrescrever o trabalho um do outro. Use `async` para ler e pensar, ou dê a cada agente a sua própria pasta com a opção `dir`.
 
 ### Testando sem instalar nada
@@ -353,27 +330,6 @@ sleep(0.5)                           # pausa de 0.5 segundo
 
 Tudo o que aparece na tela durante uma execução **também é gravado automaticamente no arquivo de log.**
 O arquivo de log é criado ao lado do script com o mesmo nome (`a.myn` → `a.log`), e você pode alterá-lo com `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- A saída de `print`, o texto do prompt e a entrada de `input`, e as mensagens de erro são registrados exatamente como apareceram na tela.
-- Um prompt enviado a um agente é registrado como `[ask]`, com até 100 caracteres, e o resultado retornado como `[answer]`.
-- O arquivo não é esvaziado a cada execução; a nova saída é acrescentada ao final.
 
 ## 11. Liberando variáveis
 

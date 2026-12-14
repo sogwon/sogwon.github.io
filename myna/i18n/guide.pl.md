@@ -128,11 +128,7 @@ queue.sort()               # sortuje od najmniejszej wartości
 print(queue)               # [1, 2, 7]
 ```
 
-Warto wiedzieć:
-
-- List nie da się łączyć za pomocą `+`. Użyj `push`.
-- Gdy `push` dostaje listę, jej elementy są dodawane pojedynczo. Aby wstawić całą listę jako jeden element, obejmij ją nawiasami jeszcze raz: `table.push([[1, 2]])`.
-- `pop()` albo `shift()` na pustej liście daje `nil`.
+Wszystkie metody wraz z tym, co zwracają, są wymienione w [opisie gramatyki](grammar.md).
 
 ## 6. Mapy
 
@@ -171,8 +167,6 @@ scores.sort_by_value()         # sortuje według wartości
 print(scores)
 print(list(scores))            # lista kluczy
 ```
-
-Tekstu, który pokrywa się ze słowem zastrzeżonym, takim jak `if`, `list` czy `string`, nie można użyć jako klucza.
 
 ## 7. Warunki i pętle
 
@@ -235,15 +229,7 @@ let age: int? = nil                   # int albo nil
 print(average([90, 85.5]), name, age)
 ```
 
-| Adnotacja typu | Znaczenie |
-|---|---|
-| `int` `number` `string` `bool` `any` `list` `map` `fn` | Typy podstawowe |
-| `[string]` | Lista ciągów znaków |
-| `{name: string, age: int}` | Mapa, która ma te klucze (w typie kluczy nie ujmuje się w cudzysłowy) |
-| `["positive", "negative"]` | Jeden z tych ciągów znaków |
-| `int?` | `int` albo `nil` |
-
-Jeśli typ się nie zgadza, wykonanie zostaje przerwane z informacją o tym, co było nie tak.
+Pozostałe zapisy typów są wymienione w [opisie gramatyki](grammar.md).
 
 ## 9. Pytanie do agenta
 
@@ -258,9 +244,6 @@ agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # dowolny inny program
 ```
-
-Opcje to `cmd` (plik wykonywalny), `args`, `model`, `system` (prompt systemowy) i `dir` (folder roboczy),
-a `claude` ma ponadto `tools`, `permission` i `bare`.
 
 ### Wywołanie
 
@@ -281,11 +264,8 @@ let schedule = ask(claude) -> [{time: string, place: string}] /*
 for item in schedule { print(item["time"], item["place"]) }
 ```
 
-- Jeśli nazwę zostawisz pustą, jak w `ask()`, pytanie trafi do agenta domyślnego.
-- Jeśli napiszesz `-> type`, otrzymasz wartość o takim kształcie; jeśli to pominiesz, otrzymasz ciąg znaków.
 - To, co znajduje się wewnątrz `/* */`, nie jest komentarzem, lecz tekstem wysyłanym do agenta. Może zajmować wiele wierszy.
 - `${expr}` wewnątrz tekstu jest zastępowane swoją wartością. Listy i mapy są wstawiane jako JSON.
-- `ask` można użyć wszędzie tam, gdzie potrzebna jest wartość: `if ask() -> bool /* ... */ { ... }`.
 
 Wywołanie opakowane w funkcję jest wygodne w użyciu.
 
@@ -327,9 +307,6 @@ await(summaries)
 for s in summaries { print(s) }
 ```
 
-- Aby ponownie użyć zmiennej, po prostu przypisz jeszcze raz bez `let`: `pros = async ask() -> [string] /* ... */`.
-- Jeśli agent zawiedzie, błąd pojawia się w wierszu, w którym czeka się na jego wartość.
-- Jednocześnie działa najwyżej 8 agentów; następne `async ask` czeka na wolne miejsce. Agenci, którzy wciąż działają w chwili zakończenia skryptu, są zatrzymywani.
 - Agenci, którzy jednocześnie zmieniają pliki w tym samym folderze, mogą nawzajem nadpisywać swoje zmiany. Używaj `async` do czytania i myślenia albo daj każdemu agentowi własny folder za pomocą opcji `dir`.
 
 ### Wypróbowanie bez instalowania czegokolwiek
@@ -353,27 +330,6 @@ sleep(0.5)                           # pauza na 0.5 sekundy
 
 Wszystko, co pojawia się na ekranie podczas wykonania, jest **automatycznie zapisywane także do pliku logu.**
 Plik logu powstaje obok skryptu pod tą samą nazwą (`a.myn` → `a.log`), a zmienisz to opcją `--log`.
-
-```sh
-./myna --log run.log script.myn arg1 arg2
-```
-
-```
-# script.myn
-
-(2026-01-02 03:04:05 start)
-
-Name: Minji
-received Minji 29
-[ask] claude: Pull out the key points of the following text in at most three lines. …
-[answer] claude: ["first", "second"]
-
-(2026-01-02 03:04:12 end)
-```
-
-- Wyjście `print`, tekst zachęty i dane wpisane w `input` oraz komunikaty o błędach są zapisywane dokładnie tak, jak pojawiły się na ekranie.
-- Prompt wysłany do agenta jest zapisywany jako `[ask]`, do 100 znaków, a zwrócony wynik jako `[answer]`.
-- Plik nie jest czyszczony przy każdym uruchomieniu; nowe wyjście jest dopisywane na końcu.
 
 ## 11. Zwalnianie zmiennych
 

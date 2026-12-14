@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # i-free ito. Gumagana rin ang free a, b
 ```
 
+- Pinuputol ng `free` ang ugnayan ng variable at ng value nito. Nababawi ang memory sa susunod na GC kung wala nang ibang tumutukoy sa value.
 - Error ang paggamit ng variable na na-free na (compile error para sa mga local variable, runtime error para sa mga global variable). Magagamit ito ulit kapag dineclare ulit gamit ang `let`.
 - Mafi-free lang ang local variable sa loob ng block kung saan ito dineclare. Mafi-free ang mga global variable kahit saan.
 - Hindi puwedeng i-free ang mga function.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Mga uri: `claude`, `codex`, `gemini`, `cli`. Lahat ay gumagana sa pamamagitan ng pagpapatakbo ng command-line program.
-- Mga option: `cmd`, `args`, `model`, `system`, `dir` (pangkalahatan), `tools`, `permission`, `bare` (para sa `claude` lang). Required ang `cmd` para sa `cli`.
+| Uri | Command na pinapatakbo nito | Paano tinatanggap ang resulta |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON output; ipinapasa ang type gamit ang `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standard na output |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standard na output |
+| `cli` | Anumang ibang program: `cmd [args...] prompt` | Standard na output |
+
+- Dine-declare ang mga agent bago ang anumang ibang statement. Gumagana ang bawat uri sa pamamagitan ng pagpapatakbo ng command-line program, nang hindi dumadaan sa shell, kaya ligtas ang prompt anuman ang mga character na laman nito.
+- Isinusulat ang mga opsyon bilang literal (string, `true`/`false`, o list ng mga string). Para sa lahat: `cmd` (ang executable; kailangan para sa `cli`), `args` (mga dagdag na command-line argument), `model`, `system` (system prompt), `dir` (working directory). Para sa `claude` lang: `tools` (mga pinapayagang tool), `permission`, `bare`. Ang `cli` ay walang opsyong `model`.
+- Para sa mga uring sumasagot sa standard na output, nagdadagdag ang `-> type` ng JSON Schema na instruction sa dulo ng prompt, at kinukuha ang JSON mula sa ibinalik na text. Inilalagay ang `system` sa unahan ng prompt.
 - Kapag iniwan mong walang laman ang pangalan sa `ask(name)`, ang default na agent ang gagamitin. Hindi puwedeng alisin ang parentheses.
 - Kapag inalis mo ang `-> type`, string ang babalik na sagot. Tsine-check ang ibinalik na value laban sa type.
 - Ang nasa loob ng `/* */` ay hindi comment kundi ang prompt. Puwede itong umabot ng maraming linya; tinatanggal ang mga blangkong linya sa unahan at dulo at ang common indentation.

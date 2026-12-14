@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # uvolnění. free a, b funguje také
 ```
 
+- `free` zruší vazbu mezi proměnnou a její hodnotou. Paměť se uvolní při příštím běhu GC, pokud na hodnotu neodkazuje nic jiného.
 - Použití uvolněné proměnné je chyba (u lokálních proměnných chyba při překladu, u globálních chyba za běhu). Když ji znovu deklarujete pomocí `let`, lze ji opět používat.
 - Lokální proměnnou lze uvolnit jen uvnitř bloku, ve kterém byla deklarována. Globální proměnné lze uvolnit kdekoli.
 - Funkce uvolnit nelze.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Druhy: `claude`, `codex`, `gemini`, `cli`. Všechny fungují tak, že spouštějí program příkazové řádky.
-- Volby: `cmd`, `args`, `model`, `system`, `dir` (společné), `tools`, `permission`, `bare` (jen `claude`). `cmd` je povinná pro `cli`.
+| Druh | Spouštěný příkaz | Jak se přijímá výsledek |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Výstup ve formátu JSON; typ se předává pomocí `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardní výstup |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standardní výstup |
+| `cli` | Jakýkoli jiný program: `cmd [args...] prompt` | Standardní výstup |
+
+- Agenti se deklarují před jakýmkoli jiným příkazem. Každý druh funguje tak, že spustí program z příkazové řádky bez použití shellu, takže prompt je bezpečný, ať obsahuje jakékoli znaky.
+- Volby se zapisují jako literály (řetězec, `true`/`false` nebo seznam řetězců). Společné: `cmd` (spustitelný soubor; u `cli` povinná), `args` (další argumenty příkazové řádky), `model`, `system` (systémový prompt), `dir` (pracovní adresář). Jen pro `claude`: `tools` (povolené nástroje), `permission`, `bare`. `cli` nemá volbu `model`.
+- U druhů, které odpovídají na standardní výstup, připojí `-> type` na konec promptu pokyn s JSON Schema a JSON se vyjme z vráceného textu. `system` se vloží před prompt.
 - Když v `ask(name)` název vynecháte, použije se výchozí agent. Závorky vynechat nelze.
 - Když vynecháte `-> type`, odpověď se vrátí jako řetězec. Vrácená hodnota se kontroluje proti typu.
 - To, co je uvnitř `/* */`, není komentář, ale prompt. Může mít více řádků; prázdné řádky na začátku a na konci a společné odsazení se odstraní.

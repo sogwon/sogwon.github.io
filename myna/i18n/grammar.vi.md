@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # giải phóng biến. free a, b cũng được
 ```
 
+- `free` cắt liên kết giữa một biến và giá trị của nó. Bộ nhớ được thu hồi ở lần GC kế tiếp nếu không còn gì khác tham chiếu tới giá trị đó.
 - Dùng một biến đã giải phóng là lỗi (lỗi biên dịch với biến cục bộ, lỗi khi chạy với biến toàn cục). Khai báo lại bằng `let` thì dùng lại được.
 - Biến cục bộ chỉ giải phóng được bên trong khối nơi nó được khai báo. Biến toàn cục giải phóng được ở bất cứ đâu.
 - Không thể giải phóng hàm.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Loại: `claude`, `codex`, `gemini`, `cli`. Tất cả đều hoạt động bằng cách chạy một chương trình dòng lệnh.
-- Tùy chọn: `cmd`, `args`, `model`, `system`, `dir` (dùng chung), `tools`, `permission`, `bare` (chỉ `claude`). `cmd` là bắt buộc với `cli`.
+| Loại | Lệnh được chạy | Cách nhận kết quả |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Đầu ra JSON; kiểu được truyền bằng `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Đầu ra chuẩn |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Đầu ra chuẩn |
+| `cli` | Bất kỳ chương trình nào khác: `cmd [args...] prompt` | Đầu ra chuẩn |
+
+- Agent được khai báo trước mọi câu lệnh khác. Loại nào cũng hoạt động bằng cách chạy một chương trình dòng lệnh, không đi qua shell, nên prompt luôn an toàn dù chứa ký tự gì.
+- Tùy chọn được viết dưới dạng giá trị nguyên văn (một chuỗi, `true`/`false`, hoặc một danh sách chuỗi). Dùng chung: `cmd` (tệp thực thi; bắt buộc với `cli`), `args` (đối số dòng lệnh bổ sung), `model`, `system` (system prompt), `dir` (thư mục làm việc). Chỉ dành cho `claude`: `tools` (các công cụ được phép), `permission`, `bare`. `cli` không có tùy chọn `model`.
+- Với các loại trả lời qua đầu ra chuẩn, `-> type` thêm một chỉ dẫn JSON Schema vào cuối prompt, và JSON được trích ra từ văn bản trả về. `system` được thêm vào đầu prompt.
 - Nếu để trống tên trong `ask(name)` thì agent mặc định được dùng. Không được bỏ dấu ngoặc đơn.
 - Nếu bỏ `-> type`, câu trả lời trả về dưới dạng chuỗi. Giá trị trả về được kiểm tra theo kiểu.
 - Phần nằm trong `/* */` không phải chú thích mà là prompt. Nó có thể kéo dài nhiều dòng; các dòng trống ở đầu và cuối cùng phần thụt lề chung sẽ bị loại bỏ.

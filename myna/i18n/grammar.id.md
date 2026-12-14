@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # bebaskan. free a, b juga bisa
 ```
 
+- `free` memutus hubungan antara variabel dan nilainya. Memorinya diambil kembali pada GC berikutnya jika tidak ada lagi yang merujuk ke nilai itu.
 - Memakai variabel yang sudah dibebaskan adalah error (error kompilasi untuk variabel lokal, error runtime untuk variabel global). Mendeklarasikannya lagi dengan `let` membuatnya bisa dipakai kembali.
 - Variabel lokal hanya bisa dibebaskan di dalam blok tempat ia dideklarasikan. Variabel global bisa dibebaskan di mana saja.
 - Fungsi tidak bisa dibebaskan.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Jenis: `claude`, `codex`, `gemini`, `cli`. Semuanya bekerja dengan menjalankan program baris perintah.
-- Opsi: `cmd`, `args`, `model`, `system`, `dir` (umum), `tools`, `permission`, `bare` (khusus `claude`). `cmd` wajib untuk `cli`.
+| Jenis | Perintah yang dijalankan | Cara hasil diterima |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Output JSON; tipenya diteruskan dengan `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Output standar |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Output standar |
+| `cli` | Program lain apa pun: `cmd [args...] prompt` | Output standar |
+
+- Agen dideklarasikan sebelum pernyataan lain apa pun. Setiap jenis bekerja dengan menjalankan program baris perintah, tanpa melalui shell, sehingga prompt aman apa pun karakter yang dikandungnya.
+- Opsi ditulis sebagai literal (string, `true`/`false`, atau list string). Umum: `cmd` (file yang dieksekusi; wajib untuk `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (prompt sistem), `dir` (direktori kerja). Khusus `claude`: `tools` (tool yang diizinkan), `permission`, `bare`. `cli` tidak punya opsi `model`.
+- Untuk jenis yang menjawab lewat output standar, `-> type` menambahkan instruksi JSON Schema di akhir prompt, dan JSON-nya diekstrak dari teks yang dikembalikan. `system` ditambahkan di awal prompt.
 - Jika nama pada `ask(name)` dikosongkan, agen default yang dipakai. Tanda kurungnya tidak boleh dihilangkan.
 - Jika `-> type` dihilangkan, jawaban kembali sebagai string. Nilai yang dikembalikan diperiksa terhadap tipenya.
 - Isi `/* */` bukan komentar, melainkan prompt. Boleh lebih dari satu baris; baris kosong di awal dan akhir serta indentasi bersama dibuang.

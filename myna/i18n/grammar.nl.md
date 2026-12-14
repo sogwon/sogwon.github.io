@@ -45,6 +45,7 @@ x += 1                         # += -= *= /=
 free x                         # vrijgeven. free a, b werkt ook
 ```
 
+- `free` verbreekt de koppeling tussen een variabele en haar waarde. Het geheugen wordt bij de volgende GC teruggewonnen als niets anders meer naar de waarde verwijst.
 - Een vrijgegeven variabele gebruiken is een fout (een compileerfout bij lokale variabelen, een runtimefout bij globale variabelen). Declareer je haar opnieuw met `let`, dan is ze weer bruikbaar.
 - Een lokale variabele kan alleen worden vrijgegeven binnen het blok waarin ze is gedeclareerd. Globale variabelen kunnen overal worden vrijgegeven.
 - Functies kunnen niet worden vrijgegeven.
@@ -244,8 +245,16 @@ let sum = ask(claude) -> int /*
 let answer = ask() /* Ask the default agent and receive a string */
 ```
 
-- Soorten: `claude`, `codex`, `gemini`, `cli`. Ze werken allemaal door een opdrachtregelprogramma te starten.
-- Opties: `cmd`, `args`, `model`, `system`, `dir` (gemeenschappelijk), `tools`, `permission`, `bare` (alleen `claude`). `cmd` is verplicht voor `cli`.
+| Soort | Opdracht die wordt uitgevoerd | Hoe het resultaat wordt ontvangen |
+|---|---|---|
+| `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON-uitvoer; het type wordt doorgegeven met `--json-schema` |
+| `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standaarduitvoer |
+| `gemini` | Gemini CLI: `gemini -p prompt` | Standaarduitvoer |
+| `cli` | Elk ander programma: `cmd [args...] prompt` | Standaarduitvoer |
+
+- Agents worden vóór elk ander statement gedeclareerd. Elke soort werkt door een opdrachtregelprogramma uit te voeren, zonder tussenkomst van een shell, dus een prompt is veilig, welke tekens die ook bevat.
+- Opties schrijf je als literalen (een string, `true`/`false` of een lijst van strings). Algemeen: `cmd` (het uitvoerbare bestand; verplicht voor `cli`), `args` (extra opdrachtregelargumenten), `model`, `system` (systeemprompt), `dir` (werkmap). Alleen voor `claude`: `tools` (toegestane tools), `permission`, `bare`. `cli` heeft geen optie `model`.
+- Bij de soorten die via de standaarduitvoer antwoorden, voegt `-> type` een JSON Schema-instructie toe aan het einde van de prompt, en de JSON wordt uit de teruggegeven tekst gehaald. `system` wordt vóór de prompt geplaatst.
 - Als je de naam in `ask(name)` leeg laat, wordt de standaardagent gebruikt. De haakjes kun je niet weglaten.
 - Als je `-> type` weglaat, komt het antwoord terug als string. De teruggegeven waarde wordt tegen het type gecontroleerd.
 - Wat binnen `/* */` staat, is geen commentaar maar de prompt. Die mag meerdere regels beslaan; lege regels aan het begin en einde en de gemeenschappelijke inspringing worden verwijderd.
