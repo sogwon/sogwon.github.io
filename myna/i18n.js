@@ -19,7 +19,7 @@
   };
   var RTL = { ar: 1, he: 1, fa: 1 };
   var ALIAS = { tl: "fil", iw: "he", "in": "id" };
-  var NOSPACE = { ja: 1, "zh-CN": 1, "zh-TW": 1, th: 1 };   /* 낱말 사이를 띄우지 않는 언어 */
+  var NOSPACE = { ja: 1, "zh-CN": 1, "zh-TW": 1 };   /* 낱말 사이를 띄우지 않는 언어 */
   var REPO = "https://github.com/sogwon/myna";
 
   /* ---------- 마크다운 → HTML (문서에 쓰는 표기만 다룬다) ---------- */
@@ -98,7 +98,7 @@
     var s = lines[0];
     for (var i = 1; i < lines.length; i++) {
       var a = s.charCodeAt(s.length - 1), b = lines[i].charCodeAt(0);
-      s += (NOSPACE[lang] && a > 0x2000 && b > 0x2000 ? "" : " ") + lines[i];
+      s += (NOSPACE[lang] && (a > 0x2000 || b > 0x2000) ? "" : " ") + lines[i];
     }
     return s;
   }
