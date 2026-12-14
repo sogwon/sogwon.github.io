@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Bertanya ke beberapa agen sekaligus
+
+Satu pemanggilan agen bisa makan waktu. Jika Anda menulis `async` di depan `ask`, agen mulai bekerja dan skrip Anda lanjut ke baris berikutnya tanpa menunggu. Mulai beberapa agen, lalu tunggu semuanya dengan `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # kedua agen bekerja bersamaan; tunggu keduanya di sini
+print(len(pros), len(cons))      # mulai dari sini keduanya adalah list biasa
+```
+
+- Yang diberikan `async ask` adalah nilai yang belum tiba. Anda bisa menyimpannya di variabel, memasukkannya ke list, atau meneruskannya ke fungsi Anda sendiri, dan semua itu tidak menunggu.
+- Begitu Anda benar-benar memakainya (menghitung dengannya, mencetaknya, mengujinya di `if`), Myna menunggu jawabannya lebih dulu. Jadi lupa menulis `await` tidak memberi hasil yang salah; `await` berguna untuk menunggu beberapa nilai di satu tempat.
+- `await` juga memeriksa isi list dan map. Untuk perulangan, kumpulkan nilai-nilai tertunda lalu await list-nya:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Untuk memakai ulang variabel, cukup isi lagi tanpa `let`: `pros = async ask() -> [string] /* ... */`.
+- Jika sebuah agen gagal, error muncul di baris tempat nilainya ditunggu.
+- Paling banyak 8 agen berjalan bersamaan; `async ask` berikutnya menunggu sampai ada tempat kosong. Agen yang masih berjalan saat skrip berakhir dihentikan.
+- Agen yang mengubah file di folder yang sama pada waktu bersamaan bisa saling menimpa. Pakai `async` untuk membaca dan berpikir, atau beri tiap agen folder sendiri dengan opsi `dir`.
+
 ### Mencoba tanpa memasang apa pun
 
 Repositori ini menyertakan agen tiruan. Pakailah untuk mencoba alurnya tanpa agen sungguhan.

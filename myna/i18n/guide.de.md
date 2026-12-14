@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Mehrere Agenten gleichzeitig fragen
+
+Ein Agentenaufruf kann eine Weile dauern. Schreibst du `async` vor `ask`, startet der Agent, und dein Skript geht zur nächsten Zeile weiter, ohne zu warten. Starte mehrere und warte dann mit `await` auf alle.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # beide Agenten arbeiten gleichzeitig; hier wird auf beide gewartet
+print(len(pros), len(cons))      # ab hier sind es gewöhnliche Listen
+```
+
+- Was `async ask` dir gibt, ist ein Wert, der noch nicht angekommen ist. Du kannst ihn in einer Variablen aufbewahren, in eine Liste legen oder an eine eigene Funktion übergeben, und nichts davon wartet.
+- In dem Moment, in dem du ihn tatsächlich verwendest (damit rechnest, ihn ausgibst, ihn in einem `if` prüfst), wartet Myna zuerst auf die Antwort. `await` zu vergessen führt also nicht zu einem falschen Ergebnis; `await` ist dafür da, an einer Stelle auf mehrere zu warten.
+- `await` schaut auch in Listen und Maps hinein. Sammle in einer Schleife die ausstehenden Werte und warte dann auf die ganze Liste:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Um eine Variable wiederzuverwenden, weise ihr einfach ohne `let` erneut etwas zu: `pros = async ask() -> [string] /* ... */`.
+- Schlägt ein Agent fehl, erscheint der Fehler in der Zeile, in der auf seinen Wert gewartet wird.
+- Höchstens 8 Agenten laufen gleichzeitig; das nächste `async ask` wartet auf einen freien Platz. Agenten, die am Ende des Skripts noch laufen, werden beendet.
+- Agenten, die gleichzeitig Dateien im selben Ordner ändern, können sich gegenseitig überschreiben. Verwende `async` zum Lesen und Nachdenken, oder gib jedem Agenten mit der Option `dir` einen eigenen Ordner.
+
 ### Ausprobieren, ohne etwas zu installieren
 
 Das Repository enthält Mock-Agenten. Damit kannst du den Ablauf ohne echten Agenten ausprobieren.

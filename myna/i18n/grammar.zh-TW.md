@@ -15,7 +15,7 @@
 |---|---|
 | 宣告與釋放 | `agent` `let` `fn` `free` |
 | 流程 | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| 呼叫 | `ask` `print` |
+| 呼叫 | `ask` `async` `print` |
 | 值 | `true` `false` `nil` |
 | 邏輯 | `and` `or` `not` |
 | 型別 | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ print(add(1, 2))
 | `input()`、`input(prompt text)` | 執行時讀取一行。一律是字串（輸入結束時為 `""`） |
 | `log(value, ...)` | 只在日誌檔寫入一行，不印到螢幕上 |
 | `sleep(seconds)` | 暫停指定的時間。可以是小數 |
+| `await(value, ...)` | 等待這些值中所有待定的 `async ask`，包括串列和映射內部的。傳回 `nil` |
 | `to_json(value)`、`from_json(string)` | 轉換成 JSON，讀取 JSON |
 | `gc()` | 立即執行 GC |
 | `clock()` `sqrt(x)` `floor(x)` | 程式使用的 CPU 時間（秒），平方根，無條件捨去 |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | 各個值寫在同一行。不顯示在螢幕上，只記錄在日誌中 |
 | 傳送給代理的提示詞 | `[ask] agent-name: prompt` — 只記錄前 100 個字元，更長時後面會接 `…`（換行會變成空格） |
 | 代理傳回的結果 | `[answer] agent-name: result`（完整記錄） |
+| `async ask` | 同樣的兩行，帶有序號：開始時為 `[ask #3] agent-name: prompt`，被等待時為 `[answer #3] agent-name: result` |
 
 - 每次執行以 `# script-file-name` 和 `(yyyy-mm-dd hh:mm:ss start)` 開頭，以 `(yyyy-mm-dd hh:mm:ss end)` 結尾，中間留有空行。即使執行因錯誤而結束，也會寫入結束行。
 - 啟動時用 `--log path` 指定日誌檔。如果沒有指定，就是把腳本名稱中的 `.myn` 換成 `.log`（`a.myn` → `a.log`）。
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - `/* */` 裡面的內容不是註解，而是提示詞。它可以跨越多行；開頭和結尾的空行以及共同的縮排會被去掉。
 - 提示詞中的 `${expr}` 會在那個位置插入值（串列和映射以 JSON 形式）。字面的 `${` 寫成 `\$`，不是用來結束區塊的 `*/` 寫成 `\*/`。
 - `ask` 是運算式，所以可以用在任何地方：`let`、`if`、`return` 或函式引數中。在需要運算式的地方使用 `agent` 是編譯錯誤。
+
+### 非同步
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| 規則 | 說明 |
+|---|---|
+| `async ask(...)` | 啟動代理並立即傳回一個待定的值。`async` 後面只能接 `ask` 呼叫 |
+| `await(value, ...)` | 等待引數中所有待定的值，包括串列和映射內部的 |
+| 使用待定的值 | 算術、比較、`print`、`if`、方括號存取以及內建函式和方法會等待它，然後用結果繼續 |
+| 移動待定的值 | 指派、串列和映射字面值、你自己的函式的引數、`return`、`push`、`pop`、`shift` 不會等待。`len(xs)` 只有在 `xs` 本身待定時才等待 |
+| 錯誤 | 代理失敗，或回答與 `-> type` 不符時，會在等待該值的地方引發執行期錯誤 |
+| 型別標註 | 待定的值可以通過變數或參數的標註；回答到達時，會依該 ask 自己的 `-> type` 檢查 |
+| 上限 | 最多同時執行 8 個代理；再多的 `async ask` 會等到其中一個結束 |
+| 未使用的 ask | 不再被任何地方參照的 ask 會在 GC 釋放它時被停止，腳本結束時仍在執行的 ask 也會被停止 |

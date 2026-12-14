@@ -15,7 +15,7 @@ Bu belge, Myna dilinin eksiksiz dil bilgisidir. Dile yeniyseniz [kılavuzla](gui
 |---|---|
 | Bildirme ve serbest bırakma | `agent` `let` `fn` `free` |
 | Akış | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Çağrılar | `ask` `print` |
+| Çağrılar | `ask` `async` `print` |
 | Değerler | `true` `false` `nil` |
 | Mantık | `and` `or` `not` |
 | Türler | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Bilinmeyen bir metot adı, yanlış sayıda argüman ve parantezsiz `xs.shift` d
 | `input()`, `input(prompt text)` | Çalışma sırasında bir satır okur. Her zaman bir dizedir (girdinin sonunda `""`) |
 | `log(value, ...)` | Ekrana yazdırmadan yalnızca günlük dosyasına bir satır yazar |
 | `sleep(seconds)` | O süre kadar bekler. Kesirli değerler kullanılabilir |
+| `await(value, ...)` | Listelerin ve eşlemlerin içindekiler de dâhil, değerler arasındaki beklemedeki her `async ask` çağrısını bekler. `nil` döndürür |
 | `to_json(value)`, `from_json(string)` | JSON'a dönüştürür, JSON okur |
 | `gc()` | GC'yi hemen çalıştırır |
 | `clock()` `sqrt(x)` `floor(x)` | Programın kullandığı CPU süresi (saniye), karekök, aşağı yuvarlama |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Değerler tek satırda. Ekranda gösterilmez, yalnızca günlüğe kaydedilir |
 | Bir ajana gönderilen istem | `[ask] agent-name: prompt` — yalnızca ilk 100 karakter, daha uzunsa ardından `…` gelir (satır sonları boşluğa dönüşür) |
 | Bir ajanın döndürdüğü sonuç | `[answer] agent-name: result` (tamamı) |
+| `async ask` | Aynı iki satır, bir sıra numarasıyla: başladığında `[ask #3] agent-name: prompt`, beklendiğinde `[answer #3] agent-name: result` |
 
 - Her çalıştırma `# script-file-name` ve `(yyyy-mm-dd hh:mm:ss start)` ile başlar, `(yyyy-mm-dd hh:mm:ss end)` ile biter; aralarında boş satırlar bulunur. Bitiş satırı, çalışma bir hatayla sonlansa bile yazılır.
 - Günlük dosyasını başlatırken `--log path` ile belirlersiniz. Belirlemezseniz betik adındaki `.myn` yerine `.log` konarak elde edilen ad kullanılır (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - `/* */` içindeki kısım yorum değil, istemdir. Birden çok satıra yayılabilir; baştaki ve sondaki boş satırlar ile ortak girinti atılır.
 - Bir istemin içindeki `${expr}`, değeri o konuma ekler (listeler ve eşlemler JSON olarak). `${` karakterlerinin kendisini `\$`, bloğu kapatmayan bir `*/` işaretini de `\*/` olarak yazın.
 - `ask` bir ifadedir, bu yüzden her yerde kullanılabilir: `let`, `if`, `return` içinde veya fonksiyon argümanı olarak. İfade beklenen bir yerde `agent` kullanmak derleme hatasıdır.
+
+### Eşzamansız çağrılar
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Kural | Ayrıntılar |
+|---|---|
+| `async ask(...)` | Ajanı başlatır ve hemen beklemedeki bir değer döndürür. `async` sözcüğünden sonra yalnızca bir `ask` çağrısı gelebilir |
+| `await(value, ...)` | Listelerin ve eşlemlerin içindekiler de dâhil, argümanlar arasındaki beklemedeki her değeri bekler |
+| Beklemedeki bir değeri kullanmak | Aritmetik, karşılaştırma, `print`, `if`, indisleme, yerleşik fonksiyonlar ve metotlar değeri bekler ve sonuçla devam eder |
+| Beklemedeki bir değeri taşımak | Atama, liste ve eşlem değişmezleri, kendi fonksiyonlarınızın argümanları, `return`, `push`, `pop`, `shift` beklemez. `len(xs)` yalnızca `xs` kendisi beklemedeyse bekler |
+| Hatalar | Başarısız olan bir ajan veya `-> type` ile uyuşmayan bir yanıt, çalışma zamanı hatasını değerin beklendiği yerde verir |
+| Tür bildirimleri | Beklemedeki bir değer, değişken veya parametre tür bildiriminden geçer; yanıt geldiğinde ask çağrısının kendi `-> type` türüne göre denetlenir |
+| Sınır | Aynı anda en çok 8 ajan çalışır; fazladan bir `async ask`, birinin bitmesini bekler |
+| Kullanılmayan ask çağrıları | Artık hiçbir şeyin başvurmadığı bir ask çağrısı, GC onu serbest bıraktığında durdurulur; betiğin sonunda hâlâ çalışan ask çağrıları da durdurulur |

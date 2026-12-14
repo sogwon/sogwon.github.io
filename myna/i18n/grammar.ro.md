@@ -15,7 +15,7 @@ Aceasta este gramatica completă a limbajului Myna. Dacă sunteți la început, 
 |---|---|
 | Declarare și eliberare | `agent` `let` `fn` `free` |
 | Controlul fluxului | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Apeluri | `ask` `print` |
+| Apeluri | `ask` `async` `print` |
 | Valori | `true` `false` `nil` |
 | Logică | `and` `or` `not` |
 | Tipuri | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Un nume de metodă necunoscut, un număr greșit de argumente și `xs.shift` fă
 | `input()`, `input(prompt text)` | Citește o linie în timpul rulării. Întotdeauna un șir (`""` la sfârșitul intrării) |
 | `log(value, ...)` | Scrie o linie doar în fișierul jurnal, fără a o afișa pe ecran |
 | `sleep(seconds)` | Pauză pe durata dată. Sunt permise fracții |
+| `await(value, ...)` | Așteaptă fiecare `async ask` în așteptare dintre valori, inclusiv pe cele din interiorul listelor și al dicționarelor. Returnează `nil` |
 | `to_json(value)`, `from_json(string)` | Convertește în JSON, citește JSON |
 | `gc()` | Rulează GC imediat |
 | `clock()` `sqrt(x)` `floor(x)` | Timpul de procesor folosit de program (secunde), rădăcina pătrată, rotunjire în jos |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Valorile pe o linie. Nu apar pe ecran, sunt înregistrate doar în jurnal |
 | Promptul trimis unui agent | `[ask] agent-name: prompt` — doar primele 100 de caractere, urmate de `…` dacă este mai lung (sfârșiturile de linie devin spații) |
 | Rezultatul returnat de un agent | `[answer] agent-name: result` (integral) |
+| `async ask` | Aceleași două linii, cu un număr de ordine: `[ask #3] agent-name: prompt` când pornește, `[answer #3] agent-name: result` când este așteptată valoarea |
 
 - Fiecare rulare începe cu `# script-file-name` și `(yyyy-mm-dd hh:mm:ss start)` și se termină cu `(yyyy-mm-dd hh:mm:ss end)`, cu linii goale între ele. Linia de sfârșit este scrisă chiar și când rularea se termină cu o eroare.
 - Fișierul jurnal se stabilește la lansare cu `--log path`. Dacă nu o faceți, este numele scriptului cu `.myn` înlocuit de `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Ce se află în interiorul `/* */` nu este un comentariu, ci promptul. Se poate întinde pe mai multe linii; liniile goale de la început și de la sfârșit și indentarea comună sunt eliminate.
 - `${expr}` din interiorul unui prompt inserează valoarea în acel loc (listele și dicționarele ca JSON). Scrieți un `${` literal ca `\$`, iar un `*/` care nu închide blocul ca `\*/`.
 - `ask` este o expresie, deci poate fi folosit oriunde: în `let`, `if`, `return` sau într-un argument de funcție. Folosirea lui `agent` acolo unde se așteaptă o expresie este o eroare de compilare.
+
+### Apeluri asincrone
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regulă | Detalii |
+|---|---|
+| `async ask(...)` | Pornește agentul și returnează imediat o valoare în așteptare. După `async` poate urma doar un apel `ask` |
+| `await(value, ...)` | Așteaptă fiecare valoare în așteptare dintre argumente, inclusiv pe cele din interiorul listelor și al dicționarelor |
+| Folosirea unei valori în așteptare | Aritmetica, comparația, `print`, `if`, indexarea, precum și funcțiile încorporate și metodele o așteaptă și continuă cu rezultatul |
+| Mutarea unei valori în așteptare | Atribuirea, literalii de listă și de dicționar, argumentele propriilor funcții, `return`, `push`, `pop`, `shift` nu așteaptă. `len(xs)` așteaptă doar dacă `xs` însuși este în așteptare |
+| Erori | Un agent care a eșuat sau un răspuns care nu se potrivește cu `-> type` produce eroarea la rulare acolo unde este așteptată valoarea |
+| Adnotări de tip | O valoare în așteptare trece de adnotarea unei variabile sau a unui parametru; răspunsul este verificat față de propriul `-> type` al apelului ask atunci când sosește |
+| Limită | Cel mult 8 agenți rulează simultan; un `async ask` suplimentar așteaptă ca unul dintre ei să se termine |
+| Apeluri ask nefolosite | Un apel ask la care nu se mai referă nimic este oprit când GC îl eliberează, iar apelurile ask care încă rulează la sfârșitul scriptului sunt oprite |

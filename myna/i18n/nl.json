@@ -30,6 +30,8 @@
  "card2_p": "Roep hem aan op elke plek waar een waarde nodig is. Een promptblok mag meerdere regels beslaan, en met ${expressie} zet je er een waarde in.",
  "card3_title": "[{tijd: string, plaats: string}]",
  "card3_p": "Gestructureerde resultaten zoals lijsten en maps komen ongewijzigd terug, klaar voor een for-lus. Er komt geen shell aan te pas, dus elke prompttekst is veilig.",
+ "card4_title": "async ask(naam) -> type /* prompt */",
+ "card4_p": "Zet er async voor en de agent start terwijl je script doorgaat, zodat meerdere agents tegelijk werken. await(a, b) wacht op allemaal, en als je een waarde gebruikt voordat die is aangekomen, wordt er gewoon op gewacht.",
  "types_h2": "Types alleen wanneer je ze wilt",
  "types_p": "Schrijf meestal zoals in een dynamische taal; alleen de variabelen en functies die je annoteert, worden tijdens het uitvoeren gecontroleerd. Dezelfde typenotatie dient als schema voor de AI-agent.",
  "w_key": "sleutel",

@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### 同时向多个智能体提问
+
+一次智能体调用可能要花一些时间。把 `async` 写在 `ask` 前面，智能体就会开始工作，而脚本不会等待，直接执行下一行。先启动几个，再用 `await` 一起等待它们。
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # 两个智能体同时工作；在这里等待两者
+print(len(pros), len(cons))      # 从这里开始它们就是普通的列表
+```
+
+- `async ask` 给你的是一个尚未到达的值。你可以把它存进变量、放进列表，或者传给你自己的函数，这些都不会等待。
+- 在你真正使用它的那一刻（用它计算、打印它、在 `if` 中判断它），Myna 会先等待回答。所以忘了写 `await` 也不会得到错误的结果；`await` 的用途是在一处等待多个值。
+- `await` 也会查看列表和映射的内部。在循环中，先把待定的值收集起来，再等待这个列表：
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- 要重复使用一个变量，不加 `let` 再赋值一次即可：`pros = async ask() -> [string] /* ... */`。
+- 如果某个智能体失败，错误会出现在等待它的值的那一行。
+- 最多同时运行 8 个智能体；下一个 `async ask` 会等到有空位为止。脚本结束时仍在运行的智能体会被停止。
+- 同时修改同一目录中文件的智能体可能会互相覆盖。请把 `async` 用于读取和思考，或者用 `dir` 选项给每个智能体各自的目录。
+
 ### 不安装任何东西也能试用
 
 仓库中附带了模拟智能体。没有真实的智能体时，可以用它们来体验整个流程。

@@ -15,7 +15,7 @@ Ini tata bahasa lengkap bahasa Myna. Jika Anda baru, mulailah dari [panduan](gui
 |---|---|
 | Deklarasi dan pembebasan | `agent` `let` `fn` `free` |
 | Alur | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Pemanggilan | `ask` `print` |
+| Pemanggilan | `ask` `async` `print` |
 | Nilai | `true` `false` `nil` |
 | Logika | `and` `or` `not` |
 | Tipe | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Nama metode yang tidak dikenal, jumlah argumen yang salah, dan `xs.shift` tanpa 
 | `input()`, `input(prompt text)` | Membaca satu baris saat program berjalan. Selalu string (`""` di akhir input) |
 | `log(value, ...)` | Menulis satu baris hanya ke file log, tanpa mencetaknya ke layar |
 | `sleep(seconds)` | Berhenti sejenak selama itu. Pecahan diperbolehkan |
+| `await(value, ...)` | Menunggu setiap `async ask` yang tertunda di antara nilai-nilai itu, termasuk yang ada di dalam list dan map. Mengembalikan `nil` |
 | `to_json(value)`, `from_json(string)` | Mengonversi ke JSON, membaca JSON |
 | `gc()` | Langsung menjalankan GC |
 | `clock()` `sqrt(x)` `floor(x)` | Waktu CPU yang dipakai program (detik), akar kuadrat, pembulatan ke bawah |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Nilai-nilainya dalam satu baris. Tidak tampil di layar, hanya dicatat di log |
 | Prompt yang dikirim ke agen | `[ask] agent-name: prompt` — hanya 100 karakter pertama, diikuti `…` jika lebih panjang (baris baru menjadi spasi) |
 | Hasil yang dikembalikan agen | `[answer] agent-name: result` (lengkap) |
+| `async ask` | Dua baris yang sama dengan nomor urut: `[ask #3] agent-name: prompt` saat dimulai, `[answer #3] agent-name: result` saat ditunggu |
 
 - Setiap kali dijalankan, log diawali `# script-file-name` dan `(yyyy-mm-dd hh:mm:ss start)` lalu diakhiri `(yyyy-mm-dd hh:mm:ss end)`, dengan baris kosong di antaranya. Baris end tetap ditulis meskipun program berakhir dengan error.
 - File log ditentukan dengan `--log path` saat menjalankan. Jika tidak, namanya adalah nama skrip dengan `.myn` diganti `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Isi `/* */` bukan komentar, melainkan prompt. Boleh lebih dari satu baris; baris kosong di awal dan akhir serta indentasi bersama dibuang.
 - `${expr}` di dalam prompt menyisipkan nilai di tempat itu (list dan map sebagai JSON). Tulis `${` literal sebagai `\$`, dan `*/` yang tidak menutup blok sebagai `\*/`.
 - `ask` adalah ekspresi, jadi bisa dipakai di mana saja: di `let`, `if`, `return`, atau argumen fungsi. Memakai `agent` di tempat yang mengharapkan ekspresi adalah error kompilasi.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Aturan | Rincian |
+|---|---|
+| `async ask(...)` | Memulai agen dan langsung mengembalikan nilai tertunda. `async` hanya boleh diikuti pemanggilan `ask` |
+| `await(value, ...)` | Menunggu setiap nilai tertunda di antara argumennya, termasuk yang ada di dalam list dan map |
+| Memakai nilai tertunda | Aritmetika, perbandingan, `print`, `if`, pengindeksan, serta fungsi bawaan dan metode menunggunya lalu melanjutkan dengan hasilnya |
+| Memindahkan nilai tertunda | Penugasan, literal list dan map, argumen fungsi Anda sendiri, `return`, `push`, `pop`, `shift` tidak menunggu. `len(xs)` hanya menunggu jika `xs` sendiri tertunda |
+| Error | Agen yang gagal atau jawaban yang tidak cocok dengan `-> type` memunculkan error runtime di tempat nilainya ditunggu |
+| Anotasi tipe | Nilai tertunda lolos dari anotasi variabel atau parameter; jawabannya diperiksa terhadap `-> type` milik ask itu sendiri saat tiba |
+| Batas | Paling banyak 8 agen berjalan sekaligus; `async ask` berikutnya menunggu salah satunya selesai |
+| Ask yang tidak terpakai | Ask yang tidak lagi dirujuk oleh apa pun dihentikan saat GC membebaskannya, dan ask yang masih berjalan di akhir skrip dihentikan |

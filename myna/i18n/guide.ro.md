@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Întrebări adresate mai multor agenți deodată
+
+Un singur apel către un agent poate dura ceva timp. Dacă scrieți `async` înaintea lui `ask`, agentul pornește, iar scriptul trece la linia următoare fără să aștepte. Porniți mai mulți, apoi așteptați-i pe toți cu `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # ambii agenți lucrează în același timp; aici se așteaptă amândoi
+print(len(pros), len(cons))      # de aici încolo sunt liste obișnuite
+```
+
+- Ceea ce vă dă `async ask` este o valoare care nu a sosit încă. O puteți păstra într-o variabilă, o puteți pune într-o listă sau o puteți transmite propriei funcții, iar nimic din toate acestea nu așteaptă.
+- În clipa în care o folosiți efectiv (calculați cu ea, o afișați, o testați într-un `if`), Myna așteaptă mai întâi răspunsul. Așadar, dacă uitați `await`, rezultatul nu devine greșit; `await` servește la a aștepta mai multe valori într-un singur loc.
+- `await` se uită și în interiorul listelor și al dicționarelor. Într-o buclă, adunați valorile în așteptare și așteptați lista:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Pentru a refolosi o variabilă, atribuiți-i pur și simplu din nou, fără `let`: `pros = async ask() -> [string] /* ... */`.
+- Dacă un agent eșuează, eroarea apare la linia în care se așteaptă valoarea lui.
+- Cel mult 8 agenți rulează în același timp; următorul `async ask` așteaptă un loc liber. Agenții care încă rulează când se termină scriptul sunt opriți.
+- Agenții care modifică în același timp fișiere din același dosar își pot suprascrie munca unii altora. Folosiți `async` pentru citit și gândit sau dați fiecărui agent propriul dosar cu opțiunea `dir`.
+
 ### Încercare fără a instala nimic
 
 Depozitul include agenți simulați. Folosiți-i pentru a încerca fluxul fără un agent real.

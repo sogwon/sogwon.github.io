@@ -15,7 +15,7 @@ Questa è la grammatica completa del linguaggio Myna. Se sei alle prime armi, co
 |---|---|
 | Dichiarazione e liberazione | `agent` `let` `fn` `free` |
 | Flusso | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Chiamate | `ask` `print` |
+| Chiamate | `ask` `async` `print` |
 | Valori | `true` `false` `nil` |
 | Logica | `and` `or` `not` |
 | Tipi | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Un nome di metodo sconosciuto, un numero sbagliato di argomenti e `xs.shift` sen
 | `input()`, `input(prompt text)` | Legge una riga durante l'esecuzione. Sempre una stringa (`""` alla fine dell'input) |
 | `log(value, ...)` | Scrive una riga solo nel file di log, senza stamparla sullo schermo |
 | `sleep(seconds)` | Si ferma per quel tempo. Sono ammesse le frazioni |
+| `await(value, ...)` | Aspetta tutti gli `async ask` in sospeso tra i valori, compresi quelli dentro liste e mappe. Restituisce `nil` |
 | `to_json(value)`, `from_json(string)` | Converte in JSON, legge JSON |
 | `gc()` | Esegue subito il GC |
 | `clock()` `sqrt(x)` `floor(x)` | Tempo di CPU usato dal programma (secondi), radice quadrata, arrotondamento per difetto |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | I valori su una riga. Non mostrati sullo schermo, registrati solo nel log |
 | Prompt inviato a un agente | `[ask] agent-name: prompt` — solo i primi 100 caratteri, seguiti da `…` se è più lungo (gli a capo diventano spazi) |
 | Risultato restituito da un agente | `[answer] agent-name: result` (per intero) |
+| `async ask` | Le stesse due righe con un numero progressivo: `[ask #3] agent-name: prompt` quando parte, `[answer #3] agent-name: result` quando se ne aspetta il valore |
 
 - Ogni esecuzione inizia con `# script-file-name` e `(yyyy-mm-dd hh:mm:ss start)` e finisce con `(yyyy-mm-dd hh:mm:ss end)`, con righe vuote in mezzo. La riga di fine viene scritta anche quando l'esecuzione termina con un errore.
 - Il file di log si imposta con `--log path` all'avvio. Se non lo fai, è il nome dello script con `.myn` sostituito da `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Ciò che sta dentro `/* */` non è un commento, ma il prompt. Può occupare più righe; le righe vuote iniziali e finali e l'indentazione comune vengono rimosse.
 - `${expr}` dentro un prompt inserisce il valore in quel punto (liste e mappe come JSON). Un `${` letterale si scrive `\$`, e un `*/` che non chiude il blocco si scrive `\*/`.
 - `ask` è un'espressione, quindi si può usare ovunque: in `let`, `if`, `return` o in un argomento di funzione. Usare `agent` dove è attesa un'espressione è un errore di compilazione.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regola | Dettagli |
+|---|---|
+| `async ask(...)` | Avvia l'agente e restituisce subito un valore in sospeso. `async` può essere seguito solo da una chiamata `ask` |
+| `await(value, ...)` | Aspetta tutti i valori in sospeso tra gli argomenti, compresi quelli dentro liste e mappe |
+| Usare un valore in sospeso | Aritmetica, confronto, `print`, `if`, indicizzazione, funzioni predefinite e metodi lo aspettano e proseguono con il risultato |
+| Spostare un valore in sospeso | Assegnazione, letterali di lista e di mappa, argomenti delle tue funzioni, `return`, `push`, `pop`, `shift` non aspettano. `len(xs)` aspetta solo se `xs` stesso è in sospeso |
+| Errori | Un agente che fallisce o una risposta che non corrisponde a `-> type` solleva l'errore di esecuzione nel punto in cui si aspetta il valore |
+| Annotazioni di tipo | Un valore in sospeso supera l'annotazione di una variabile o di un parametro; la risposta viene controllata rispetto al `-> type` dell'ask stesso quando arriva |
+| Limite | Al massimo 8 agenti sono in esecuzione contemporaneamente; un ulteriore `async ask` aspetta che uno finisca |
+| Ask inutilizzati | Un ask a cui non fa più riferimento nulla viene fermato quando il GC lo libera, e gli ask ancora in esecuzione alla fine dello script vengono fermati |

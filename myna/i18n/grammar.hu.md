@@ -15,7 +15,7 @@ Ez a Myna nyelv teljes nyelvtana. Ha még új vagy, kezdd az [útmutatóval](gui
 |---|---|
 | Deklarálás és felszabadítás | `agent` `let` `fn` `free` |
 | Vezérlés | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Hívások | `ask` `print` |
+| Hívások | `ask` `async` `print` |
 | Értékek | `true` `false` `nil` |
 | Logika | `and` `or` `not` |
 | Típusok | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Az ismeretlen metódusnév, a hibás argumentumszám és a zárójel nélküli `
 | `input()`, `input(prompt text)` | Egy sor beolvasása futás közben. Mindig sztring (a bemenet végén `""`) |
 | `log(value, ...)` | Egy sort ír csak a naplófájlba, a képernyőre nem írja ki |
 | `sleep(seconds)` | Ennyi ideig vár. Törtérték is megadható |
+| `await(value, ...)` | Megvárja az értékek között lévő összes függőben lévő `async ask` hívást, a listákban és a leképezésekben lévőket is. `nil` értéket ad vissza |
 | `to_json(value)`, `from_json(string)` | Átalakítás JSON-ná, JSON beolvasása |
 | `gc()` | Azonnal lefuttatja a GC-t |
 | `clock()` `sqrt(x)` `floor(x)` | A program által felhasznált CPU-idő (másodperc), négyzetgyök, lefelé kerekítés |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Az értékek egy sorban. A képernyőn nem jelenik meg, csak a naplóba kerül |
 | Ágensnek küldött prompt | `[ask] agent-name: prompt` — csak az első 100 karakter, ha hosszabb, utána `…` áll (a sortörésekből szóköz lesz) |
 | Ágens által visszaadott eredmény | `[answer] agent-name: result` (teljes egészében) |
+| `async ask` | Ugyanez a két sor sorszámmal: indításkor `[ask #3] agent-name: prompt`, az eredmény megvárásakor `[answer #3] agent-name: result` |
 
 - Minden futás a `# script-file-name` és a `(yyyy-mm-dd hh:mm:ss start)` sorral kezdődik, és a `(yyyy-mm-dd hh:mm:ss end)` sorral ér véget, köztük üres sorokkal. A záró sor akkor is kiíródik, ha a futás hibával ér véget.
 - A naplófájlt indításkor a `--log path` kapcsolóval adod meg. Ha nem adod meg, a szkript neve lesz az, amelyben a `.myn` helyén `.log` áll (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - A `/* */` közötti rész nem megjegyzés, hanem a prompt. Több soros is lehet; az elején és a végén álló üres sorok, valamint a közös behúzás törlődnek.
 - A promptban lévő `${expr}` azon a helyen beszúrja az értéket (a listákat és a leképezéseket JSON formában). A szó szerinti `${` írásmódja `\$`, a blokkot nem lezáró `*/` írásmódja pedig `\*/`.
 - Az `ask` kifejezés, ezért bárhol használható: `let`, `if`, `return` utasításban vagy függvényargumentumként. Ha `agent` áll ott, ahol kifejezés várható, az fordítási hiba.
+
+### Aszinkron hívások
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Szabály | Részletek |
+|---|---|
+| `async ask(...)` | Elindítja az ágenst, és azonnal egy függőben lévő értéket ad vissza. Az `async` után csak `ask` hívás állhat |
+| `await(value, ...)` | Megvárja az argumentumok között lévő összes függőben lévő értéket, a listákban és a leképezésekben lévőket is |
+| Függőben lévő érték használata | A számtani műveletek, az összehasonlítás, a `print`, az `if`, az indexelés, valamint a beépített függvények és a metódusok megvárják, és az eredménnyel folytatják |
+| Függőben lévő érték továbbadása | Az értékadás, a lista- és leképezésliterálok, a saját függvények argumentumai, a `return`, a `push`, a `pop` és a `shift` nem várakoznak. A `len(xs)` csak akkor vár, ha maga az `xs` van függőben |
+| Hibák | A hibával leálló ágens vagy a `-> type` résznek nem megfelelő válasz ott okoz futásidejű hibát, ahol a program az értékre vár |
+| Típusjelölések | A függőben lévő érték megfelel a változó vagy a paraméter típusjelölésének; a választ megérkezésekor a rendszer az ask hívás saját `-> type` része alapján ellenőrzi |
+| Korlát | Egyszerre legfeljebb 8 ágens fut; a további `async ask` megvárja, amíg az egyik befejeződik |
+| Nem használt hívások | Az a hívás, amelyre már semmi sem hivatkozik, leáll, amikor a GC felszabadítja, és a szkript végén még futó hívások is leállnak |

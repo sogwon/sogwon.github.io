@@ -15,7 +15,7 @@ Esta é a gramática completa da linguagem Myna. Se você está começando, come
 |---|---|
 | Declaração e liberação | `agent` `let` `fn` `free` |
 | Fluxo | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Chamadas | `ask` `print` |
+| Chamadas | `ask` `async` `print` |
 | Valores | `true` `false` `nil` |
 | Lógica | `and` `or` `not` |
 | Tipos | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Um nome de método desconhecido, um número errado de argumentos e `xs.shift` se
 | `input()`, `input(prompt text)` | Lê uma linha durante a execução. Sempre uma string (`""` no fim da entrada) |
 | `log(value, ...)` | Grava uma linha só no arquivo de log, sem exibi-la na tela |
 | `sleep(seconds)` | Pausa por esse tempo. Frações são permitidas |
+| `await(value, ...)` | Espera por todos os `async ask` pendentes entre os valores, inclusive os que estão dentro de listas e mapas. Retorna `nil` |
 | `to_json(value)`, `from_json(string)` | Converte para JSON, lê JSON |
 | `gc()` | Executa o GC imediatamente |
 | `clock()` `sqrt(x)` `floor(x)` | Tempo de CPU usado pelo programa (segundos), raiz quadrada, arredondamento para baixo |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Os valores em uma linha. Não aparece na tela, só é registrado no log |
 | Prompt enviado a um agente | `[ask] agent-name: prompt` — só os primeiros 100 caracteres, seguidos de `…` se for mais longo (quebras de linha viram espaços) |
 | Resultado retornado por um agente | `[answer] agent-name: result` (completo) |
+| `async ask` | As mesmas duas linhas com um número de série: `[ask #3] agent-name: prompt` quando começa, `[answer #3] agent-name: result` quando o valor é esperado |
 
 - Cada execução começa com `# script-file-name` e `(yyyy-mm-dd hh:mm:ss start)` e termina com `(yyyy-mm-dd hh:mm:ss end)`, com linhas em branco entre elas. A linha de fim é gravada mesmo quando a execução termina com erro.
 - Você define o arquivo de log com `--log path` na inicialização. Se não definir, ele é o nome do script com `.myn` trocado por `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - O que está dentro de `/* */` não é um comentário, e sim o prompt. Pode ocupar várias linhas; as linhas em branco do início e do fim e a indentação comum são removidas.
 - `${expr}` dentro de um prompt insere o valor naquele ponto (listas e mapas como JSON). Escreva um `${` literal como `\$`, e um `*/` que não fecha o bloco como `\*/`.
 - `ask` é uma expressão, então pode ser usado em qualquer lugar: em `let`, `if`, `return` ou em um argumento de função. Usar `agent` onde se espera uma expressão é um erro de compilação.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regra | Detalhes |
+|---|---|
+| `async ask(...)` | Inicia o agente e retorna na hora um valor pendente. Depois de `async` só pode vir uma chamada a `ask` |
+| `await(value, ...)` | Espera por todos os valores pendentes entre os argumentos, inclusive os que estão dentro de listas e mapas |
+| Usar um valor pendente | Aritmética, comparação, `print`, `if`, indexação e as funções embutidas e os métodos esperam por ele e continuam com o resultado |
+| Mover um valor pendente | Atribuição, literais de lista e de mapa, argumentos das suas próprias funções, `return`, `push`, `pop` e `shift` não esperam. `len(xs)` só espera se o próprio `xs` estiver pendente |
+| Erros | Um agente que falha ou uma resposta que não corresponde a `-> type` gera o erro em tempo de execução no ponto em que o valor é esperado |
+| Anotações de tipo | Um valor pendente passa por uma anotação de variável ou de parâmetro; a resposta é verificada em relação ao `-> type` do próprio ask quando chega |
+| Limite | No máximo 8 agentes executam ao mesmo tempo; mais um `async ask` espera até que um termine |
+| Asks não usados | Um ask ao qual nada mais se refere é interrompido quando o GC o libera, e os asks ainda em execução no fim do script são interrompidos |

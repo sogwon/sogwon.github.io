@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Meerdere agents tegelijk iets vragen
+
+Eén agentaanroep kan even duren. Als je `async` voor `ask` zet, start de agent en gaat je script zonder te wachten door naar de volgende regel. Start er meerdere en wacht daarna met `await` op allemaal.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # beide agents werken tegelijk; hier wordt op beide gewacht
+print(len(pros), len(cons))      # vanaf hier zijn het gewone lijsten
+```
+
+- Wat `async ask` je geeft, is een waarde die nog niet is aangekomen. Je kunt die in een variabele bewaren, in een lijst zetten of aan je eigen functie doorgeven, en bij niets daarvan wordt gewacht.
+- Op het moment dat je de waarde echt gebruikt (ermee rekent, ze afdrukt, ze in een `if` test), wacht Myna eerst op het antwoord. `await` vergeten geeft dus geen verkeerd resultaat; `await` is er om op één plek op meerdere waarden te wachten.
+- `await` kijkt ook in lijsten en maps. Verzamel in een lus de openstaande waarden en wacht daarna op de lijst:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Wil je een variabele hergebruiken, wijs dan gewoon opnieuw toe zonder `let`: `pros = async ask() -> [string] /* ... */`.
+- Als een agent mislukt, verschijnt de fout op de regel waar op zijn waarde wordt gewacht.
+- Er draaien hoogstens 8 agents tegelijk; de volgende `async ask` wacht op een vrije plek. Agents die nog draaien wanneer het script eindigt, worden gestopt.
+- Agents die tegelijk bestanden in dezelfde map wijzigen, kunnen elkaars werk overschrijven. Gebruik `async` voor lezen en nadenken, of geef elke agent een eigen map met de optie `dir`.
+
 ### Uitproberen zonder iets te installeren
 
 De repository bevat mock-agents. Daarmee probeer je de werking uit zonder echte agent.

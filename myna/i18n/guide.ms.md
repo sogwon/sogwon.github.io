@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Bertanya kepada beberapa ejen serentak
+
+Satu panggilan ejen boleh mengambil masa. Jika anda menulis `async` di hadapan `ask`, ejen bermula dan skrip anda terus ke baris seterusnya tanpa menunggu. Mulakan beberapa ejen, kemudian tunggu kesemuanya dengan `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # kedua-dua ejen bekerja serentak; tunggu kedua-duanya di sini
+print(len(pros), len(cons))      # dari sini kedua-duanya senarai biasa
+```
+
+- Apa yang diberikan oleh `async ask` ialah nilai yang belum tiba. Anda boleh menyimpannya dalam pemboleh ubah, memasukkannya ke dalam senarai, atau menghantarnya kepada fungsi anda sendiri, dan semua itu tidak menunggu.
+- Sebaik sahaja anda benar-benar menggunakannya (mengira dengannya, mencetaknya, mengujinya dalam `if`), Myna menunggu jawapannya dahulu. Jadi terlupa `await` tidak memberikan hasil yang salah; `await` adalah untuk menunggu beberapa nilai di satu tempat.
+- `await` juga melihat ke dalam senarai dan peta. Bagi gelung, kumpulkan nilai tertunda itu dan tunggu senarainya:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Untuk menggunakan semula pemboleh ubah, umpukkan sekali lagi tanpa `let`: `pros = async ask() -> [string] /* ... */`.
+- Jika ejen gagal, ralat muncul pada baris tempat nilainya ditunggu.
+- Paling banyak 8 ejen berjalan serentak; `async ask` seterusnya menunggu sehingga ada tempat kosong. Ejen yang masih berjalan apabila skrip tamat akan dihentikan.
+- Ejen yang mengubah fail dalam folder yang sama pada masa yang sama boleh saling menimpa. Gunakan `async` untuk membaca dan berfikir, atau berikan setiap ejen foldernya sendiri dengan pilihan `dir`.
+
 ### Mencuba tanpa memasang apa-apa
 
 Repositori ini menyertakan ejen olok-olok (mock). Gunakannya untuk mencuba aliran kerja tanpa ejen sebenar.

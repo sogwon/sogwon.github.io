@@ -30,6 +30,8 @@
  "card2_p": "Değer gereken her yerde çağırın. İstem bloğu birkaç satıra yayılabilir ve ${ifade} içine bir değer yerleştirir.",
  "card3_title": "[{zaman: string, yer: string}]",
  "card3_p": "Liste ve eşlem gibi yapılandırılmış sonuçlar olduğu gibi döner ve for döngüsüne hazırdır. Araya kabuk girmediği için istemdeki her metin güvenlidir.",
+ "card4_title": "async ask(ad) -> tür /* istem */",
+ "card4_p": "Başına async yazın; ajan başlar, betiğiniz yoluna devam eder ve böylece birkaç ajan aynı anda çalışır. await(a, b) hepsini bekler; henüz gelmemiş bir değeri kullanmak ise yalnızca onu bekler.",
  "types_h2": "Türler yalnızca istediğinizde",
  "types_p": "Çoğu zaman dinamik bir dil gibi yazın; yalnızca tür belirttiğiniz değişkenler ve fonksiyonlar çalışma zamanında denetlenir. Aynı tür gösterimi, yapay zekâ ajanına gönderilen şema olur.",
  "w_key": "anahtar",

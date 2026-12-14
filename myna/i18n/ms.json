@@ -30,6 +30,8 @@
  "card2_p": "Panggil di mana-mana sahaja nilai diperlukan. Blok prompt boleh merangkumi beberapa baris, dan ${ungkapan} memasukkan nilai ke dalamnya.",
  "card3_title": "[{masa: string, tempat: string}]",
  "card3_p": "Hasil berstruktur seperti senarai dan peta dikembalikan seadanya, sedia untuk gelung for. Tiada shell terlibat, jadi sebarang teks prompt adalah selamat.",
+ "card4_title": "async ask(nama) -> jenis /* prompt */",
+ "card4_p": "Letakkan async di hadapan dan ejen bermula sementara skrip anda terus berjalan, jadi beberapa ejen bekerja serentak. await(a, b) menunggu kesemuanya, dan menggunakan nilai sebelum ia tiba hanya akan menunggunya.",
  "types_h2": "Jenis hanya apabila anda mahu",
  "types_p": "Tulis seperti bahasa dinamik pada kebanyakan masa; hanya pemboleh ubah dan fungsi yang anda beri anotasi jenis disemak semasa masa jalan. Notasi jenis yang sama menjadi skema yang dihantar kepada ejen AI.",
  "w_key": "kunci",

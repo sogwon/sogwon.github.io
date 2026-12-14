@@ -15,7 +15,7 @@ Dies ist die vollständige Grammatik der Sprache Myna. Wenn du neu bist, beginne
 |---|---|
 | Deklarieren und Freigeben | `agent` `let` `fn` `free` |
 | Ablauf | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Aufrufe | `ask` `print` |
+| Aufrufe | `ask` `async` `print` |
 | Werte | `true` `false` `nil` |
 | Logik | `and` `or` `not` |
 | Typen | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Ein unbekannter Methodenname, eine falsche Anzahl von Argumenten und `xs.shift` 
 | `input()`, `input(prompt text)` | Während der Ausführung eine Zeile lesen. Immer ein String (`""` am Ende der Eingabe) |
 | `log(value, ...)` | Eine Zeile nur in die Logdatei schreiben, ohne sie auf dem Bildschirm auszugeben |
 | `sleep(seconds)` | So lange pausieren. Bruchteile sind erlaubt |
+| `await(value, ...)` | Auf jedes ausstehende `async ask` unter den Werten warten, auch auf solche in Listen und Maps. Gibt `nil` zurück |
 | `to_json(value)`, `from_json(string)` | In JSON umwandeln, JSON lesen |
 | `gc()` | Den GC sofort ausführen |
 | `clock()` `sqrt(x)` `floor(x)` | Vom Programm verbrauchte CPU-Zeit (Sekunden), Quadratwurzel, Abrunden |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Die Werte in einer Zeile. Nicht auf dem Bildschirm zu sehen, nur im Log aufgezeichnet |
 | An einen Agenten geschickter Prompt | `[ask] agent-name: prompt` — nur die ersten 100 Zeichen, bei längerem Text gefolgt von `…` (Zeilenumbrüche werden zu Leerzeichen) |
 | Von einem Agenten zurückgegebenes Ergebnis | `[answer] agent-name: result` (vollständig) |
+| `async ask` | Dieselben zwei Zeilen mit einer laufenden Nummer: `[ask #3] agent-name: prompt` beim Start, `[answer #3] agent-name: result`, wenn darauf gewartet wird |
 
 - Jeder Lauf beginnt mit `# script-file-name` und `(yyyy-mm-dd hh:mm:ss start)` und endet mit `(yyyy-mm-dd hh:mm:ss end)`, mit Leerzeilen dazwischen. Die Endzeile wird auch dann geschrieben, wenn der Lauf mit einem Fehler endet.
 - Die Logdatei legst du beim Start mit `--log path` fest. Andernfalls ist es der Skriptname, bei dem `.myn` durch `.log` ersetzt ist (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Was in `/* */` steht, ist kein Kommentar, sondern der Prompt. Er darf über mehrere Zeilen gehen; Leerzeilen am Anfang und Ende sowie die gemeinsame Einrückung werden entfernt.
 - `${expr}` in einem Prompt setzt den Wert an dieser Stelle ein (Listen und Maps als JSON). Ein wörtliches `${` schreibst du als `\$`, und ein `*/`, das den Block nicht schließt, als `\*/`.
 - `ask` ist ein Ausdruck und kann daher überall stehen: in `let`, `if`, `return` oder einem Funktionsargument. `agent` an einer Stelle zu verwenden, an der ein Ausdruck erwartet wird, ist ein Kompilierfehler.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regel | Details |
+|---|---|
+| `async ask(...)` | Startet den Agenten und gibt sofort einen ausstehenden Wert zurück. Auf `async` darf nur ein `ask`-Aufruf folgen |
+| `await(value, ...)` | Wartet auf jeden ausstehenden Wert unter den Argumenten, auch auf solche in Listen und Maps |
+| Einen ausstehenden Wert verwenden | Arithmetik, Vergleiche, `print`, `if`, Indexzugriffe sowie eingebaute Funktionen und Methoden warten darauf und arbeiten mit dem Ergebnis weiter |
+| Einen ausstehenden Wert weitergeben | Zuweisungen, Listen- und Map-Literale, Argumente eigener Funktionen, `return`, `push`, `pop`, `shift` warten nicht. `len(xs)` wartet nur, wenn `xs` selbst aussteht |
+| Fehler | Ein fehlgeschlagener Agent oder eine Antwort, die nicht zu `-> type` passt, löst den Laufzeitfehler dort aus, wo auf den Wert gewartet wird |
+| Typannotationen | Ein ausstehender Wert besteht die Annotation einer Variablen oder eines Parameters; die Antwort wird beim Eintreffen gegen das eigene `-> type` des ask geprüft |
+| Obergrenze | Höchstens 8 Agenten laufen gleichzeitig; ein weiteres `async ask` wartet, bis einer fertig ist |
+| Unbenutzte asks | Ein ask, auf das nichts mehr verweist, wird beendet, wenn der GC es freigibt, und asks, die am Ende des Skripts noch laufen, werden beendet |

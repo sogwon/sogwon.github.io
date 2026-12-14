@@ -222,6 +222,22 @@ scores.sort_by_value()         <span class="c"># sort by value</span>
     ${text}
   */
 }</pre>
+<h3>Asking several agents at once</h3>
+<p>One agent call can take a while. If you write <code>async</code> in front of <code>ask</code>, the agent starts and your script moves on to the next line without waiting. Start several, then wait for all of them with <code>await</code>.</p>
+<pre class="code"><span class="k">agent</span> claude
+
+<span class="k">let</span> pros = <span class="k">async</span> <span class="k">ask</span>() -&gt; [string] /* Three advantages of remote work */
+<span class="k">let</span> cons = <span class="k">async</span> <span class="k">ask</span>() -&gt; [string] /* Three disadvantages of remote work */
+await(pros, cons)                <span class="c"># both agents work at the same time; wait here for both</span>
+<span class="k">print</span>(len(pros), len(cons))      <span class="c"># from here on they are ordinary lists</span></pre>
+<ul><li>What <code>async ask</code> gives you is a value that has not arrived yet. You can keep it in a variable, put it in a list, or pass it to your own function, and none of that waits.</li><li>The moment you actually use it (compute with it, print it, test it in an <code>if</code>), Myna waits for the answer first. So forgetting <code>await</code> does not give a wrong result; <code>await</code> is for waiting for several in one place.</li><li><code>await</code> also looks inside lists and maps. For a loop, collect the pending values and await the list:</li></ul>
+<pre class="code"><span class="k">let</span> summaries = []
+<span class="k">for</span> topic <span class="k">in</span> [<span class="s">&quot;lists&quot;</span>, <span class="s">&quot;maps&quot;</span>, <span class="s">&quot;strings&quot;</span>] {
+  summaries.push(<span class="k">async</span> <span class="k">ask</span>() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+<span class="k">for</span> s <span class="k">in</span> summaries { <span class="k">print</span>(s) }</pre>
+<ul><li>To reuse a variable, just assign again without <code>let</code>: <code>pros = async ask() -&gt; [string] /* ... */</code>.</li><li>If an agent fails, the error appears at the line where its value is waited for.</li><li>At most 8 agents run at the same time; the next <code>async ask</code> waits for a free place. Agents still running when the script ends are stopped.</li><li>Agents that change files in the same folder at the same time can overwrite each other. Use <code>async</code> for reading and thinking, or give each agent its own folder with the <code>dir</code> option.</li></ul>
 <h3>Trying it without installing anything</h3>
 <p>The repository includes mock agents. Use them to try out the flow without a real agent.</p>
 <pre class="code"><span class="k">agent</span> mock = claude {cmd: <span class="s">&quot;test/mock_claude.py&quot;</span>}

@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### 複数のエージェントに同時に尋ねる
+
+エージェントの呼び出しは 1 回でも時間がかかることがあります。`async` を `ask` の前に書くと、エージェントが動き始め、スクリプトは待たずに次の行へ進みます。いくつか開始してから、`await` でまとめて待ちます。
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # 両方のエージェントが同時に動く。ここで両方を待つ
+print(len(pros), len(cons))      # ここから先は普通のリスト
+```
+
+- `async ask` が返すのは、まだ届いていない値です。変数に入れても、リストに入れても、自分で書いた関数に渡しても、待つことはありません。
+- 実際に使った時点（計算する、出力する、`if` で判定する）で、Myna はまず答えを待ちます。そのため `await` を忘れても誤った結果にはなりません。`await` は、複数の値を 1 か所でまとめて待つためのものです。
+- `await` はリストやマップの中も調べます。ループでは、保留中の値を集めておき、そのリストを待ちます:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- 変数を再利用するには、`let` を付けずにもう一度代入するだけです: `pros = async ask() -> [string] /* ... */`。
+- エージェントが失敗すると、その値を待つ行でエラーが表示されます。
+- 同時に実行されるエージェントは最大 8 個です。次の `async ask` は空きができるまで待ちます。スクリプトの終了時にまだ実行中のエージェントは停止されます。
+- 同じフォルダのファイルを同時に変更するエージェントは、互いの変更を上書きしてしまうことがあります。`async` は読み取りや思考に使うか、`dir` オプションでエージェントごとに専用のフォルダを与えてください。
+
 ### 何もインストールせずに試す
 
 リポジトリにはモックのエージェントが含まれています。本物のエージェントがなくても、これを使って流れを試せます。

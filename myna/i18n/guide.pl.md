@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Pytanie do kilku agentów naraz
+
+Jedno wywołanie agenta może chwilę potrwać. Jeśli napiszesz `async` przed `ask`, agent startuje, a twój skrypt przechodzi do następnego wiersza bez czekania. Uruchom kilku, a potem zaczekaj na wszystkich za pomocą `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # obaj agenci pracują jednocześnie; tutaj czekamy na obu
+print(len(pros), len(cons))      # odtąd są to zwykłe listy
+```
+
+- To, co daje `async ask`, jest wartością, która jeszcze nie dotarła. Możesz ją przechować w zmiennej, włożyć do listy albo przekazać do własnej funkcji i nic z tego nie powoduje czekania.
+- W chwili, gdy faktycznie jej użyjesz (wykonasz na niej obliczenia, wypiszesz ją, sprawdzisz w `if`), Myna najpierw zaczeka na odpowiedź. Pominięcie `await` nie daje więc błędnego wyniku; `await` służy do tego, by w jednym miejscu zaczekać na kilka wartości.
+- `await` zagląda też do wnętrza list i map. W pętli zbierz oczekujące wartości i zaczekaj na listę:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Aby ponownie użyć zmiennej, po prostu przypisz jeszcze raz bez `let`: `pros = async ask() -> [string] /* ... */`.
+- Jeśli agent zawiedzie, błąd pojawia się w wierszu, w którym czeka się na jego wartość.
+- Jednocześnie działa najwyżej 8 agentów; następne `async ask` czeka na wolne miejsce. Agenci, którzy wciąż działają w chwili zakończenia skryptu, są zatrzymywani.
+- Agenci, którzy jednocześnie zmieniają pliki w tym samym folderze, mogą nawzajem nadpisywać swoje zmiany. Używaj `async` do czytania i myślenia albo daj każdemu agentowi własny folder za pomocą opcji `dir`.
+
 ### Wypróbowanie bez instalowania czegokolwiek
 
 Repozytorium zawiera atrapy agentów. Użyj ich, aby wypróbować cały przebieg bez prawdziwego agenta.

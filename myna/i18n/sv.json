@@ -30,6 +30,8 @@
  "card2_p": "Anropa den var som helst där ett värde behövs. Ett promptblock kan sträcka sig över flera rader, och ${uttryck} sätter in ett värde i det.",
  "card3_title": "[{tid: string, plats: string}]",
  "card3_p": "Strukturerade resultat, till exempel en lista eller en map, kommer tillbaka som de är, redo för en for-loop. Inget skal är inblandat, så all prompttext är säker.",
+ "card4_title": "async ask(namn) -> typ /* prompt */",
+ "card4_p": "Sätt async framför så startar agenten medan ditt skript går vidare, och flera agenter arbetar samtidigt. await(a, b) väntar på alla, och om du använder ett värde innan det har kommit fram väntas det helt enkelt in.",
  "types_h2": "Typer bara när du vill ha dem",
  "types_p": "Skriv för det mesta som i ett dynamiskt språk; bara de variabler och funktioner du typannoterar kontrolleras vid körning. Samma typnotation blir schemat som skickas till AI-agenten.",
  "w_key": "nyckel",

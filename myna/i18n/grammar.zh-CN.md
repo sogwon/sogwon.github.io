@@ -15,7 +15,7 @@
 |---|---|
 | 声明与释放 | `agent` `let` `fn` `free` |
 | 流程 | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| 调用 | `ask` `print` |
+| 调用 | `ask` `async` `print` |
 | 值 | `true` `false` `nil` |
 | 逻辑 | `and` `or` `not` |
 | 类型 | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ print(add(1, 2))
 | `input()`、`input(prompt text)` | 运行时读取一行。始终是字符串（输入结束时为 `""`） |
 | `log(value, ...)` | 只向日志文件写入一行，不打印到屏幕 |
 | `sleep(seconds)` | 暂停指定的时长。可以是小数 |
+| `await(value, ...)` | 等待这些值中所有待定的 `async ask`，包括列表和映射内部的。返回 `nil` |
 | `to_json(value)`、`from_json(string)` | 转换为 JSON，读取 JSON |
 | `gc()` | 立即运行 GC |
 | `clock()` `sqrt(x)` `floor(x)` | 程序占用的 CPU 时间（秒），平方根，向下取整 |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | 各个值写在一行。不显示在屏幕上，只记录在日志中 |
 | 发送给智能体的提示词 | `[ask] agent-name: prompt` — 只记录前 100 个字符，更长时后面跟 `…`（换行变成空格） |
 | 智能体返回的结果 | `[answer] agent-name: result`（完整记录） |
+| `async ask` | 同样的两行，带有序号：开始时为 `[ask #3] agent-name: prompt`，被等待时为 `[answer #3] agent-name: result` |
 
 - 每次运行以 `# script-file-name` 和 `(yyyy-mm-dd hh:mm:ss start)` 开头，以 `(yyyy-mm-dd hh:mm:ss end)` 结尾，中间留有空行。即使运行因错误而结束，也会写入结束行。
 - 启动时用 `--log path` 指定日志文件。如果不指定，就是把脚本名中的 `.myn` 换成 `.log`（`a.myn` → `a.log`）。
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - `/* */` 里面的内容不是注释，而是提示词。它可以跨多行；开头和结尾的空行以及公共缩进会被去掉。
 - 提示词中的 `${expr}` 会在那个位置插入值（列表和映射以 JSON 形式）。字面的 `${` 写作 `\$`，不用于结束代码块的 `*/` 写作 `\*/`。
 - `ask` 是表达式，所以可以用在任何地方：`let`、`if`、`return` 或函数参数中。在需要表达式的地方使用 `agent` 是编译错误。
+
+### 异步
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| 规则 | 说明 |
+|---|---|
+| `async ask(...)` | 启动智能体并立即返回一个待定的值。`async` 后面只能跟 `ask` 调用 |
+| `await(value, ...)` | 等待参数中所有待定的值，包括列表和映射内部的 |
+| 使用待定的值 | 算术、比较、`print`、`if`、方括号访问以及内置函数和方法会等待它，然后用结果继续 |
+| 移动待定的值 | 赋值、列表和映射字面量、你自己的函数的参数、`return`、`push`、`pop`、`shift` 不会等待。`len(xs)` 只有在 `xs` 本身待定时才等待 |
+| 错误 | 智能体失败，或回答与 `-> type` 不符时，会在等待该值的地方引发运行时错误 |
+| 类型标注 | 待定的值可以通过变量或参数的标注；回答到达时，会按该 ask 自己的 `-> type` 检查 |
+| 上限 | 最多同时运行 8 个智能体；再多的 `async ask` 会等到其中一个结束 |
+| 未使用的 ask | 不再被任何地方引用的 ask 会在 GC 释放它时被停止，脚本结束时仍在运行的 ask 也会被停止 |

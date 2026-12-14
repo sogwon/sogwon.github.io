@@ -15,7 +15,7 @@ Ini ialah tatabahasa lengkap bahasa Myna. Jika anda baru bermula, mulakan dengan
 |---|---|
 | Pengisytiharan dan pembebasan | `agent` `let` `fn` `free` |
 | Aliran | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Panggilan | `ask` `print` |
+| Panggilan | `ask` `async` `print` |
 | Nilai | `true` `false` `nil` |
 | Logik | `and` `or` `not` |
 | Jenis | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Nama kaedah yang tidak dikenali, bilangan argumen yang salah dan `xs.shift` tanp
 | `input()`, `input(prompt text)` | Baca satu baris semasa larian. Sentiasa rentetan (`""` pada hujung input) |
 | `log(value, ...)` | Tulis satu baris ke fail log sahaja, tanpa mencetaknya ke skrin |
 | `sleep(seconds)` | Jeda selama tempoh itu. Pecahan dibenarkan |
+| `await(value, ...)` | Tunggu setiap `async ask` yang tertunda antara nilai-nilai itu, termasuk yang di dalam senarai dan peta. Mengembalikan `nil` |
 | `to_json(value)`, `from_json(string)` | Tukar kepada JSON, baca JSON |
 | `gc()` | Jalankan GC serta-merta |
 | `clock()` `sqrt(x)` `floor(x)` | Masa CPU yang digunakan oleh atur cara (saat), punca kuasa dua, bundar ke bawah |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Nilai-nilai pada satu baris. Tidak dipaparkan pada skrin, direkodkan dalam log sahaja |
 | Gesaan yang dihantar kepada ejen | `[ask] agent-name: prompt` — 100 aksara pertama sahaja, diikuti `…` jika lebih panjang (baris baharu menjadi ruang) |
 | Hasil yang dikembalikan oleh ejen | `[answer] agent-name: result` (sepenuhnya) |
+| `async ask` | Dua baris yang sama dengan nombor siri: `[ask #3] agent-name: prompt` apabila bermula, `[answer #3] agent-name: result` apabila ditunggu |
 
 - Setiap larian bermula dengan `# script-file-name` dan `(yyyy-mm-dd hh:mm:ss start)` dan berakhir dengan `(yyyy-mm-dd hh:mm:ss end)`, dengan baris kosong di antaranya. Baris tamat ditulis walaupun larian berakhir dengan ralat.
 - Anda menetapkan fail log dengan `--log path` semasa pelancaran. Jika tidak, fail itu ialah nama skrip dengan `.myn` digantikan dengan `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Kandungan di dalam `/* */` bukan komen tetapi gesaan. Gesaan boleh merangkumi beberapa baris; baris kosong di awal dan di akhir serta inden sepunya dibuang.
 - `${expr}` di dalam gesaan menyisipkan nilai di tempat itu (senarai dan peta sebagai JSON). Tulis `${` literal sebagai `\$`, dan `*/` yang tidak menutup blok sebagai `\*/`.
 - `ask` ialah ungkapan, jadi boleh digunakan di mana-mana: dalam `let`, `if`, `return` atau argumen fungsi. Menggunakan `agent` di tempat ungkapan dijangka ialah ralat kompil.
+
+### Tak segerak
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Peraturan | Butiran |
+|---|---|
+| `async ask(...)` | Memulakan ejen dan terus mengembalikan nilai tertunda. `async` hanya boleh diikuti oleh panggilan `ask` |
+| `await(value, ...)` | Menunggu setiap nilai tertunda antara argumennya, termasuk yang di dalam senarai dan peta |
+| Menggunakan nilai tertunda | Aritmetik, perbandingan, `print`, `if`, pengindeksan, serta fungsi terbina dalam dan kaedah menunggunya dan meneruskan dengan hasilnya |
+| Memindahkan nilai tertunda | Umpukan, literal senarai dan peta, argumen fungsi anda sendiri, `return`, `push`, `pop`, `shift` tidak menunggu. `len(xs)` menunggu hanya jika `xs` sendiri tertunda |
+| Ralat | Ejen yang gagal atau jawapan yang tidak sepadan dengan `-> type` menimbulkan ralat masa larian di tempat nilai itu ditunggu |
+| Anotasi jenis | Nilai tertunda melepasi anotasi pemboleh ubah atau parameter; jawapannya disemak terhadap `-> type` milik ask itu sendiri apabila tiba |
+| Had | Paling banyak 8 ejen berjalan serentak; `async ask` yang seterusnya menunggu salah satu selesai |
+| Ask yang tidak digunakan | Ask yang tidak lagi dirujuk oleh apa-apa dihentikan apabila GC membebaskannya, dan ask yang masih berjalan pada akhir skrip dihentikan |

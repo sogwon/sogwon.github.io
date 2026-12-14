@@ -30,6 +30,8 @@
  "card2_p": "Tawagin ito kahit saan kailangan ng value. Puwedeng umabot ng ilang linya ang prompt block, at ang ${expression} ang naglalagay ng value rito.",
  "card3_title": "[{oras: string, lugar: string}]",
  "card3_p": "Bumabalik nang buo ang mga structured na resulta gaya ng list at map, handa na para sa for loop. Walang shell na dinadaanan, kaya ligtas ang anumang text sa prompt.",
+ "card4_title": "async ask(pangalan) -> type /* prompt */",
+ "card4_p": "Ilagay ang async sa unahan at magsisimula ang agent habang tuloy ang script mo, kaya sabay-sabay na gumagana ang ilang agent. Hinihintay ng await(a, b) ang lahat ng iyon, at kapag gumamit ka ng value na hindi pa dumarating, hihintayin lang ito.",
  "types_h2": "Mga type, kapag gusto mo lang",
  "types_p": "Kadalasan, isulat ito na parang dynamic na language; ang mga variable at function lang na nilagyan mo ng type ang chine-check sa run time. Ang parehong type notation ang nagiging schema na ipinapadala sa AI agent.",
  "w_key": "key",

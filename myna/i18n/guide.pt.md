@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Perguntando a vários agentes ao mesmo tempo
+
+Uma chamada a um agente pode demorar um pouco. Se você escrever `async` na frente de `ask`, o agente começa e o seu script segue para a próxima linha sem esperar. Inicie vários e depois espere por todos com `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # os dois agentes trabalham ao mesmo tempo; aqui se espera pelos dois
+print(len(pros), len(cons))      # daqui em diante são listas comuns
+```
+
+- O que `async ask` entrega é um valor que ainda não chegou. Você pode guardá-lo em uma variável, colocá-lo em uma lista ou passá-lo para uma função sua, e nada disso espera.
+- No momento em que você o usa de fato (calcula com ele, imprime, testa em um `if`), o Myna espera primeiro pela resposta. Por isso, esquecer o `await` não dá um resultado errado; `await` serve para esperar por vários em um só lugar.
+- `await` também olha dentro de listas e mapas. Em um laço, junte os valores pendentes e espere pela lista:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Para reutilizar uma variável, basta atribuir de novo sem `let`: `pros = async ask() -> [string] /* ... */`.
+- Se um agente falhar, o erro aparece na linha em que o valor dele é esperado.
+- No máximo 8 agentes executam ao mesmo tempo; o próximo `async ask` espera por uma vaga. Os agentes que ainda estiverem em execução quando o script termina são interrompidos.
+- Agentes que alteram arquivos na mesma pasta ao mesmo tempo podem sobrescrever o trabalho um do outro. Use `async` para ler e pensar, ou dê a cada agente a sua própria pasta com a opção `dir`.
+
 ### Testando sem instalar nada
 
 O repositório inclui agentes simulados. Use-os para testar o fluxo sem um agente real.

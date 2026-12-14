@@ -27,7 +27,7 @@
     return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
 
-  var KEYWORD = /^(agent|let|fn|free|if|else|while|for|in|break|continue|return|ask|print|true|false|nil|and|or|not)$/;
+  var KEYWORD = /^(agent|let|fn|free|if|else|while|for|in|break|continue|return|ask|async|print|true|false|nil|and|or|not)$/;
   function idStart(c) { return /[A-Za-z_\u0080-￿]/.test(c); }
   function idChar(c) { return /[A-Za-z0-9_\u0080-￿]/.test(c); }
 

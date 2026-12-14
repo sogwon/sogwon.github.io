@@ -30,6 +30,8 @@
  "card2_p": "Volejte kdekoli, kde je potřeba hodnota. Blok promptu může mít několik řádků a ${výraz} do něj vloží hodnotu.",
  "card3_title": "[{čas: string, místo: string}]",
  "card3_p": "Strukturované výsledky, jako jsou seznamy a mapy, se vracejí tak, jak jsou, a lze je rovnou projít cyklem for. Shell se nepoužívá, takže je bezpečný jakýkoli text promptu.",
+ "card4_title": "async ask(název) -> typ /* prompt */",
+ "card4_p": "Napište před něj async a agent se spustí, zatímco skript pokračuje dál, takže několik agentů pracuje současně. await(a, b) počká na všechny a použití hodnoty dřív, než dorazí, na ni jednoduše počká.",
  "types_h2": "Typy jen tehdy, když je chcete",
  "types_p": "Většinou pište jako v dynamickém jazyce; za běhu se kontrolují jen proměnné a funkce, u kterých typ uvedete. Stejný zápis typu se stává schématem, které se posílá AI agentovi.",
  "w_key": "klíč",

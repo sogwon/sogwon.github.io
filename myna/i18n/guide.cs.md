@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Dotaz na několik agentů najednou
+
+Jedno volání agenta může chvíli trvat. Když napíšete `async` před `ask`, agent se spustí a skript bez čekání pokračuje na další řádek. Spusťte jich několik a pak na všechny počkejte pomocí `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # oba agenti pracují současně; tady se čeká na oba
+print(len(pros), len(cons))      # odtud dál jsou to běžné seznamy
+```
+
+- `async ask` vám dá hodnotu, která ještě nedorazila. Můžete ji uložit do proměnné, vložit do seznamu nebo předat vlastní funkci a nic z toho nečeká.
+- Ve chvíli, kdy ji skutečně použijete (počítáte s ní, vypíšete ji, testujete ji v `if`), Myna nejdřív počká na odpověď. Zapomenuté `await` tedy nevede ke špatnému výsledku; `await` slouží k tomu, abyste na několik hodnot počkali na jednom místě.
+- `await` se dívá i dovnitř seznamů a map. V cyklu čekající hodnoty nasbírejte a počkejte na celý seznam:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Chcete-li proměnnou použít znovu, prostě do ní přiřaďte znovu bez `let`: `pros = async ask() -> [string] /* ... */`.
+- Pokud agent selže, chyba se objeví na řádku, kde se čeká na jeho hodnotu.
+- Současně běží nejvýše 8 agentů; další `async ask` čeká na volné místo. Agenti, kteří ještě běží, když skript skončí, jsou zastaveni.
+- Agenti, kteří současně mění soubory ve stejné složce, si je mohou navzájem přepsat. Používejte `async` pro čtení a přemýšlení, nebo dejte každému agentovi vlastní složku pomocí volby `dir`.
+
 ### Vyzkoušení bez jakékoli instalace
 
 Repozitář obsahuje mock agenty. Můžete si s nimi vyzkoušet celý postup bez skutečného agenta.

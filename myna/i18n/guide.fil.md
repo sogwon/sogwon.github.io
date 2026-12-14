@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Pagtatanong sa ilang agent nang sabay-sabay
+
+Puwedeng magtagal ang isang tawag sa agent. Kapag isinulat mo ang `async` sa unahan ng `ask`, magsisimula ang agent at tutuloy ang script mo sa susunod na linya nang hindi naghihintay. Magsimula ng ilan, saka hintayin silang lahat gamit ang `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # sabay na gumagana ang dalawang agent; dito hinihintay ang pareho
+print(len(pros), len(cons))      # mula rito, ordinaryong list na ang mga ito
+```
+
+- Ang ibinibigay ng `async ask` ay value na hindi pa dumarating. Puwede mo itong itago sa variable, ilagay sa list, o ipasa sa sarili mong function, at wala sa mga iyon ang naghihintay.
+- Sa sandaling talagang gamitin mo ito (i-compute, i-print, subukin sa `if`), hihintayin muna ng Myna ang sagot. Kaya hindi nagbibigay ng maling resulta ang pagkalimot sa `await`; ang `await` ay para hintayin ang ilan sa iisang lugar.
+- Tinitingnan din ng `await` ang loob ng mga list at map. Para sa loop, ipunin ang mga pending na value at hintayin ang list:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Para magamit ulit ang isang variable, mag-assign lang ulit nang walang `let`: `pros = async ask() -> [string] /* ... */`.
+- Kapag pumalya ang isang agent, lalabas ang error sa linya kung saan hinihintay ang value nito.
+- Hanggang 8 agent lang ang sabay-sabay na tumatakbo; maghihintay ng bakanteng puwesto ang susunod na `async ask`. Ihinihinto ang mga agent na tumatakbo pa kapag natapos ang script.
+- Puwedeng magkapatungan ang gawa ng mga agent na sabay na nagbabago ng mga file sa iisang folder. Gamitin ang `async` para sa pagbabasa at pag-iisip, o bigyan ang bawat agent ng sarili nitong folder gamit ang option na `dir`.
+
 ### Pagsubok nang walang ini-install
 
 May kasamang mga mock agent ang repository. Gamitin ang mga ito para subukan ang daloy nang walang totoong agent.

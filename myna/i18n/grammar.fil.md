@@ -15,7 +15,7 @@ Ito ang kumpletong grammar ng wikang Myna. Kung bago ka pa lang, magsimula sa [g
 |---|---|
 | Pag-declare at pag-free | `agent` `let` `fn` `free` |
 | Daloy | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Mga tawag | `ask` `print` |
+| Mga tawag | `ask` `async` `print` |
 | Mga value | `true` `false` `nil` |
 | Lohika | `and` `or` `not` |
 | Mga type | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Compile error ang hindi kilalang pangalan ng method, maling bilang ng argument, 
 | `input()`, `input(prompt text)` | Magbasa ng isang linya habang tumatakbo. Laging string (`""` sa dulo ng input) |
 | `log(value, ...)` | Sumulat ng isang linya sa log file lang, nang hindi ito pini-print sa screen |
 | `sleep(seconds)` | Huminto nang ganoon katagal. Puwede ang fraction |
+| `await(value, ...)` | Hintayin ang bawat pending na `async ask` sa mga value, kasama ang nasa loob ng mga list at map. Nagbabalik ng `nil` |
 | `to_json(value)`, `from_json(string)` | I-convert sa JSON, basahin ang JSON |
 | `gc()` | Patakbuhin agad ang GC |
 | `clock()` `sqrt(x)` `floor(x)` | CPU time na nagamit ng program (segundo), square root, round down |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Ang mga value sa isang linya. Hindi ipinapakita sa screen, sa log lang nire-record |
 | Prompt na ipinadala sa agent | `[ask] agent-name: prompt` — ang unang 100 character lang, sinusundan ng `…` kung mas mahaba (nagiging space ang mga newline) |
 | Resultang ibinalik ng agent | `[answer] agent-name: result` (buo) |
+| `async ask` | Ang parehong dalawang linya na may serial number: `[ask #3] agent-name: prompt` kapag nagsimula ito, `[answer #3] agent-name: result` kapag hinintay ito |
 
 - Nagsisimula ang bawat pagtakbo sa `# script-file-name` at `(yyyy-mm-dd hh:mm:ss start)` at nagtatapos sa `(yyyy-mm-dd hh:mm:ss end)`, na may mga blangkong linya sa pagitan. Isinusulat ang linya ng wakas kahit natapos sa error ang pagtakbo.
 - Itinatakda mo ang log file gamit ang `--log path` sa pagpapatakbo. Kung hindi, ito ang pangalan ng script na ang `.myn` ay pinalitan ng `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Ang nasa loob ng `/* */` ay hindi comment kundi ang prompt. Puwede itong umabot ng maraming linya; tinatanggal ang mga blangkong linya sa unahan at dulo at ang common indentation.
 - Ang `${expr}` sa loob ng prompt ay nagsisingit ng value sa puwestong iyon (mga list at map bilang JSON). Isulat ang literal na `${` bilang `\$`, at ang `*/` na hindi nagsasara ng block bilang `\*/`.
 - Expression ang `ask`, kaya magagamit ito kahit saan: sa `let`, `if`, `return`, o sa argument ng function. Compile error ang paggamit ng `agent` kung saan expression ang inaasahan.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Panuntunan | Mga detalye |
+|---|---|
+| `async ask(...)` | Sinisimulan ang agent at agad na nagbabalik ng pending na value. Ang `async` ay puwede lang sundan ng tawag sa `ask` |
+| `await(value, ...)` | Hinihintay ang bawat pending na value sa mga argument, kasama ang nasa loob ng mga list at map |
+| Paggamit ng pending na value | Hinihintay ito ng arithmetic, paghahambing, `print`, `if`, pag-index, at ng mga built-in function at method, saka nagpapatuloy gamit ang resulta |
+| Paglilipat ng pending na value | Hindi naghihintay ang assignment, mga list at map literal, mga argument ng sarili mong function, `return`, `push`, `pop`, `shift`. Naghihintay lang ang `len(xs)` kung ang `xs` mismo ang pending |
+| Mga error | Ang pumalyang agent o sagot na hindi tumutugma sa `-> type` ay naglalabas ng runtime error kung saan hinihintay ang value |
+| Mga type annotation | Pumapasa ang pending na value sa annotation ng variable o parameter; tsine-check ang sagot laban sa sariling `-> type` ng ask pagdating nito |
+| Limitasyon | Hanggang 8 agent ang sabay-sabay na tumatakbo; ang kasunod na `async ask` ay maghihintay na may matapos |
+| Mga ask na hindi nagamit | Ihinihinto ang ask na wala nang tumutukoy kapag ni-free ito ng GC, at ihinihinto ang mga ask na tumatakbo pa sa dulo ng script |

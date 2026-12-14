@@ -15,7 +15,7 @@ Toto je úplná gramatika jazyka Myna. Pokud začínáte, přečtěte si nejdř�
 |---|---|
 | Deklarace a uvolnění | `agent` `let` `fn` `free` |
 | Řízení toku | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Volání | `ask` `print` |
+| Volání | `ask` `async` `print` |
 | Hodnoty | `true` `false` `nil` |
 | Logika | `and` `or` `not` |
 | Typy | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Neznámý název metody, špatný počet argumentů a `xs.shift` bez závorek js
 | `input()`, `input(prompt text)` | Za běhu přečte jeden řádek. Vždy řetězec (`""` na konci vstupu) |
 | `log(value, ...)` | Zapíše jeden řádek jen do souboru logu, bez výpisu na obrazovku |
 | `sleep(seconds)` | Pozastaví běh na danou dobu. Desetinná čísla jsou povolena |
+| `await(value, ...)` | Počká na všechna čekající `async ask` mezi hodnotami, včetně těch uvnitř seznamů a map. Vrací `nil` |
 | `to_json(value)`, `from_json(string)` | Převod na JSON, čtení JSON |
 | `gc()` | Hned spustí GC |
 | `clock()` `sqrt(x)` `floor(x)` | Čas procesoru spotřebovaný programem (v sekundách), druhá odmocnina, zaokrouhlení dolů |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Hodnoty na jednom řádku. Na obrazovce se nezobrazí, zapíšou se jen do logu |
 | Prompt odeslaný agentovi | `[ask] agent-name: prompt` — jen prvních 100 znaků, u delšího následuje `…` (konce řádků se nahradí mezerami) |
 | Výsledek vrácený agentem | `[answer] agent-name: result` (celý) |
+| `async ask` | Tytéž dva řádky s pořadovým číslem: `[ask #3] agent-name: prompt` při spuštění, `[answer #3] agent-name: result`, když se na hodnotu čeká |
 
 - Každý běh začíná řádky `# script-file-name` a `(yyyy-mm-dd hh:mm:ss start)` a končí řádkem `(yyyy-mm-dd hh:mm:ss end)`, mezi nimi jsou prázdné řádky. Závěrečný řádek se zapíše, i když běh skončí chybou.
 - Soubor logu se nastavuje při spuštění pomocí `--log path`. Když ho nenastavíte, použije se název skriptu, v němž se `.myn` nahradí `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - To, co je uvnitř `/* */`, není komentář, ale prompt. Může mít více řádků; prázdné řádky na začátku a na konci a společné odsazení se odstraní.
 - `${expr}` uvnitř promptu vloží na dané místo hodnotu (seznamy a mapy jako JSON). Doslovné `${` pište jako `\$` a `*/`, které blok neuzavírá, jako `\*/`.
 - `ask` je výraz, takže ho lze použít kdekoli: v `let`, `if`, `return` nebo v argumentu funkce. Použití `agent` tam, kde se očekává výraz, je chyba při překladu.
+
+### Asynchronní volání
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Pravidlo | Podrobnosti |
+|---|---|
+| `async ask(...)` | Spustí agenta a hned vrátí čekající hodnotu. Za `async` může následovat jen volání `ask` |
+| `await(value, ...)` | Počká na všechny čekající hodnoty mezi argumenty, včetně těch uvnitř seznamů a map |
+| Použití čekající hodnoty | Aritmetika, porovnání, `print`, `if`, indexování a vestavěné funkce a metody na ni počkají a pokračují s výsledkem |
+| Přesun čekající hodnoty | Přiřazení, literály seznamů a map, argumenty vlastních funkcí, `return`, `push`, `pop`, `shift` nečekají. `len(xs)` čeká jen tehdy, když je čekající samotné `xs` |
+| Chyby | Agent, který selhal, nebo odpověď, která neodpovídá `-> type`, vyvolá chybu za běhu tam, kde se na hodnotu čeká |
+| Typové anotace | Čekající hodnota projde anotací proměnné nebo parametru; odpověď se po příchodu kontroluje proti vlastnímu `-> type` daného volání ask |
+| Limit | Současně běží nejvýše 8 agentů; další `async ask` čeká, až některý skončí |
+| Nepoužitá volání ask | Volání ask, na které už nic neodkazuje, se zastaví, když ho GC uvolní, a volání ask, která na konci skriptu ještě běží, se zastaví |

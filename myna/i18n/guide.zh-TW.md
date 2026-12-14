@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### 同時向多個代理提問
+
+一次代理呼叫可能要花一些時間。把 `async` 寫在 `ask` 前面，代理就會開始工作，而腳本不會等待，直接執行下一行。先啟動幾個，再用 `await` 一起等待它們。
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # 兩個代理同時工作；在這裡等待兩者
+print(len(pros), len(cons))      # 從這裡開始它們就是普通的串列
+```
+
+- `async ask` 給你的是一個尚未到達的值。你可以把它存進變數、放進串列，或者傳給你自己的函式，這些都不會等待。
+- 在你真正使用它的那一刻（用它計算、印出它、在 `if` 中判斷它），Myna 會先等待回答。所以忘了寫 `await` 也不會得到錯誤的結果；`await` 的用途是在同一處等待多個值。
+- `await` 也會查看串列和映射的內部。在迴圈中，先把待定的值收集起來，再等待這個串列：
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- 要重複使用一個變數，不加 `let` 再指派一次即可：`pros = async ask() -> [string] /* ... */`。
+- 如果某個代理失敗，錯誤會出現在等待它的值的那一行。
+- 最多同時執行 8 個代理；下一個 `async ask` 會等到有空位為止。腳本結束時仍在執行的代理會被停止。
+- 同時修改同一個資料夾中檔案的代理可能會互相覆寫。請把 `async` 用於讀取和思考，或者用 `dir` 選項給每個代理各自的資料夾。
+
 ### 不安裝任何東西也能試用
 
 儲存庫中附有模擬代理。沒有真正的代理時，可以用它們來體驗整個流程。

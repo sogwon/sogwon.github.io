@@ -30,6 +30,8 @@
  "card2_p": "Bárhol hívható, ahol értékre van szükség. A promptblokk több sorból is állhat, a ${kifejezés} pedig értéket illeszt bele.",
  "card3_title": "[{idő: string, hely: string}]",
  "card3_p": "A strukturált eredmények, például a listák és a szótárak, változatlanul érkeznek vissza, és rögtön bejárhatók for ciklussal. Shell nem vesz részt a hívásban, ezért bármilyen promptszöveg biztonságos.",
+ "card4_title": "async ask(név) -> típus /* prompt */",
+ "card4_p": "Írd elé az async szót, és az ágens elindul, miközben a szkript halad tovább, így több ágens dolgozik egyszerre. Az await(a, b) mindet megvárja, és ha egy értéket a megérkezése előtt használsz, a program egyszerűen megvárja.",
  "types_h2": "Típusok csak akkor, ha kellenek",
  "types_p": "Többnyire úgy írható, mint egy dinamikus nyelv; futás közben csak azokat a változókat és függvényeket ellenőrzi, amelyekhez típust adott meg. Ugyanez a típusjelölés lesz az AI-ágensnek küldött séma.",
  "w_key": "kulcs",

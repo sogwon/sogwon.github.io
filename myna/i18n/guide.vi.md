@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Hỏi nhiều agent cùng lúc
+
+Một lời gọi agent có thể mất khá lâu. Nếu viết `async` trước `ask`, agent bắt đầu chạy và script của bạn chuyển sang dòng kế tiếp mà không chờ. Hãy khởi chạy vài agent, rồi chờ tất cả bằng `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # cả hai agent làm việc cùng lúc; chờ cả hai ở đây
+print(len(pros), len(cons))      # từ đây trở đi chúng là danh sách thông thường
+```
+
+- Thứ `async ask` trả cho bạn là một giá trị chưa về tới. Bạn có thể giữ nó trong biến, đặt vào danh sách, hoặc truyền cho hàm của chính bạn, và không việc nào trong số đó phải chờ.
+- Đúng lúc bạn thật sự dùng nó (tính toán với nó, in nó ra, kiểm tra nó trong `if`), Myna sẽ chờ câu trả lời trước. Vì vậy quên `await` không cho ra kết quả sai; `await` dùng để chờ nhiều giá trị ở cùng một chỗ.
+- `await` cũng xét cả bên trong danh sách và map. Với vòng lặp, hãy gom các giá trị đang chờ lại rồi await danh sách đó:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Để dùng lại một biến, chỉ cần gán lại mà không có `let`: `pros = async ask() -> [string] /* ... */`.
+- Nếu một agent thất bại, lỗi xuất hiện ở dòng mà giá trị của nó được chờ.
+- Tối đa 8 agent chạy cùng lúc; `async ask` tiếp theo sẽ chờ đến khi có chỗ trống. Những agent vẫn đang chạy khi script kết thúc sẽ bị dừng.
+- Các agent cùng lúc sửa tệp trong cùng một thư mục có thể ghi đè lên nhau. Hãy dùng `async` cho việc đọc và suy nghĩ, hoặc cho mỗi agent một thư mục riêng bằng tùy chọn `dir`.
+
 ### Dùng thử mà không cần cài gì
 
 Kho mã có sẵn các agent giả. Hãy dùng chúng để thử luồng chạy mà không cần agent thật.

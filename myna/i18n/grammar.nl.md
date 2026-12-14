@@ -15,7 +15,7 @@ Dit is de volledige grammatica van de taal Myna. Ben je nieuw, begin dan met de 
 |---|---|
 | Declareren en vrijgeven | `agent` `let` `fn` `free` |
 | Besturing | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Aanroepen | `ask` `print` |
+| Aanroepen | `ask` `async` `print` |
 | Waarden | `true` `false` `nil` |
 | Logica | `and` `or` `not` |
 | Types | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Een onbekende methodenaam, een verkeerd aantal argumenten en `xs.shift` zonder h
 | `input()`, `input(prompt text)` | Tijdens het uitvoeren één regel lezen. Altijd een string (`""` aan het einde van de invoer) |
 | `log(value, ...)` | Eén regel alleen naar het logbestand schrijven, zonder die op het scherm af te drukken |
 | `sleep(seconds)` | Zo lang pauzeren. Breuken zijn toegestaan |
+| `await(value, ...)` | Wachten op elke openstaande `async ask` tussen de waarden, ook die binnen lijsten en maps. Geeft `nil` terug |
 | `to_json(value)`, `from_json(string)` | Omzetten naar JSON, JSON lezen |
 | `gc()` | De GC meteen uitvoeren |
 | `clock()` `sqrt(x)` `floor(x)` | CPU-tijd die het programma heeft gebruikt (seconden), vierkantswortel, naar beneden afronden |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | De waarden op één regel. Niet zichtbaar op het scherm, alleen vastgelegd in het log |
 | Prompt die naar een agent gaat | `[ask] agent-name: prompt` — alleen de eerste 100 tekens, gevolgd door `…` als de tekst langer is (regeleinden worden spaties) |
 | Resultaat dat een agent teruggeeft | `[answer] agent-name: result` (volledig) |
+| `async ask` | Dezelfde twee regels met een volgnummer: `[ask #3] agent-name: prompt` bij het starten, `[answer #3] agent-name: result` wanneer erop wordt gewacht |
 
 - Elke uitvoering begint met `# script-file-name` en `(yyyy-mm-dd hh:mm:ss start)` en eindigt met `(yyyy-mm-dd hh:mm:ss end)`, met lege regels ertussen. De eindregel wordt ook geschreven als de uitvoering met een fout eindigt.
 - Het logbestand stel je bij het starten in met `--log path`. Doe je dat niet, dan is het de scriptnaam waarin `.myn` is vervangen door `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Wat binnen `/* */` staat, is geen commentaar maar de prompt. Die mag meerdere regels beslaan; lege regels aan het begin en einde en de gemeenschappelijke inspringing worden verwijderd.
 - `${expr}` in een prompt voegt de waarde op die plek in (lijsten en maps als JSON). Een letterlijke `${` schrijf je als `\$`, en een `*/` die het blok niet afsluit als `\*/`.
 - `ask` is een expressie en kan dus overal staan: in `let`, `if`, `return` of een functieargument. `agent` gebruiken waar een expressie wordt verwacht, is een compileerfout.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regel | Details |
+|---|---|
+| `async ask(...)` | Start de agent en geeft meteen een openstaande waarde terug. Na `async` mag alleen een `ask`-aanroep volgen |
+| `await(value, ...)` | Wacht op elke openstaande waarde tussen de argumenten, ook die binnen lijsten en maps |
+| Een openstaande waarde gebruiken | Rekenen, vergelijken, `print`, `if`, indexeren en ingebouwde functies en methoden wachten erop en gaan verder met het resultaat |
+| Een openstaande waarde doorgeven | Toewijzing, lijst- en mapliteralen, argumenten van je eigen functies, `return`, `push`, `pop`, `shift` wachten niet. `len(xs)` wacht alleen als `xs` zelf openstaat |
+| Fouten | Een mislukte agent of een antwoord dat niet bij `-> type` past, geeft de runtimefout op de plek waar op de waarde wordt gewacht |
+| Typeannotaties | Een openstaande waarde voldoet aan de annotatie van een variabele of parameter; het antwoord wordt bij aankomst gecontroleerd tegen de eigen `-> type` van de ask |
+| Limiet | Er draaien hoogstens 8 agents tegelijk; een volgende `async ask` wacht tot er een klaar is |
+| Ongebruikte asks | Een ask waar niets meer naar verwijst, wordt gestopt wanneer de GC hem vrijgeeft, en asks die aan het einde van het script nog draaien, worden gestopt |

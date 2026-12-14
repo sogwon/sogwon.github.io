@@ -15,7 +15,7 @@ Voici la grammaire complète du langage Myna. Si vous débutez, commencez par le
 |---|---|
 | Déclaration et libération | `agent` `let` `fn` `free` |
 | Flux | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Appels | `ask` `print` |
+| Appels | `ask` `async` `print` |
 | Valeurs | `true` `false` `nil` |
 | Logique | `and` `or` `not` |
 | Types | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Un nom de méthode inconnu, un nombre d'arguments incorrect et `xs.shift` sans p
 | `input()`, `input(prompt text)` | Lit une ligne pendant l'exécution. Toujours une chaîne (`""` en fin de saisie) |
 | `log(value, ...)` | Écrit une ligne dans le fichier journal seulement, sans l'afficher à l'écran |
 | `sleep(seconds)` | Fait une pause de cette durée. Les fractions sont permises |
+| `await(value, ...)` | Attend tous les `async ask` en attente parmi les valeurs, y compris ceux qui se trouvent dans des listes et des dictionnaires. Renvoie `nil` |
 | `to_json(value)`, `from_json(string)` | Convertit en JSON, lit du JSON |
 | `gc()` | Lance le GC tout de suite |
 | `clock()` `sqrt(x)` `floor(x)` | Temps CPU utilisé par le programme (secondes), racine carrée, arrondi à l'entier inférieur |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Les valeurs sur une ligne. Non affichées à l'écran, enregistrées dans le journal seulement |
 | Prompt envoyé à un agent | `[ask] agent-name: prompt` — seulement les 100 premiers caractères, suivis de `…` s'il est plus long (les sauts de ligne deviennent des espaces) |
 | Résultat renvoyé par un agent | `[answer] agent-name: result` (en entier) |
+| `async ask` | Les deux mêmes lignes avec un numéro d'ordre : `[ask #3] agent-name: prompt` quand il démarre, `[answer #3] agent-name: result` quand sa valeur est attendue |
 
 - Chaque exécution commence par `# script-file-name` et `(yyyy-mm-dd hh:mm:ss start)` et se termine par `(yyyy-mm-dd hh:mm:ss end)`, avec des lignes vides entre les deux. La ligne de fin est écrite même quand l'exécution se termine par une erreur.
 - Le fichier journal se définit avec `--log path` au lancement. Sinon, c'est le nom du script dans lequel `.myn` est remplacé par `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Ce qui se trouve dans `/* */` n'est pas un commentaire mais le prompt. Il peut s'étendre sur plusieurs lignes ; les lignes vides de début et de fin ainsi que l'indentation commune sont supprimées.
 - `${expr}` dans un prompt insère la valeur à cet endroit (les listes et les dictionnaires en JSON). Écrivez un `${` littéral sous la forme `\$`, et un `*/` qui ne ferme pas le bloc sous la forme `\*/`.
 - `ask` est une expression, il peut donc s'utiliser partout : dans `let`, `if`, `return` ou un argument de fonction. Utiliser `agent` là où une expression est attendue est une erreur de compilation.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Règle | Détails |
+|---|---|
+| `async ask(...)` | Démarre l'agent et renvoie tout de suite une valeur en attente. `async` ne peut être suivi que d'un appel `ask` |
+| `await(value, ...)` | Attend toutes les valeurs en attente parmi les arguments, y compris celles qui se trouvent dans des listes et des dictionnaires |
+| Utiliser une valeur en attente | L'arithmétique, la comparaison, `print`, `if`, l'indexation ainsi que les fonctions intégrées et les méthodes l'attendent et continuent avec le résultat |
+| Déplacer une valeur en attente | L'affectation, les littéraux de liste et de dictionnaire, les arguments de vos propres fonctions, `return`, `push`, `pop`, `shift` n'attendent pas. `len(xs)` n'attend que si `xs` lui-même est en attente |
+| Erreurs | Un agent qui échoue ou une réponse qui ne correspond pas à `-> type` déclenche l'erreur d'exécution à l'endroit où la valeur est attendue |
+| Annotations de type | Une valeur en attente passe une annotation de variable ou de paramètre ; la réponse est vérifiée par rapport au `-> type` du ask lui-même quand elle arrive |
+| Limite | Au plus 8 agents s'exécutent à la fois ; un `async ask` supplémentaire attend que l'un d'eux se termine |
+| Ask inutilisés | Un ask auquel plus rien ne fait référence est arrêté quand le GC le libère, et les ask encore en cours d'exécution à la fin du script sont arrêtés |

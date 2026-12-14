@@ -15,7 +15,7 @@
 |---|---|
 | Khai báo và giải phóng | `agent` `let` `fn` `free` |
 | Luồng điều khiển | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Lời gọi | `ask` `print` |
+| Lời gọi | `ask` `async` `print` |
 | Giá trị | `true` `false` `nil` |
 | Phép logic | `and` `or` `not` |
 | Kiểu | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Tên phương thức không tồn tại, sai số lượng đối số, và `xs.
 | `input()`, `input(prompt text)` | Đọc một dòng trong lúc chạy. Luôn là chuỗi (`""` khi hết dữ liệu nhập) |
 | `log(value, ...)` | Ghi một dòng chỉ vào tệp log, không in ra màn hình |
 | `sleep(seconds)` | Tạm dừng trong khoảng thời gian đó. Cho phép số thập phân |
+| `await(value, ...)` | Chờ mọi `async ask` chưa xong trong các giá trị, kể cả những cái nằm trong danh sách và map. Trả về `nil` |
 | `to_json(value)`, `from_json(string)` | Chuyển sang JSON, đọc JSON |
 | `gc()` | Chạy GC ngay |
 | `clock()` `sqrt(x)` `floor(x)` | Thời gian CPU chương trình đã dùng (giây), căn bậc hai, làm tròn xuống |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Các giá trị trên một dòng. Không hiện trên màn hình, chỉ ghi vào log |
 | Prompt gửi cho agent | `[ask] agent-name: prompt` — chỉ 100 ký tự đầu, theo sau là `…` nếu dài hơn (ký tự xuống dòng thành dấu cách) |
 | Kết quả agent trả về | `[answer] agent-name: result` (đầy đủ) |
+| `async ask` | Vẫn hai dòng đó kèm số thứ tự: `[ask #3] agent-name: prompt` khi bắt đầu, `[answer #3] agent-name: result` khi nó được chờ |
 
 - Mỗi lần chạy bắt đầu bằng `# script-file-name` và `(yyyy-mm-dd hh:mm:ss start)`, kết thúc bằng `(yyyy-mm-dd hh:mm:ss end)`, ở giữa có các dòng trống. Dòng end vẫn được ghi ngay cả khi lần chạy kết thúc do lỗi.
 - Bạn chỉ định tệp log bằng `--log path` khi khởi chạy. Nếu không, tệp log là tên script với `.myn` đổi thành `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Phần nằm trong `/* */` không phải chú thích mà là prompt. Nó có thể kéo dài nhiều dòng; các dòng trống ở đầu và cuối cùng phần thụt lề chung sẽ bị loại bỏ.
 - `${expr}` trong prompt chèn giá trị vào vị trí đó (danh sách và map dưới dạng JSON). Viết `${` nguyên văn là `\$`, và `*/` không đóng khối là `\*/`.
 - `ask` là một biểu thức nên dùng được ở bất cứ đâu: trong `let`, `if`, `return` hoặc đối số của hàm. Dùng `agent` ở chỗ cần một biểu thức là lỗi biên dịch.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Quy tắc | Chi tiết |
+|---|---|
+| `async ask(...)` | Khởi chạy agent và trả về ngay một giá trị đang chờ. Sau `async` chỉ có thể là một lời gọi `ask` |
+| `await(value, ...)` | Chờ mọi giá trị đang chờ trong các đối số, kể cả những giá trị nằm trong danh sách và map |
+| Dùng giá trị đang chờ | Phép số học, so sánh, `print`, `if`, truy cập theo chỉ số, cùng các hàm dựng sẵn và phương thức sẽ chờ nó rồi tiếp tục với kết quả |
+| Di chuyển giá trị đang chờ | Phép gán, literal danh sách và map, đối số của hàm do bạn viết, `return`, `push`, `pop`, `shift` không chờ. `len(xs)` chỉ chờ khi chính `xs` là giá trị đang chờ |
+| Lỗi | Agent thất bại hoặc câu trả lời không khớp `-> type` gây lỗi khi chạy tại chỗ giá trị được chờ |
+| Chú thích kiểu | Giá trị đang chờ đi qua được chú thích kiểu của biến hoặc tham số; câu trả lời được kiểm tra theo `-> type` của chính ask khi nó về tới |
+| Giới hạn | Tối đa 8 agent chạy cùng lúc; `async ask` tiếp theo sẽ chờ một agent kết thúc |
+| Ask không dùng đến | Một ask không còn gì tham chiếu tới sẽ bị dừng khi GC giải phóng nó, và các ask vẫn đang chạy lúc script kết thúc sẽ bị dừng |

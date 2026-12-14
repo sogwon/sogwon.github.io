@@ -15,7 +15,7 @@ Det här är den fullständiga grammatiken för språket Myna. Är du ny, börja
 |---|---|
 | Deklarera och frigöra | `agent` `let` `fn` `free` |
 | Flöde | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Anrop | `ask` `print` |
+| Anrop | `ask` `async` `print` |
 | Värden | `true` `false` `nil` |
 | Logik | `and` `or` `not` |
 | Typer | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Ett okänt metodnamn, fel antal argument och `xs.shift` utan parenteser är komp
 | `input()`, `input(prompt text)` | Läs en rad under körning. Alltid en sträng (`""` vid slutet av inmatningen) |
 | `log(value, ...)` | Skriv en rad enbart till loggfilen, utan att skriva ut den på skärmen |
 | `sleep(seconds)` | Pausa så länge. Decimaler är tillåtna |
+| `await(value, ...)` | Vänta på varje väntande `async ask` bland värdena, även de som ligger i listor och map:ar. Returnerar `nil` |
 | `to_json(value)`, `from_json(string)` | Konvertera till JSON, läs JSON |
 | `gc()` | Kör GC direkt |
 | `clock()` `sqrt(x)` `floor(x)` | CPU-tid som programmet har använt (sekunder), kvadratrot, avrundning nedåt |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Värdena på en rad. Visas inte på skärmen, sparas bara i loggen |
 | Prompt som skickas till en agent | `[ask] agent-name: prompt` — bara de första 100 tecknen, följt av `…` om den är längre (radbrytningar blir mellanslag) |
 | Resultat som en agent returnerar | `[answer] agent-name: result` (i sin helhet) |
+| `async ask` | Samma två rader med ett löpnummer: `[ask #3] agent-name: prompt` när den startar, `[answer #3] agent-name: result` när den väntas in |
 
 - Varje körning börjar med `# script-file-name` och `(yyyy-mm-dd hh:mm:ss start)` och slutar med `(yyyy-mm-dd hh:mm:ss end)`, med tomma rader emellan. Slutraden skrivs även när körningen slutar med ett fel.
 - Du anger loggfilen med `--log path` vid start. Gör du inte det blir den skriptnamnet med `.myn` utbytt mot `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - Det som står inom `/* */` är inte en kommentar utan prompten. Den kan sträcka sig över flera rader; tomma rader i början och slutet och den gemensamma indenteringen tas bort.
 - `${expr}` i en prompt sätter in värdet på den platsen (listor och map:ar som JSON). Skriv ett bokstavligt `${` som `\$`, och ett `*/` som inte avslutar blocket som `\*/`.
 - `ask` är ett uttryck och kan därför användas överallt: i `let`, `if`, `return` eller ett funktionsargument. Att använda `agent` där ett uttryck väntas är ett kompileringsfel.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Regel | Detaljer |
+|---|---|
+| `async ask(...)` | Startar agenten och returnerar direkt ett väntande värde. Efter `async` får bara ett `ask`-anrop följa |
+| `await(value, ...)` | Väntar på varje väntande värde bland argumenten, även de som ligger i listor och map:ar |
+| Använda ett väntande värde | Aritmetik, jämförelser, `print`, `if`, indexering samt inbyggda funktioner och metoder väntar in det och fortsätter med resultatet |
+| Flytta ett väntande värde | Tilldelning, list- och map-literaler, argument till egna funktioner, `return`, `push`, `pop`, `shift` väntar inte. `len(xs)` väntar bara om `xs` självt är väntande |
+| Fel | En agent som misslyckas eller ett svar som inte stämmer med `-> type` ger körtidsfelet där värdet väntas in |
+| Typannoteringar | Ett väntande värde godkänns av en annotering på en variabel eller parameter; svaret kontrolleras mot anropets egen `-> type` när det kommer |
+| Gräns | Högst 8 agenter körs samtidigt; ytterligare ett `async ask` väntar tills en blir klar |
+| Oanvända ask | Ett ask som inget längre refererar till stoppas när GC frigör det, och ask som fortfarande körs när skriptet tar slut stoppas |

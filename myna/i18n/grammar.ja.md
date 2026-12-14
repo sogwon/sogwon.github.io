@@ -15,7 +15,7 @@ Myna 言語の文法の全体です。初めての方は[ガイド](guide.md)か
 |---|---|
 | 宣言と解放 | `agent` `let` `fn` `free` |
 | 制御 | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| 呼び出し | `ask` `print` |
+| 呼び出し | `ask` `async` `print` |
 | 値 | `true` `false` `nil` |
 | 論理 | `and` `or` `not` |
 | 型 | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ print(add(1, 2))
 | `input()`、`input(prompt text)` | 実行中に 1 行読み込む。常に文字列（入力の終わりでは `""`） |
 | `log(value, ...)` | 画面には出力せず、ログファイルにだけ 1 行書き込む |
 | `sleep(seconds)` | その時間だけ停止する。小数も指定できる |
+| `await(value, ...)` | 値の中にある保留中の `async ask` をすべて待つ（リストやマップの中にあるものも含む）。`nil` を返す |
 | `to_json(value)`、`from_json(string)` | JSON に変換する、JSON を読み込む |
 | `gc()` | GC をすぐに実行する |
 | `clock()` `sqrt(x)` `floor(x)` | プログラムが使った CPU 時間（秒）、平方根、切り捨て |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | 値を 1 行に。画面には表示されず、ログにだけ記録される |
 | エージェントに送ったプロンプト | `[ask] agent-name: prompt` — 先頭の 100 文字だけ。それより長い場合は `…` が続く（改行は空白になる） |
 | エージェントが返した結果 | `[answer] agent-name: result`（全文） |
+| `async ask` | 同じ 2 行に通し番号が付く: 開始時に `[ask #3] agent-name: prompt`、待ったときに `[answer #3] agent-name: result` |
 
 - 各実行は `# script-file-name` と `(yyyy-mm-dd hh:mm:ss start)` で始まり、`(yyyy-mm-dd hh:mm:ss end)` で終わり、その間に空行が入ります。終了行は、実行がエラーで終わった場合にも書き込まれます。
 - ログファイルは起動時に `--log path` で指定します。指定しない場合は、スクリプト名の `.myn` を `.log` に置き換えたものになります（`a.myn` → `a.log`）。
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - `/* */` の中身はコメントではなくプロンプトです。複数行にわたって書け、前後の空行と共通のインデントは取り除かれます。
 - プロンプト中の `${expr}` は、その位置に値を挿入します（リストとマップは JSON として）。リテラルの `${` は `\$`、ブロックを閉じない `*/` は `\*/` と書きます。
 - `ask` は式なので、`let`、`if`、`return`、関数の引数など、どこでも使えます。式が必要な場所で `agent` を使うとコンパイルエラーです。
+
+### 非同期
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| 規則 | 詳細 |
+|---|---|
+| `async ask(...)` | エージェントを開始し、保留中の値をすぐに返す。`async` の後に書けるのは `ask` の呼び出しだけ |
+| `await(value, ...)` | 引数の中にある保留中の値をすべて待つ（リストやマップの中にあるものも含む） |
+| 保留中の値を使う | 算術、比較、`print`、`if`、角括弧によるアクセス、組み込み関数とメソッドは、その値を待ってから結果を使って続行する |
+| 保留中の値を移す | 代入、リストとマップのリテラル、自分で書いた関数の引数、`return`、`push`、`pop`、`shift` は待たない。`len(xs)` は `xs` 自体が保留中の場合にだけ待つ |
+| エラー | エージェントが失敗した場合や、答えが `-> type` に合わない場合は、その値を待った場所で実行時エラーになる |
+| 型注釈 | 保留中の値は変数やパラメータの型注釈を通過する。答えは、届いたときにその ask 自身の `-> type` と照合される |
+| 上限 | 同時に実行されるエージェントは最大 8 個。それ以上の `async ask` は、1 つが終わるまで待つ |
+| 使われない ask | どこからも参照されなくなった ask は GC が解放するときに停止され、スクリプトの終了時にまだ実行中の ask も停止される |

@@ -30,6 +30,8 @@
  "card2_p": "Call it anywhere a value is needed. A prompt block can span several lines, and ${expression} puts a value into it.",
  "card3_title": "[{time: string, place: string}]",
  "card3_p": "Structured results such as lists and maps come back as they are, ready for a for loop. No shell is involved, so any prompt text is safe.",
+ "card4_title": "async ask(name) -> type /* prompt */",
+ "card4_p": "Put async in front and the agent starts while your script moves on, so several agents work at the same time. await(a, b) waits for all of them, and using a value before it has arrived simply waits for it.",
  "types_h2": "Types only when you want them",
  "types_p": "Write it like a dynamic language most of the time; only the variables and functions you annotate are checked at run time. The same type notation becomes the schema sent to the AI agent.",
  "w_key": "key",

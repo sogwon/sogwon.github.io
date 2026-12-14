@@ -30,6 +30,8 @@
  "card2_p": "Gọi ở bất cứ chỗ nào cần một giá trị. Khối prompt có thể viết trên nhiều dòng, và ${biểu_thức} chèn giá trị vào đó.",
  "card3_title": "[{giờ: string, nơi: string}]",
  "card3_p": "Kết quả có cấu trúc như danh sách và map cũng được trả về nguyên dạng, sẵn sàng để duyệt bằng vòng lặp for. Không đi qua shell nên nội dung prompt nào cũng an toàn.",
+ "card4_title": "async ask(tên) -> kiểu /* prompt */",
+ "card4_p": "Đặt async ở phía trước thì agent bắt đầu chạy trong khi script của bạn đi tiếp, nên nhiều agent làm việc cùng lúc. await(a, b) chờ tất cả, còn dùng một giá trị trước khi nó về tới thì chỉ đơn giản là chờ nó.",
  "types_h2": "Chỉ dùng kiểu khi bạn muốn",
  "types_p": "Bình thường cứ viết như một ngôn ngữ động; chỉ những biến và hàm có ghi kiểu mới được kiểm tra khi chạy. Chính cách ghi kiểu đó cũng là schema gửi cho agent AI.",
  "w_key": "khóa",

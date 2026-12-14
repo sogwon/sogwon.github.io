@@ -30,6 +30,8 @@
  "card2_p": "Panggil di mana pun sebuah nilai dibutuhkan. Blok prompt boleh terdiri dari beberapa baris, dan ${ekspresi} menyisipkan nilai ke dalamnya.",
  "card3_title": "[{waktu: string, tempat: string}]",
  "card3_p": "Hasil terstruktur seperti list dan map diterima apa adanya dan siap diproses dengan perulangan for. Tidak ada shell yang terlibat, jadi teks prompt apa pun aman.",
+ "card4_title": "async ask(nama) -> tipe /* prompt */",
+ "card4_p": "Taruh async di depan, maka agen mulai bekerja sementara skrip Anda terus berjalan, sehingga beberapa agen bekerja bersamaan. await(a, b) menunggu semuanya, dan memakai nilai sebelum tiba cukup membuatnya ditunggu.",
  "types_h2": "Tipe hanya saat Anda mau",
  "types_p": "Biasanya tulis saja seperti bahasa dinamis; hanya variabel dan fungsi yang diberi tipe yang diperiksa saat program berjalan. Notasi tipe yang sama menjadi skema yang dikirim ke agen AI.",
  "w_key": "kunci",

@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Preguntar a varios agentes a la vez
+
+Una llamada a un agente puede tardar un rato. Si escribes `async` delante de `ask`, el agente arranca y tu script pasa a la línea siguiente sin esperar. Inicia varios y luego espéralos a todos con `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # los dos agentes trabajan a la vez; aquí se espera a ambos
+print(len(pros), len(cons))      # a partir de aquí son listas normales
+```
+
+- Lo que te da `async ask` es un valor que todavía no ha llegado. Puedes guardarlo en una variable, ponerlo en una lista o pasarlo a una función tuya, y nada de eso espera.
+- En el momento en que lo usas de verdad (calculas con él, lo imprimes, lo compruebas en un `if`), Myna espera primero la respuesta. Así que olvidar `await` no da un resultado incorrecto; `await` sirve para esperar a varios en un solo lugar.
+- `await` también mira dentro de listas y mapas. En un bucle, reúne los valores pendientes y espera a la lista:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Para reutilizar una variable, basta con asignar de nuevo sin `let`: `pros = async ask() -> [string] /* ... */`.
+- Si un agente falla, el error aparece en la línea donde se espera su valor.
+- Como máximo se ejecutan 8 agentes a la vez; el siguiente `async ask` espera a que haya un sitio libre. Los agentes que sigan en ejecución cuando termina el script se detienen.
+- Los agentes que modifican archivos de la misma carpeta al mismo tiempo pueden sobrescribirse entre sí. Usa `async` para leer y pensar, o dale a cada agente su propia carpeta con la opción `dir`.
+
 ### Probarlo sin instalar nada
 
 El repositorio incluye agentes simulados. Úsalos para probar el flujo sin un agente real.

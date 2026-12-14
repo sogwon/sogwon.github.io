@@ -30,6 +30,8 @@
  "card2_p": "Chame em qualquer lugar onde um valor seja necessário. Um bloco de prompt pode ocupar várias linhas, e ${expressão} insere um valor nele.",
  "card3_title": "[{hora: string, lugar: string}]",
  "card3_p": "Resultados estruturados, como listas e mapas, chegam como estão, prontos para um laço for. Nenhum shell é envolvido, então qualquer texto de prompt é seguro.",
+ "card4_title": "async ask(nome) -> tipo /* prompt */",
+ "card4_p": "Coloque async na frente e o agente começa enquanto o seu script segue adiante, então vários agentes trabalham ao mesmo tempo. await(a, b) espera por todos, e usar um valor antes de ele chegar simplesmente espera por ele.",
  "types_h2": "Tipos só quando você quiser",
  "types_p": "Escreva quase sempre como em uma linguagem dinâmica; só as variáveis e funções que você anota são verificadas em tempo de execução. A mesma notação de tipos serve de esquema para o agente de IA.",
  "w_key": "chave",

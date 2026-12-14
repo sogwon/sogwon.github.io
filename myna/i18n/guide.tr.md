@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Birkaç ajana aynı anda sormak
+
+Tek bir ajan çağrısı uzun sürebilir. `async` sözcüğünü `ask` önüne yazarsanız ajan başlar ve betiğiniz beklemeden sonraki satıra geçer. Birkaç tane başlatın, sonra hepsini `await` ile bekleyin.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # iki ajan aynı anda çalışır; burada ikisini de bekle
+print(len(pros), len(cons))      # buradan sonra sıradan listelerdir
+```
+
+- `async ask` size henüz gelmemiş bir değer verir. Onu bir değişkende tutabilir, bir listeye koyabilir veya kendi fonksiyonunuza geçirebilirsiniz; bunların hiçbiri beklemez.
+- Değeri gerçekten kullandığınız anda (onunla hesap yapmak, yazdırmak, bir `if` içinde sınamak) Myna önce yanıtı bekler. Bu yüzden `await` yazmayı unutmak yanlış sonuç vermez; `await`, birkaç değeri tek bir yerde beklemek içindir.
+- `await` listelerin ve eşlemlerin içine de bakar. Döngüde, beklemedeki değerleri bir listede toplayın ve listeyi bekleyin:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Bir değişkeni yeniden kullanmak için `let` olmadan yeniden atamanız yeterlidir: `pros = async ask() -> [string] /* ... */`.
+- Bir ajan başarısız olursa hata, değerinin beklendiği satırda ortaya çıkar.
+- Aynı anda en çok 8 ajan çalışır; sonraki `async ask` boş bir yer açılmasını bekler. Betik bittiğinde hâlâ çalışan ajanlar durdurulur.
+- Aynı klasördeki dosyaları aynı anda değiştiren ajanlar birbirinin yazdıklarının üzerine yazabilir. `async` özelliğini okuma ve düşünme işleri için kullanın ya da `dir` seçeneğiyle her ajana kendi klasörünü verin.
+
 ### Hiçbir şey kurmadan denemek
 
 Depoda sahte ajanlar bulunur. Gerçek bir ajan olmadan akışı denemek için bunları kullanın.

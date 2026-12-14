@@ -30,6 +30,8 @@
  "card2_p": "Îl apelezi oriunde este nevoie de o valoare. Un bloc de prompt se poate întinde pe mai multe linii, iar ${expresie} inserează o valoare în el.",
  "card3_title": "[{oră: string, loc: string}]",
  "card3_p": "Rezultatele structurate, precum listele și dicționarele, se întorc așa cum sunt, gata pentru o buclă for. Nu se folosește niciun shell, așa că orice text de prompt este sigur.",
+ "card4_title": "async ask(nume) -> tip /* prompt */",
+ "card4_p": "Pune async în față și agentul pornește în timp ce scriptul merge mai departe, astfel încât mai mulți agenți lucrează în același timp. await(a, b) îi așteaptă pe toți, iar folosirea unei valori înainte să fi sosit pur și simplu o așteaptă.",
  "types_h2": "Tipuri doar când le vrei",
  "types_p": "De obicei scrii ca într-un limbaj dinamic; la rulare se verifică doar variabilele și funcțiile pe care le adnotezi. Aceeași notație de tip devine schema trimisă agentului AI.",
  "w_key": "cheie",

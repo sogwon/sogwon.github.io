@@ -15,7 +15,7 @@ To pełna gramatyka języka Myna. Jeśli dopiero zaczynasz, zacznij od [przewodn
 |---|---|
 | Deklarowanie i zwalnianie | `agent` `let` `fn` `free` |
 | Sterowanie | `if` `else` `while` `for` `in` `break` `continue` `return` |
-| Wywołania | `ask` `print` |
+| Wywołania | `ask` `async` `print` |
 | Wartości | `true` `false` `nil` |
 | Logika | `and` `or` `not` |
 | Typy | `int` `number` `string` `bool` `any` `list` `map` |
@@ -183,6 +183,7 @@ Nieznana nazwa metody, błędna liczba argumentów i `xs.shift` bez nawiasów s�
 | `input()`, `input(prompt text)` | Wczytuje jeden wiersz w trakcie wykonania. Zawsze ciąg znaków (`""` na końcu wejścia) |
 | `log(value, ...)` | Zapisuje jeden wiersz tylko do pliku logu, bez wypisywania go na ekranie |
 | `sleep(seconds)` | Wstrzymuje działanie na podany czas. Ułamki są dozwolone |
+| `await(value, ...)` | Czeka na każde oczekujące `async ask` wśród wartości, także te wewnątrz list i map. Zwraca `nil` |
 | `to_json(value)`, `from_json(string)` | Konwertuje na JSON, odczytuje JSON |
 | `gc()` | Uruchamia GC od razu |
 | `clock()` `sqrt(x)` `floor(x)` | Czas CPU zużyty przez program (w sekundach), pierwiastek kwadratowy, zaokrąglenie w dół |
@@ -215,6 +216,7 @@ Runtime error: ...
 | `log(value, ...)` | Wartości w jednym wierszu. Niewidoczne na ekranie, zapisywane tylko w logu |
 | Prompt wysłany do agenta | `[ask] agent-name: prompt` — tylko pierwsze 100 znaków, a po nich `…`, jeśli jest dłuższy (znaki nowego wiersza stają się spacjami) |
 | Wynik zwrócony przez agenta | `[answer] agent-name: result` (w całości) |
+| `async ask` | Te same dwa wiersze z numerem porządkowym: `[ask #3] agent-name: prompt` przy starcie, `[answer #3] agent-name: result`, gdy czeka się na wynik |
 
 - Każde uruchomienie zaczyna się od `# script-file-name` i `(yyyy-mm-dd hh:mm:ss start)`, a kończy na `(yyyy-mm-dd hh:mm:ss end)`, z pustymi wierszami pomiędzy. Wiersz końcowy jest zapisywany także wtedy, gdy uruchomienie kończy się błędem.
 - Plik logu ustawia się przy uruchomieniu opcją `--log path`. Bez niej jest to nazwa skryptu, w której `.myn` zastąpiono przez `.log` (`a.myn` → `a.log`).
@@ -249,3 +251,22 @@ let answer = ask() /* Ask the default agent and receive a string */
 - To, co znajduje się wewnątrz `/* */`, nie jest komentarzem, lecz promptem. Może zajmować wiele wierszy; puste wiersze na początku i na końcu oraz wspólne wcięcie są usuwane.
 - `${expr}` wewnątrz promptu wstawia w tym miejscu wartość (listy i mapy jako JSON). Dosłowne `${` zapisz jako `\$`, a `*/`, które nie zamyka bloku, jako `\*/`.
 - `ask` jest wyrażeniem, więc można go użyć wszędzie: w `let`, `if`, `return` albo w argumencie funkcji. Użycie `agent` tam, gdzie oczekiwane jest wyrażenie, jest błędem kompilacji.
+
+### Async
+
+```myna
+let a = async ask(reviewer) -> [string] /* Review file A */
+let b = async ask(coder) -> int /* Count the tests */
+await(a, b)
+```
+
+| Reguła | Szczegóły |
+|---|---|
+| `async ask(...)` | Uruchamia agenta i od razu zwraca oczekującą wartość. Po `async` może wystąpić tylko wywołanie `ask` |
+| `await(value, ...)` | Czeka na każdą oczekującą wartość wśród argumentów, także te wewnątrz list i map |
+| Użycie oczekującej wartości | Arytmetyka, porównania, `print`, `if`, indeksowanie oraz funkcje wbudowane i metody czekają na nią i działają dalej z wynikiem |
+| Przenoszenie oczekującej wartości | Przypisanie, literały list i map, argumenty własnych funkcji, `return`, `push`, `pop`, `shift` nie czekają. `len(xs)` czeka tylko wtedy, gdy samo `xs` jest oczekujące |
+| Błędy | Agent, który zawiódł, albo odpowiedź niezgodna z `-> type` powoduje błąd wykonania w miejscu, w którym czeka się na wartość |
+| Adnotacje typów | Oczekująca wartość spełnia adnotację zmiennej lub parametru; odpowiedź jest sprawdzana względem własnego `-> type` danego ask, gdy nadejdzie |
+| Limit | Jednocześnie działa najwyżej 8 agentów; kolejne `async ask` czeka, aż któryś skończy |
+| Nieużywane ask | Wywołanie ask, do którego nic już się nie odwołuje, jest zatrzymywane, gdy GC je zwalnia, a wywołania ask wciąż działające na końcu skryptu są zatrzymywane |

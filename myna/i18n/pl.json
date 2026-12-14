@@ -30,6 +30,8 @@
  "card2_p": "Wywołuj wszędzie tam, gdzie potrzebna jest wartość. Blok promptu może zajmować kilka wierszy, a ${wyrażenie} wstawia do niego wartość.",
  "card3_title": "[{czas: string, miejsce: string}]",
  "card3_p": "Wyniki strukturalne, takie jak listy i mapy, wracają w niezmienionej postaci, gotowe do pętli for. Powłoka nie bierze w tym udziału, więc każdy tekst promptu jest bezpieczny.",
+ "card4_title": "async ask(nazwa) -> typ /* prompt */",
+ "card4_p": "Dopisz na początku async, a agent wystartuje, podczas gdy skrypt pójdzie dalej, więc kilku agentów pracuje jednocześnie. await(a, b) czeka na wszystkich, a użycie wartości, zanim dotrze, po prostu na nią zaczeka.",
  "types_h2": "Typy tylko wtedy, gdy ich chcesz",
  "types_p": "Na co dzień pisz jak w języku dynamicznym; w czasie wykonania sprawdzane są tylko te zmienne i funkcje, którym nadano typ. Ten sam zapis typu staje się schematem wysyłanym do agenta AI.",
  "w_key": "klucz",

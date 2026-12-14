@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Több ágens megkérdezése egyszerre
+
+Egy ágenshívás eltarthat egy ideig. Ha az `async` szót írod az `ask` elé, az ágens elindul, a szkript pedig várakozás nélkül a következő sorra lép. Indíts el többet, majd az `await` hívással várd meg mindet.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # a két ágens egyszerre dolgozik; itt várjuk meg mindkettőt
+print(len(pros), len(cons))      # innentől közönséges listák
+```
+
+- Az `async ask` olyan értéket ad, amely még nem érkezett meg. Eltárolhatod változóban, beteheted listába, átadhatod saját függvénynek, és ezek egyike sem várakozik.
+- Abban a pillanatban, amikor ténylegesen használod (számolsz vele, kiírod, `if` feltételben vizsgálod), a Myna előbb megvárja a választ. Ha tehát elfelejted az `await` hívást, attól még nem lesz hibás az eredmény; az `await` arra való, hogy egy helyen várj meg több értéket.
+- Az `await` a listák és a leképezések belsejébe is benéz. Ciklusban gyűjtsd össze a függőben lévő értékeket, és a listát várd meg:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Ha újra fel akarsz használni egy változót, egyszerűen adj neki új értéket `let` nélkül: `pros = async ask() -> [string] /* ... */`.
+- Ha egy ágens hibával leáll, a hiba abban a sorban jelenik meg, ahol a program az értékére vár.
+- Egyszerre legfeljebb 8 ágens fut; a következő `async ask` szabad helyre vár. A szkript végén még futó ágenseket a Myna leállítja.
+- Az ugyanabban a mappában egyszerre fájlokat módosító ágensek felülírhatják egymás munkáját. Az `async` szót olvasásra és gondolkodásra használd, vagy adj minden ágensnek saját mappát a `dir` beállítással.
+
 ### Kipróbálás telepítés nélkül
 
 A tároló utánzat (mock) ágenseket is tartalmaz. Velük valódi ágens nélkül is kipróbálhatod a folyamatot.

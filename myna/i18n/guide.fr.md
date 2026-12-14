@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Interroger plusieurs agents à la fois
+
+Un appel à un agent peut prendre un moment. Si vous écrivez `async` devant `ask`, l'agent démarre et votre script passe à la ligne suivante sans attendre. Lancez-en plusieurs, puis attendez-les tous avec `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # les deux agents travaillent en même temps ; on attend ici les deux
+print(len(pros), len(cons))      # à partir d'ici, ce sont des listes ordinaires
+```
+
+- Ce que `async ask` vous donne est une valeur qui n'est pas encore arrivée. Vous pouvez la garder dans une variable, la mettre dans une liste ou la passer à votre propre fonction, et rien de tout cela n'attend.
+- Au moment où vous l'utilisez réellement (un calcul, un affichage, un test dans un `if`), Myna attend d'abord la réponse. Oublier `await` ne donne donc pas un résultat faux ; `await` sert à en attendre plusieurs au même endroit.
+- `await` regarde aussi à l'intérieur des listes et des dictionnaires. Dans une boucle, rassemblez les valeurs en attente et attendez la liste :
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Pour réutiliser une variable, il suffit d'affecter de nouveau sans `let` : `pros = async ask() -> [string] /* ... */`.
+- Si un agent échoue, l'erreur apparaît à la ligne où sa valeur est attendue.
+- Au plus 8 agents s'exécutent en même temps ; le `async ask` suivant attend qu'une place se libère. Les agents encore en cours d'exécution quand le script se termine sont arrêtés.
+- Des agents qui modifient des fichiers dans le même dossier en même temps peuvent écraser le travail les uns des autres. Utilisez `async` pour lire et réfléchir, ou donnez à chaque agent son propre dossier avec l'option `dir`.
+
 ### Essayer sans rien installer
 
 Le dépôt contient des agents factices. Servez-vous-en pour essayer le déroulement sans agent réel.

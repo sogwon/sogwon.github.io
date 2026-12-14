@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Fråga flera agenter samtidigt
+
+Ett agentanrop kan ta en stund. Om du skriver `async` framför `ask` startar agenten och ditt skript går vidare till nästa rad utan att vänta. Starta flera och vänta sedan på alla med `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # båda agenterna arbetar samtidigt; vänta här på båda
+print(len(pros), len(cons))      # härifrån är de vanliga listor
+```
+
+- Det `async ask` ger dig är ett värde som inte har kommit fram än. Du kan spara det i en variabel, lägga det i en lista eller skicka det till en egen funktion, och inget av det väntar.
+- I samma stund som du faktiskt använder det (räknar med det, skriver ut det, testar det i en `if`) väntar Myna först på svaret. Att glömma `await` ger alltså inte ett felaktigt resultat; `await` är till för att vänta på flera på ett och samma ställe.
+- `await` tittar också inuti listor och map:ar. I en loop samlar du de väntande värdena och väntar sedan på listan:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Vill du återanvända en variabel tilldelar du bara igen utan `let`: `pros = async ask() -> [string] /* ... */`.
+- Om en agent misslyckas visas felet på den rad där dess värde väntas in.
+- Högst 8 agenter körs samtidigt; nästa `async ask` väntar på en ledig plats. Agenter som fortfarande körs när skriptet tar slut stoppas.
+- Agenter som ändrar filer i samma mapp samtidigt kan skriva över varandras ändringar. Använd `async` för att läsa och tänka, eller ge varje agent en egen mapp med alternativet `dir`.
+
 ### Prova utan att installera något
 
 I repot finns mock-agenter. Använd dem för att prova flödet utan en riktig agent.

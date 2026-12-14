@@ -301,6 +301,37 @@ fn summarize(text: string) -> [string] {
 }
 ```
 
+### Interrogare più agenti contemporaneamente
+
+Una chiamata a un agente può richiedere un po' di tempo. Se scrivi `async` davanti ad `ask`, l'agente parte e il tuo script passa alla riga successiva senza aspettare. Avviane diversi, poi aspettali tutti con `await`.
+
+```myna
+agent claude
+
+let pros = async ask() -> [string] /* Three advantages of remote work */
+let cons = async ask() -> [string] /* Three disadvantages of remote work */
+await(pros, cons)                # i due agenti lavorano contemporaneamente; qui si aspettano entrambi
+print(len(pros), len(cons))      # da qui in poi sono normali liste
+```
+
+- Quello che `async ask` ti dà è un valore che non è ancora arrivato. Puoi tenerlo in una variabile, metterlo in una lista o passarlo a una tua funzione, e niente di tutto questo aspetta.
+- Nel momento in cui lo usi davvero (ci fai un calcolo, lo stampi, lo verifichi in un `if`), Myna aspetta prima la risposta. Quindi dimenticare `await` non dà un risultato sbagliato; `await` serve ad aspettarne diversi in un unico punto.
+- `await` guarda anche dentro liste e mappe. In un ciclo, raccogli i valori in sospeso e aspetta la lista:
+
+```myna
+let summaries = []
+for topic in ["lists", "maps", "strings"] {
+  summaries.push(async ask() /* Explain ${topic} in one sentence */)
+}
+await(summaries)
+for s in summaries { print(s) }
+```
+
+- Per riutilizzare una variabile, basta assegnare di nuovo senza `let`: `pros = async ask() -> [string] /* ... */`.
+- Se un agente fallisce, l'errore compare alla riga in cui si aspetta il suo valore.
+- Al massimo 8 agenti sono in esecuzione contemporaneamente; il successivo `async ask` aspetta che si liberi un posto. Gli agenti ancora in esecuzione quando lo script finisce vengono fermati.
+- Gli agenti che modificano file nella stessa cartella nello stesso momento possono sovrascriversi a vicenda. Usa `async` per leggere e ragionare, oppure dai a ogni agente la propria cartella con l'opzione `dir`.
+
 ### Provarlo senza installare nulla
 
 Il repository include degli agenti fittizi. Usali per provare il flusso senza un agente reale.

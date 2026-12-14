@@ -30,6 +30,8 @@
  "card2_p": "Der Aufruf kann überall stehen, wo ein Wert gebraucht wird. Ein Prompt-Block darf über mehrere Zeilen gehen, und ${Ausdruck} setzt einen Wert ein.",
  "card3_title": "[{Zeit: string, Ort: string}]",
  "card3_p": "Strukturierte Ergebnisse wie Listen und Maps kommen unverändert an und lassen sich direkt in einer for-Schleife verarbeiten. Es ist keine Shell beteiligt, daher ist jeder Prompt-Text sicher.",
+ "card4_title": "async ask(Name) -> Typ /* Prompt */",
+ "card4_p": "Setze async davor, und der Agent startet, während dein Skript weiterläuft; so arbeiten mehrere Agenten gleichzeitig. await(a, b) wartet auf alle, und wird ein Wert verwendet, bevor er angekommen ist, wird einfach darauf gewartet.",
  "types_h2": "Typen nur, wenn du sie willst",
  "types_p": "Meistens schreibst du wie in einer dynamischen Sprache; nur die Variablen und Funktionen, die du annotierst, werden zur Laufzeit geprüft. Dieselbe Typnotation dient als Schema für den KI-Agenten.",
  "w_key": "Schlüssel",
