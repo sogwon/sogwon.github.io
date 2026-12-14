@@ -1,184 +1,211 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sogwon</title>
-    <style>
-        /* Minimalist Design System 
-           - Font: System fonts for clean rendering
-           - Colors: Monochrome (Black/Gray/White)
-        */
-        :root {
-            --bg-color: #ffffff;
-            --text-primary: #111111;
-            --text-secondary: #555555;
-            --text-tertiary: #999999;
-            --link-color: #333333;
-            --accent-color: #0077b5; /* LinkedIn Blue for hover state */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sogwon Choé</title>
+<meta name="description" content="CEO, Com2uS Platform. Specializing in game platforms &amp; global infrastructure. Driven by scale, rooted in sincere connections.">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Sogwon Choé">
+<meta property="og:description" content="CEO, Com2uS Platform. Specializing in game platforms &amp; global infrastructure. Driven by scale, rooted in sincere connections.">
+<meta property="og:url" content="https://sogwon.github.io/me/">
+<meta property="og:image" content="https://sogwon.github.io/images/EmbeddedImage.png">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://sogwon.github.io/me/">
+<link rel="icon" type="image/png" href="/images/EmbeddedImage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one left-aligned column, the same paper, ink and hairlines as the site's first page.
+   Who (portrait, name, role), what (two sentences), where (four link rows), then a QR to pass the page on. */
+:root {
+  color-scheme: light;
+  --paper: #F7F6F3;
+  --surface: #FFFFFF;
+  --ink: #121417;
+  --mute: #5A5F66;
+  --line: #DEDBD4;
+  --display: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --body: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #101214;
+    --surface: #1A1D21;
+    --ink: #ECEAE4;
+    --mute: #A2A7AE;
+    --line: #2C3036;
+  }
+}
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            margin: 0;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-            /* 세로 중앙 정렬 대신 상단 정렬로 변경하여 위치 조정 */
-            align-items: flex-start; 
-            min-height: 100vh;
-            /* 상단 여백: 기존 중앙 정렬 대비 위로 올림 (약 80~100px 정도의 시각적 여백) */
-            padding-top: 100px;
-        }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
 
-        .container {
-            width: 100%;
-            max-width: 480px;
-            padding: 2rem;
-            /* 좌측 정렬 적용 */
-            text-align: left;
-            box-sizing: border-box;
-        }
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
 
-        /* --- Typography --- */
+/* Who */
+.who { display: flex; flex-direction: column; gap: 28px; }
+.face {
+  display: block;
+  width: 76px;
+  height: 76px;
+  border-radius: 22px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.name { display: flex; flex-direction: column; gap: 14px; }
+h1 {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  font: 700 clamp(42px, 11vw, 68px)/1 var(--display);
+  letter-spacing: -0.035em;
+}
+h1 span {
+  font: 500 17px/1 var(--body);
+  letter-spacing: 0;
+  color: var(--mute);
+}
+.role {
+  margin: 0;
+  font: 500 20px/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
 
-        h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 0 0 0.5rem 0;
-            letter-spacing: -0.5px;
-            line-height: 1.2;
-        }
+/* What */
+.bio {
+  margin: 0;
+  max-width: 31em;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--mute);
+  text-wrap: pretty;
+}
+.bio strong { font-weight: 500; color: var(--ink); }
 
-        /* 성(Last Name) 스타일링: Small Caps */
-        /* 'Choe'라고 입력하면 'C'는 대문자, 'hoe'는 소문자 높이의 대문자로 표시됨 */
-        .surname {
-            font-variant: small-caps; 
-        }
+/* Where */
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.row-title { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.row-sub {
+  font: 500 15px/1.4 var(--display);
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+.arr { flex: none; width: 18px; height: 18px; color: var(--mute); }
+.row:hover { background: var(--surface); }
+.row:hover .arr { color: var(--ink); transform: translate(2px, -2px); }
+.row:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
 
-        .title {
-            font-size: 1.1rem;
-            color: var(--text-secondary);
-            font-weight: 400;
-            margin: 0;
-            line-height: 1.5;
-        }
+/* Pass it on */
+.share { display: flex; align-items: center; gap: 20px; }
+.qr {
+  flex: none;
+  display: block;
+  padding: 8px;
+  border-radius: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+}
+.qr img { display: block; width: 88px; height: 88px; image-rendering: pixelated; }
+.qr:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.share p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--mute); }
+.share b { display: block; font: 500 15px/1.5 var(--display); color: var(--ink); }
 
-        .company {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: var(--text-primary);
-            margin: 0 0 1.5rem 0; /* 간격 살짝 조정 */
-            line-height: 1.5;
-        }
-
-        /* --- Links --- */
-
-        a {
-            text-decoration: none;
-            transition: color 0.2s ease, border-color 0.2s ease;
-        }
-
-        /* General Text Link Styling (Hive SDK, LinkedIn) */
-        .text-link {
-            display: block; /* 줄바꿈 */
-            font-size: 0.9rem;
-            color: var(--link-color);
-            margin-bottom: 0.8rem;
-            width: fit-content;
-            border-bottom: 1px solid #e0e0e0;
-            padding-bottom: 2px;
-            word-break: break-all;
-        }
-
-        .text-link:hover {
-            color: var(--accent-color);
-            border-bottom-color: var(--accent-color);
-        }
-
-        /* Label styling for links (optional, simply bolding the prefix if needed, but keeping minimal here) */
-        
-        /* --- QR Code --- */
-        
-        .qr-wrapper {
-            margin-top: 2.5rem;
-            margin-bottom: 3rem;
-        }
-
-        .qr-code {
-            width: 140px;
-            height: 140px;
-            /* 이미지가 흐릿해지지 않도록 픽셀 렌더링 처리 */
-            image-rendering: pixelated; 
-            display: block;
-        }
-
-        /* --- Footer (Private Homepage) --- */
-
-        .footer {
-            border-top: 1px solid #f0f0f0;
-            padding-top: 1.5rem;
-        }
-
-        .footer-link {
-            font-size: 0.75rem;
-            color: var(--text-tertiary);
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
-            font-weight: 500;
-        }
-
-        .footer-link:hover {
-            color: var(--text-primary);
-            text-decoration: underline;
-        }
-
-        /* Mobile Responsiveness */
-        @media (max-width: 480px) {
-            .container {
-                padding: 1.5rem;
-            }
-            body {
-                padding-top: 60px; /* 모바일에서는 상단 여백을 조금 줄임 */
-            }
-            h1 {
-                font-size: 1.8rem;
-            }
-        }
-    </style>
+@media (max-width: 520px) {
+  .page { padding: 56px 20px 56px; gap: 40px; }
+  .who { gap: 24px; }
+  .bio { font-size: 18px; }
+  .row { padding: 18px 12px; gap: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .row { transition: background .15s; }
+  .arr { transition: transform .15s, color .15s; }
+}
+@media print {
+  .page { padding-top: 24px; }
+}
+</style>
 </head>
 <body>
+<main class="page">
 
-    <main class="container">
-        <!-- 이름 영역: Choe에 small-caps 적용 -->
-        <h1>Sogwon <span class="surname">Choé</span></h1>
-        
-        <!-- 직함 및 회사 영역 -->
-        <p class="title">CEO & Head of Technology</p>
-        <p class="company">Com2uS Platform</p>
+  <header class="who">
+    <img class="face" src="/images/EmbeddedImage.png" width="76" height="76" alt="Crayon drawing of a smiling face">
+    <div class="name">
+      <h1>Sogwon Choé <span lang="ko">최석원</span></h1>
+      <p class="role">CEO, Com2uS Platform</p>
+    </div>
+  </header>
 
-        <!-- Hive SDK 링크 추가 -->
-        <a href="https://hiveplatform.ai/" target="_blank" class="text-link">
-            https://hiveplatform.ai/
+  <p class="bio">Specializing in game platforms &amp; global infrastructure. <strong>Driven by scale, rooted in sincere connections.</strong></p>
+
+  <nav aria-label="Links">
+    <ul class="links">
+      <li>
+        <a class="row" href="https://x.com/Sogwon" target="_blank" rel="me noopener">
+          <span class="row-text"><span class="row-title">X</span><span class="row-sub">@Sogwon</span></span>
+          <svg class="arr" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
         </a>
-
-        <!-- LinkedIn 텍스트 링크 -->
-        <a href="https://www.linkedin.com/in/sogwon/" target="_blank" class="text-link">
-            https://www.linkedin.com/in/sogwon/
+      </li>
+      <li>
+        <a class="row" href="https://www.linkedin.com/in/sogwon/" target="_blank" rel="me noopener">
+          <span class="row-text"><span class="row-title">LinkedIn</span><span class="row-sub">linkedin.com/in/sogwon</span></span>
+          <svg class="arr" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
         </a>
+      </li>
+      <li>
+        <a class="row" href="https://platform.com2us.com/" target="_blank" rel="noopener">
+          <span class="row-text"><span class="row-title">Com2uS Platform</span><span class="row-sub">platform.com2us.com</span></span>
+          <svg class="arr" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
+        </a>
+      </li>
+      <li>
+        <a class="row" href="https://hiveplatform.ai/" target="_blank" rel="noopener">
+          <span class="row-text"><span class="row-title">Hive</span><span class="row-sub">hiveplatform.ai</span></span>
+          <svg class="arr" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13 13 5M6.5 5H13v6.5"/></svg>
+        </a>
+      </li>
+    </ul>
+  </nav>
 
-        <!-- QR Code 영역 -->
-        <!-- API를 사용하여 sogwon.github.io 링크에 대한 QR코드를 실시간 생성 -->
-        <div class="qr-wrapper">
-            <a href="https://sogwon.github.io/" target="_blank" title="Go to Github Page">
-                <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://sogwon.github.io/&color=000000&bgcolor=ffffff&margin=0" 
-                     alt="QR Code for https://sogwon.github.io/" 
-                     class="qr-code">
-            </a>
-        </div>
-    </main>
+  <footer class="share">
+    <a class="qr" href="https://sogwon.github.io/me/" title="sogwon.github.io/me">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&amp;data=https%3A%2F%2Fsogwon.github.io%2Fme%2F&amp;color=000000&amp;bgcolor=ffffff&amp;margin=0" width="88" height="88" alt="QR code for sogwon.github.io/me">
+    </a>
+    <p>Scan to open this profile<b>sogwon.github.io/me</b></p>
+  </footer>
 
+</main>
 </body>
 </html>
