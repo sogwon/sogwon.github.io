@@ -40,7 +40,7 @@
  "s_done": "hotovo",
  "p_summary": "Shrň hlavní body nejvýše na tři řádky.",
  "perf_h2": "Malý a rychlý",
- "perf_p": "Jeden soubor v C, asi 4400 řádků. Obsahuje kompilátor do bajtkódu, VM s computed goto a GC typu mark-sweep a sestaví se bez externích knihoven.",
+ "perf_p": "Jeden soubor v C, asi 4900 řádků. Obsahuje kompilátor do bajtkódu, VM s computed goto a GC typu mark-sweep a sestaví se bez externích knihoven.",
  "th_bench": "Benchmark",
  "b_for": "cyklus for, 30 milionů iterací",
  "b_while": "cyklus while, 20 milionů iterací",

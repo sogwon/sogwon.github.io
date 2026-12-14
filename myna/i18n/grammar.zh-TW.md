@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | 其他任何程式: `cmd [args...] prompt` | 標準輸出 |
 
 - 代理要在其他所有陳述式之前宣告。每個種類都是透過執行命令列程式來運作的，不經過 shell，所以無論提示詞包含什麼字元都是安全的。
+- 在 Windows 上，用 npm 安裝的程式（`.cmd` 檔案）會直接啟動，不經過命令提示字元。其他批次檔由命令提示字元執行，提示詞會加上引號，使其中任何字元都不會被當作命令；含換行的提示詞無法傳給這類檔案。
 - 選項以字面值書寫（字串、`true`/`false` 或字串串列）。通用：`cmd`（可執行檔；對 `cli` 是必要的）、`args`（額外的命令列引數）、`model`、`system`（系統提示詞）、`dir`（工作資料夾）。僅限 `claude`：`tools`（允許的工具）、`permission`、`bare`。`cli` 沒有 `model` 選項。
 - 對於透過標準輸出回答的種類，`-> type` 會在提示詞結尾附加一條 JSON Schema 指示，並從傳回的文字中擷取 JSON。`system` 會加在提示詞的開頭。
 - 如果把 `ask(name)` 中的名稱留空，就會使用預設代理。括號不能省略。

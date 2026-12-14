@@ -27,6 +27,8 @@ Myna не работает с ключами API: каждая программ�
 cc -O2 -o myna myna.c -lm
 ```
 
+В Windows собирайте с помощью GCC (MinGW) или MSVC: `gcc -O2 -o myna.exe myna.c` или `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Создайте файл с именем `hello.myn`:
 
 ```myna

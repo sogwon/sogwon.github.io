@@ -27,6 +27,8 @@ if sentiment == "positive" { print("Good review") }
 cc -O2 -o myna myna.c -lm
 ```
 
+Στα Windows, κάντε build με GCC (MinGW) ή MSVC: `gcc -O2 -o myna.exe myna.c` ή `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Δημιουργήστε ένα αρχείο με όνομα `hello.myn`:
 
 ```myna

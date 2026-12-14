@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Orice alt program: `cmd [args...] prompt` | Ieșirea standard |
 
 - Agenții se declară înaintea oricărei alte instrucțiuni. Fiecare tip funcționează rulând un program în linie de comandă, fără a trece printr-un shell, așa că un prompt este sigur indiferent ce caractere conține.
+- Pe Windows, un program instalat cu npm (un fișier `.cmd`) este pornit direct, fără linia de comandă a sistemului. Orice alt fișier batch este rulat de linia de comandă a sistemului, cu promptul pus între ghilimele astfel încât niciun caracter din el să nu acționeze ca o comandă; un prompt cu sfârșituri de linie nu poate fi transmis unui asemenea fișier.
 - Opțiunile se scriu ca literali (un șir, `true`/`false` sau o listă de șiruri). Comune: `cmd` (executabilul; obligatorie pentru `cli`), `args` (argumente suplimentare în linia de comandă), `model`, `system` (promptul de sistem), `dir` (directorul de lucru). Doar pentru `claude`: `tools` (instrumentele permise), `permission`, `bare`. `cli` nu are opțiunea `model`.
 - Pentru tipurile care răspund pe ieșirea standard, `-> type` adaugă la sfârșitul promptului o instrucțiune JSON Schema, iar JSON-ul este extras din textul returnat. `system` este pus înaintea promptului.
 - Dacă lăsați gol numele din `ask(name)`, se folosește agentul implicit. Parantezele nu pot fi omise.

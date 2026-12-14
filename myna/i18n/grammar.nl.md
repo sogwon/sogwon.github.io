@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Elk ander programma: `cmd [args...] prompt` | Standaarduitvoer |
 
 - Agents worden vóór elk ander statement gedeclareerd. Elke soort werkt door een opdrachtregelprogramma uit te voeren, zonder tussenkomst van een shell, dus een prompt is veilig, welke tekens die ook bevat.
+- Op Windows wordt een met npm geïnstalleerd programma (een `.cmd`-bestand) rechtstreeks gestart, zonder de opdrachtprompt. Elk ander batchbestand wordt door de opdrachtprompt uitgevoerd, met de prompt tussen aanhalingstekens zodat geen enkel teken erin als opdracht werkt; een prompt met regeleinden kan niet aan zo'n bestand worden doorgegeven.
 - Opties schrijf je als literalen (een string, `true`/`false` of een lijst van strings). Algemeen: `cmd` (het uitvoerbare bestand; verplicht voor `cli`), `args` (extra opdrachtregelargumenten), `model`, `system` (systeemprompt), `dir` (werkmap). Alleen voor `claude`: `tools` (toegestane tools), `permission`, `bare`. `cli` heeft geen optie `model`.
 - Bij de soorten die via de standaarduitvoer antwoorden, voegt `-> type` een JSON Schema-instructie toe aan het einde van de prompt, en de JSON wordt uit de teruggegeven tekst gehaald. `system` wordt vóór de prompt geplaatst.
 - Als je de naam in `ask(name)` leeg laat, wordt de standaardagent gebruikt. De haakjes kun je niet weglaten.

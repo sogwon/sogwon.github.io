@@ -40,7 +40,7 @@
  "s_done": "selesai",
  "p_summary": "Ringkaskan isi utama dalam tiga baris atau kurang.",
  "perf_h2": "Kecil dan pantas",
- "perf_p": "Satu fail C, kira-kira 4,400 baris. Ia mempunyai pengkompil bytecode, VM computed-goto dan GC mark-sweep, dan dibina tanpa pustaka luaran.",
+ "perf_p": "Satu fail C, kira-kira 4,900 baris. Ia mempunyai pengkompil bytecode, VM computed-goto dan GC mark-sweep, dan dibina tanpa pustaka luaran.",
  "th_bench": "Penanda aras",
  "b_for": "gelung for, 30 juta lelaran",
  "b_while": "gelung while, 20 juta lelaran",

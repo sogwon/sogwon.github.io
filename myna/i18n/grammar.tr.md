@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Başka herhangi bir program: `cmd [args...] prompt` | Standart çıktı |
 
 - Ajanlar diğer bütün deyimlerden önce bildirilir. Her çeşit, shell üzerinden geçmeden bir komut satırı programı çalıştırarak işler; bu yüzden istem, hangi karakterleri içerirse içersin güvenlidir.
+- Windows'ta npm ile kurulan bir program (bir `.cmd` dosyası) komut istemi olmadan doğrudan başlatılır. Diğer toplu iş dosyalarını komut istemi çalıştırır; istem, içindeki hiçbir karakter komut gibi davranmayacak şekilde tırnak içine alınır. Satır sonu içeren bir istem böyle bir dosyaya geçirilemez.
 - Seçenekler değişmez değer olarak yazılır (bir dize, `true`/`false` veya dizelerden oluşan bir liste). Ortak: `cmd` (çalıştırılabilir dosya; `cli` için zorunludur), `args` (ek komut satırı argümanları), `model`, `system` (sistem istemi), `dir` (çalışma dizini). Yalnızca `claude`: `tools` (izin verilen araçlar), `permission`, `bare`. `cli` için `model` seçeneği yoktur.
 - Standart çıktıdan yanıt veren çeşitlerde `-> type`, istemin sonuna bir JSON Schema yönergesi ekler ve JSON, dönen metinden ayıklanır. `system` ise istemin başına eklenir.
 - `ask(name)` içinde adı boş bırakırsanız varsayılan ajan kullanılır. Parantezler atlanamaz.

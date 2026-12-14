@@ -59,6 +59,7 @@
 <h2 id="s2">2. Installing and the first run</h2>
 <p>All you need is a C compiler.</p>
 <pre class="code">cc -O2 -o myna myna.c -lm</pre>
+<p>On Windows, build with GCC (MinGW) or MSVC: <code>gcc -O2 -o myna.exe myna.c</code> or <code>cl /O2 /std:c11 /utf-8 myna.c</code>.</p>
 <p>Create a file named <code>hello.myn</code>:</p>
 <pre class="code"><span class="k">print</span>(<span class="s">&quot;Hello, Myna!&quot;</span>)</pre>
 <p>And run it.</p>

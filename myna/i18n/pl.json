@@ -40,7 +40,7 @@
  "s_done": "gotowe",
  "p_summary": "Streść najważniejsze punkty w najwyżej trzech wierszach.",
  "perf_h2": "Mały i szybki",
- "perf_p": "Jeden plik w C, około 4400 wierszy. Zawiera kompilator do kodu bajtowego, VM opartą na computed goto oraz GC typu mark-sweep i buduje się bez zewnętrznych bibliotek.",
+ "perf_p": "Jeden plik w C, około 4900 wierszy. Zawiera kompilator do kodu bajtowego, VM opartą na computed goto oraz GC typu mark-sweep i buduje się bez zewnętrznych bibliotek.",
  "th_bench": "Test wydajności",
  "b_for": "pętla for, 30 mln iteracji",
  "b_while": "pętla while, 20 mln iteracji",

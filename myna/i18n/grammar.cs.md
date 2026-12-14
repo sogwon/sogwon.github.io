@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Jakýkoli jiný program: `cmd [args...] prompt` | Standardní výstup |
 
 - Agenti se deklarují před jakýmkoli jiným příkazem. Každý druh funguje tak, že spustí program z příkazové řádky bez použití shellu, takže prompt je bezpečný, ať obsahuje jakékoli znaky.
+- Ve Windows se program nainstalovaný pomocí npm (soubor `.cmd`) spouští přímo, bez příkazového řádku systému. Každý jiný dávkový soubor spouští příkazový řádek systému a prompt se uzavře do uvozovek tak, aby žádný jeho znak nepůsobil jako příkaz; prompt se zalomením řádků nelze takovému souboru předat.
 - Volby se zapisují jako literály (řetězec, `true`/`false` nebo seznam řetězců). Společné: `cmd` (spustitelný soubor; u `cli` povinná), `args` (další argumenty příkazové řádky), `model`, `system` (systémový prompt), `dir` (pracovní adresář). Jen pro `claude`: `tools` (povolené nástroje), `permission`, `bare`. `cli` nemá volbu `model`.
 - U druhů, které odpovídají na standardní výstup, připojí `-> type` na konec promptu pokyn s JSON Schema a JSON se vyjme z vráceného textu. `system` se vloží před prompt.
 - Když v `ask(name)` název vynecháte, použije se výchozí agent. Závorky vynechat nelze.

@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | 其他任何程序: `cmd [args...] prompt` | 标准输出 |
 
 - 智能体要在其他所有语句之前声明。每个种类都是通过运行命令行程序来工作的，不经过 shell，所以无论提示词包含什么字符都是安全的。
+- 在 Windows 上，用 npm 安装的程序（`.cmd` 文件）会被直接启动，不经过命令提示符。其他批处理文件由命令提示符运行，提示词会加上引号，使其中任何字符都不会被当作命令；带换行的提示词无法传给这类文件。
 - 选项用字面量书写（字符串、`true`/`false` 或字符串列表）。通用：`cmd`（可执行文件；对 `cli` 是必需的）、`args`（额外的命令行参数）、`model`、`system`（系统提示词）、`dir`（工作目录）。仅限 `claude`：`tools`（允许的工具）、`permission`、`bare`。`cli` 没有 `model` 选项。
 - 对于通过标准输出回答的种类，`-> type` 会在提示词末尾追加一条 JSON Schema 指示，并从返回的文本中提取 JSON。`system` 会加在提示词的开头。
 - 如果把 `ask(name)` 中的名称留空，就使用默认智能体。括号不能省略。

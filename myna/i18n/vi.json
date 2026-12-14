@@ -40,7 +40,7 @@
  "s_done": "xong",
  "p_summary": "Hãy tóm tắt các ý chính trong tối đa ba dòng.",
  "perf_h2": "Nhỏ và nhanh",
- "perf_p": "Một tệp C, khoảng 4.400 dòng. Có trình biên dịch bytecode, VM dùng computed goto và GC kiểu mark-sweep, build không cần thư viện ngoài.",
+ "perf_p": "Một tệp C, khoảng 4.900 dòng. Có trình biên dịch bytecode, VM dùng computed goto và GC kiểu mark-sweep, build không cần thư viện ngoài.",
  "th_bench": "Benchmark",
  "b_for": "vòng lặp for, 30 triệu lần lặp",
  "b_while": "vòng lặp while, 20 triệu lần lặp",

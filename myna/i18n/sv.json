@@ -40,7 +40,7 @@
  "s_done": "klar",
  "p_summary": "Sammanfatta huvudpunkterna på högst tre rader.",
  "perf_h2": "Litet och snabbt",
- "perf_p": "En enda C-fil, ungefär 4 400 rader. Den har en bytekodskompilator, en computed-goto-VM och en mark-sweep-GC, och byggs utan externa bibliotek.",
+ "perf_p": "En enda C-fil, ungefär 4 900 rader. Den har en bytekodskompilator, en computed-goto-VM och en mark-sweep-GC, och byggs utan externa bibliotek.",
  "th_bench": "Benchmark",
  "b_for": "for-loop, 30 miljoner iterationer",
  "b_while": "while-loop, 20 miljoner iterationer",

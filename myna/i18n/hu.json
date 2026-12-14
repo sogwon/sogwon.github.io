@@ -40,7 +40,7 @@
  "s_done": "kész",
  "p_summary": "Foglald össze a lényeget legfeljebb három sorban.",
  "perf_h2": "Kicsi és gyors",
- "perf_p": "Egyetlen C fájl, körülbelül 4400 sor. Van benne bájtkódfordító, computed goto alapú VM és mark-sweep GC, és külső könyvtárak nélkül fordítható.",
+ "perf_p": "Egyetlen C fájl, körülbelül 4900 sor. Van benne bájtkódfordító, computed goto alapú VM és mark-sweep GC, és külső könyvtárak nélkül fordítható.",
  "th_bench": "Benchmark",
  "b_for": "for ciklus, 30 millió iteráció",
  "b_while": "while ciklus, 20 millió iteráció",

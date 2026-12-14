@@ -40,7 +40,7 @@
  "s_done": "done",
  "p_summary": "Summarize the key points in three lines or fewer.",
  "perf_h2": "Small and fast",
- "perf_p": "One C file, about 4,400 lines. It has a bytecode compiler, a computed-goto VM, and a mark-sweep GC, and it builds without external libraries.",
+ "perf_p": "One C file, about 4,900 lines. It has a bytecode compiler, a computed-goto VM, and a mark-sweep GC, and it builds without external libraries.",
  "th_bench": "Benchmark",
  "b_for": "for loop, 30 million iterations",
  "b_while": "while loop, 20 million iterations",

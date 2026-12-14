@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Program lain apa pun: `cmd [args...] prompt` | Output standar |
 
 - Agen dideklarasikan sebelum pernyataan lain apa pun. Setiap jenis bekerja dengan menjalankan program baris perintah, tanpa melalui shell, sehingga prompt aman apa pun karakter yang dikandungnya.
+- Di Windows, program yang dipasang dengan npm (file `.cmd`) dijalankan langsung, tanpa command prompt. File batch lainnya dijalankan oleh command prompt, dengan prompt diapit tanda kutip sehingga tidak ada karakter di dalamnya yang bertindak sebagai perintah; prompt yang mengandung baris baru tidak dapat diteruskan ke file seperti itu.
 - Opsi ditulis sebagai literal (string, `true`/`false`, atau list string). Umum: `cmd` (file yang dieksekusi; wajib untuk `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (prompt sistem), `dir` (direktori kerja). Khusus `claude`: `tools` (tool yang diizinkan), `permission`, `bare`. `cli` tidak punya opsi `model`.
 - Untuk jenis yang menjawab lewat output standar, `-> type` menambahkan instruksi JSON Schema di akhir prompt, dan JSON-nya diekstrak dari teks yang dikembalikan. `system` ditambahkan di awal prompt.
 - Jika nama pada `ask(name)` dikosongkan, agen default yang dipakai. Tanda kurungnya tidak boleh dihilangkan.

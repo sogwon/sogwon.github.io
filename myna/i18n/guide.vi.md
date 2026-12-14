@@ -27,6 +27,8 @@ Bạn chỉ cần một trình biên dịch C.
 cc -O2 -o myna myna.c -lm
 ```
 
+Trên Windows, hãy build bằng GCC (MinGW) hoặc MSVC: `gcc -O2 -o myna.exe myna.c` hoặc `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Tạo một tệp tên là `hello.myn`:
 
 ```myna

@@ -27,6 +27,8 @@ Allt du behöver är en C-kompilator.
 cc -O2 -o myna myna.c -lm
 ```
 
+På Windows bygger du med GCC (MinGW) eller MSVC: `gcc -O2 -o myna.exe myna.c` eller `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Skapa en fil med namnet `hello.myn`:
 
 ```myna

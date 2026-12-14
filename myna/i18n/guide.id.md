@@ -27,6 +27,8 @@ Yang Anda butuhkan hanya kompiler C.
 cc -O2 -o myna myna.c -lm
 ```
 
+Di Windows, build dengan GCC (MinGW) atau MSVC: `gcc -O2 -o myna.exe myna.c` atau `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Buat file bernama `hello.myn`:
 
 ```myna

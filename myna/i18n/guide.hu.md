@@ -27,6 +27,8 @@ Csak egy C fordítóra van szükséged.
 cc -O2 -o myna myna.c -lm
 ```
 
+Windowson GCC-vel (MinGW) vagy MSVC-vel fordíts: `gcc -O2 -o myna.exe myna.c` vagy `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Hozz létre egy `hello.myn` nevű fájlt:
 
 ```myna

@@ -27,6 +27,8 @@ Myna কোনো API কি নিয়ে কাজ করে না; লগ�
 cc -O2 -o myna myna.c -lm
 ```
 
+Windows-এ GCC (MinGW) বা MSVC দিয়ে বিল্ড করুন: `gcc -O2 -o myna.exe myna.c` অথবা `cl /O2 /std:c11 /utf-8 myna.c`।
+
 `hello.myn` নামে একটি ফাইল তৈরি করুন:
 
 ```myna

@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Bármely más program: `cmd [args...] prompt` | Szabványos kimenet |
 
 - Az ágenseket minden más utasítás előtt kell deklarálni. Mindegyik fajta egy parancssori programot futtat, shell közbeiktatása nélkül, ezért a prompt biztonságos, bármilyen karaktereket tartalmaz is.
+- Windowson az npm-mel telepített program (egy `.cmd` fájl) közvetlenül indul, a parancssor közbeiktatása nélkül. Minden más kötegfájlt a parancssor futtat, a prompt pedig idézőjelek közé kerül, hogy egyetlen karaktere se működjön parancsként; sortörést tartalmazó prompt nem adható át ilyen fájlnak.
 - A beállításokat literálként kell megadni (sztring, `true`/`false` vagy sztringek listája). Közös: `cmd` (a futtatható program; `cli` esetén kötelező), `args` (további parancssori argumentumok), `model`, `system` (rendszerprompt), `dir` (munkamappa). Csak `claude` esetén: `tools` (engedélyezett eszközök), `permission`, `bare`. A `cli` fajtának nincs `model` beállítása.
 - A szabványos kimeneten válaszoló fajtáknál a `-> type` egy JSON Schema utasítást fűz a prompt végéhez, a JSON-t pedig a rendszer a visszakapott szövegből nyeri ki. A `system` a prompt elejére kerül.
 - Ha az `ask(name)` hívásban a nevet üresen hagyod, az alapértelmezett ágens kapja a kérdést. A zárójel nem hagyható el.

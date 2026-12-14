@@ -27,6 +27,8 @@ Myna با کلیدهای API کاری ندارد؛ هر برنامه خودش و
 cc -O2 -o myna myna.c -lm
 ```
 
+در Windows با GCC (MinGW) یا MSVC بسازید: `gcc -O2 -o myna.exe myna.c` یا `cl /O2 /std:c11 /utf-8 myna.c`.
+
 فایلی به نام `hello.myn` بسازید:
 
 ```myna

@@ -27,6 +27,8 @@ Myna לא מטפלת במפתחות API; כל תוכנית דואגת להתחב
 cc -O2 -o myna myna.c -lm
 ```
 
+ב-Windows בונים עם GCC (MinGW) או MSVC: `gcc -O2 -o myna.exe myna.c` או `cl /O2 /std:c11 /utf-8 myna.c`.
+
 צרו קובץ בשם `hello.myn`:
 
 ```myna

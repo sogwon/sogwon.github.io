@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Qualquer outro programa: `cmd [args...] prompt` | Saída padrão |
 
 - Os agentes são declarados antes de qualquer outra instrução. Todas as classes funcionam executando um programa de linha de comando, sem passar por um shell, então um prompt é seguro, não importa quais caracteres contenha.
+- No Windows, um programa instalado com npm (um arquivo `.cmd`) é iniciado diretamente, sem o prompt de comando. Qualquer outro arquivo em lote é executado pelo prompt de comando, com o prompt entre aspas para que nenhum caractere nele aja como comando; um prompt com quebras de linha não pode ser passado a um arquivo desses.
 - As opções são escritas como literais (uma string, `true`/`false` ou uma lista de strings). Comuns: `cmd` (o executável; obrigatório para `cli`), `args` (argumentos extras de linha de comando), `model`, `system` (prompt de sistema), `dir` (pasta de trabalho). Só para `claude`: `tools` (ferramentas permitidas), `permission`, `bare`. `cli` não tem a opção `model`.
 - Nas classes que respondem pela saída padrão, `-> type` acrescenta ao fim do prompt uma instrução com o JSON Schema, e o JSON é extraído do texto devolvido. `system` é colocado antes do prompt.
 - Se você deixar vazio o nome em `ask(name)`, o agente padrão é usado. Os parênteses não podem ser omitidos.

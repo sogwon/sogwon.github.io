@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Jedes andere Programm: `cmd [args...] prompt` | Standardausgabe |
 
 - Agenten werden vor allen anderen Anweisungen deklariert. Jede Art führt ein Kommandozeilenprogramm aus, ohne den Umweg über eine Shell, sodass ein Prompt sicher ist, egal welche Zeichen er enthält.
+- Unter Windows wird ein mit npm installiertes Programm (eine `.cmd`-Datei) direkt gestartet, ohne die Eingabeaufforderung. Jede andere Batchdatei führt die Eingabeaufforderung aus; der Prompt wird dabei so in Anführungszeichen gesetzt, dass kein Zeichen darin als Befehl wirkt. Ein Prompt mit Zeilenumbrüchen kann an eine solche Datei nicht übergeben werden.
 - Optionen werden als Literale geschrieben (ein String, `true`/`false` oder eine Liste von Strings). Allgemein: `cmd` (das ausführbare Programm; für `cli` erforderlich), `args` (zusätzliche Kommandozeilenargumente), `model`, `system` (System-Prompt), `dir` (Arbeitsverzeichnis). Nur für `claude`: `tools` (erlaubte Tools), `permission`, `bare`. `cli` hat keine Option `model`.
 - Bei den Arten, die über die Standardausgabe antworten, hängt `-> type` eine JSON-Schema-Anweisung an das Ende des Prompts an, und das JSON wird aus dem zurückgegebenen Text extrahiert. `system` wird dem Prompt vorangestellt.
 - Lässt du den Namen in `ask(name)` leer, wird der Standardagent verwendet. Die Klammern dürfen nicht weggelassen werden.

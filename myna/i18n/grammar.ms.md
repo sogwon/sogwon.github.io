@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Mana-mana atur cara lain: `cmd [args...] prompt` | Output standard |
 
 - Ejen diisytiharkan sebelum sebarang pernyataan lain. Setiap kategori berfungsi dengan menjalankan atur cara baris perintah, tanpa melalui shell, jadi gesaan selamat tidak kira apa-apa aksara yang terkandung di dalamnya.
+- Pada Windows, atur cara yang dipasang dengan npm (fail `.cmd`) dimulakan terus, tanpa command prompt. Fail kelompok lain dijalankan oleh command prompt, dengan gesaan diletakkan dalam tanda petikan supaya tiada aksara di dalamnya bertindak sebagai perintah; gesaan yang mengandungi pemisah baris tidak boleh dihantar kepada fail sedemikian.
 - Pilihan ditulis sebagai literal (rentetan, `true`/`false` atau senarai rentetan). Umum: `cmd` (fail boleh laku; wajib bagi `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (gesaan sistem), `dir` (folder kerja). `claude` sahaja: `tools` (alat yang dibenarkan), `permission`, `bare`. `cli` tidak mempunyai pilihan `model`.
 - Bagi kategori yang menjawab melalui output standard, `-> type` menambahkan arahan JSON Schema di hujung gesaan, dan JSON diekstrak daripada teks yang dikembalikan. `system` diletakkan di awal gesaan.
 - Jika nama dalam `ask(name)` dibiarkan kosong, ejen lalai digunakan. Tanda kurung tidak boleh ditinggalkan.

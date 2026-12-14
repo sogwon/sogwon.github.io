@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Vilket annat program som helst: `cmd [args...] prompt` | Standardutdata |
 
 - Agenter deklareras före alla andra satser. Varje sort fungerar genom att köra ett kommandoradsprogram, utan att gå via ett skal, så en prompt är säker oavsett vilka tecken den innehåller.
+- På Windows startas ett program som installerats med npm (en `.cmd`-fil) direkt, utan kommandotolken. Alla andra batchfiler körs av kommandotolken, med prompten inom citattecken så att inget tecken i den fungerar som ett kommando; en prompt med radbrytningar kan inte skickas till en sådan fil.
 - Alternativ skrivs som literaler (en sträng, `true`/`false` eller en lista av strängar). Gemensamma: `cmd` (den körbara filen; krävs för `cli`), `args` (extra kommandoradsargument), `model`, `system` (systemprompt), `dir` (arbetsmapp). Endast `claude`: `tools` (tillåtna verktyg), `permission`, `bare`. `cli` har inget alternativ `model`.
 - För de sorter som svarar på standardutdata lägger `-> type` till en JSON Schema-instruktion i slutet av prompten, och JSON-datan extraheras ur den returnerade texten. `system` läggs in före prompten.
 - Om du lämnar namnet i `ask(name)` tomt används standardagenten. Parenteserna kan inte utelämnas.

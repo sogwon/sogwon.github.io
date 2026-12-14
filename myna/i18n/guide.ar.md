@@ -27,6 +27,8 @@ if sentiment == "positive" { print("Good review") }
 cc -O2 -o myna myna.c -lm
 ```
 
+على Windows، ابنِ باستخدام GCC (MinGW) أو MSVC: `gcc -O2 -o myna.exe myna.c` أو `cl /O2 /std:c11 /utf-8 myna.c`.
+
 أنشئ ملفًا باسم `hello.myn`:
 
 ```myna

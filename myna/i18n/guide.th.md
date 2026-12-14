@@ -27,6 +27,8 @@ Myna ไม่ได้จัดการคีย์ API แต่ละโป�
 cc -O2 -o myna myna.c -lm
 ```
 
+บน Windows ให้ build ด้วย GCC (MinGW) หรือ MSVC: `gcc -O2 -o myna.exe myna.c` หรือ `cl /O2 /std:c11 /utf-8 myna.c`
+
 สร้างไฟล์ชื่อ `hello.myn`:
 
 ```myna

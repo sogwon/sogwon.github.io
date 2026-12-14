@@ -27,6 +27,8 @@ Il vous faut seulement un compilateur C.
 cc -O2 -o myna myna.c -lm
 ```
 
+Sous Windows, compilez avec GCC (MinGW) ou MSVC : `gcc -O2 -o myna.exe myna.c` ou `cl /O2 /std:c11 /utf-8 myna.c`.
+
 Créez un fichier nommé `hello.myn` :
 
 ```myna

@@ -27,6 +27,8 @@ Myna 不處理 API 金鑰；登入由各個程式自行負責。
 cc -O2 -o myna myna.c -lm
 ```
 
+在 Windows 上，用 GCC（MinGW）或 MSVC 建置：`gcc -O2 -o myna.exe myna.c` 或 `cl /O2 /std:c11 /utf-8 myna.c`。
+
 建立一個名為 `hello.myn` 的檔案：
 
 ```myna

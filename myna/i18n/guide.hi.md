@@ -27,6 +27,8 @@ Myna API कुंजियाँ नहीं सँभालता; लॉग�
 cc -O2 -o myna myna.c -lm
 ```
 
+Windows पर GCC (MinGW) या MSVC से बिल्ड करें: `gcc -O2 -o myna.exe myna.c` या `cl /O2 /std:c11 /utf-8 myna.c`।
+
 `hello.myn` नाम की फ़ाइल बनाएँ:
 
 ```myna

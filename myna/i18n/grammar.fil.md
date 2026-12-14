@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Anumang ibang program: `cmd [args...] prompt` | Standard na output |
 
 - Dine-declare ang mga agent bago ang anumang ibang statement. Gumagana ang bawat uri sa pamamagitan ng pagpapatakbo ng command-line program, nang hindi dumadaan sa shell, kaya ligtas ang prompt anuman ang mga character na laman nito.
+- Sa Windows, ang program na na-install gamit ang npm (isang `.cmd` file) ay direktang pinapatakbo, nang hindi dumadaan sa command prompt. Ang anumang ibang batch file ay pinapatakbo ng command prompt, at naka-quote ang prompt para walang character dito ang kumilos bilang command; hindi maipapasa sa ganoong file ang prompt na may line break.
 - Isinusulat ang mga opsyon bilang literal (string, `true`/`false`, o list ng mga string). Para sa lahat: `cmd` (ang executable; kailangan para sa `cli`), `args` (mga dagdag na command-line argument), `model`, `system` (system prompt), `dir` (working directory). Para sa `claude` lang: `tools` (mga pinapayagang tool), `permission`, `bare`. Ang `cli` ay walang opsyong `model`.
 - Para sa mga uring sumasagot sa standard na output, nagdadagdag ang `-> type` ng JSON Schema na instruction sa dulo ng prompt, at kinukuha ang JSON mula sa ibinalik na text. Inilalagay ang `system` sa unahan ng prompt.
 - Kapag iniwan mong walang laman ang pangalan sa `ask(name)`, ang default na agent ang gagamitin. Hindi puwedeng alisin ang parentheses.

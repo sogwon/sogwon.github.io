@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Dowolny inny program: `cmd [args...] prompt` | Standardowe wyjście |
 
 - Agentów deklaruje się przed wszystkimi innymi instrukcjami. Każdy rodzaj działa przez uruchomienie programu wiersza poleceń, bez pośrednictwa powłoki, więc prompt jest bezpieczny niezależnie od tego, jakie znaki zawiera.
+- W systemie Windows program zainstalowany przez npm (plik `.cmd`) jest uruchamiany bezpośrednio, bez wiersza polecenia. Każdy inny plik wsadowy uruchamia wiersz polecenia, a prompt jest ujmowany w cudzysłów tak, by żaden jego znak nie zadziałał jak polecenie; promptu ze znakami nowego wiersza nie da się przekazać do takiego pliku.
 - Opcje zapisuje się jako literały (ciąg znaków, `true`/`false` albo lista ciągów znaków). Wspólne: `cmd` (plik wykonywalny; wymagany dla `cli`), `args` (dodatkowe argumenty wiersza poleceń), `model`, `system` (prompt systemowy), `dir` (folder roboczy). Tylko `claude`: `tools` (dozwolone narzędzia), `permission`, `bare`. `cli` nie ma opcji `model`.
 - W przypadku rodzajów, które odpowiadają na standardowym wyjściu, `-> type` dopisuje na końcu promptu instrukcję z JSON Schema, a JSON jest wyodrębniany ze zwróconego tekstu. `system` jest dodawany na początku promptu.
 - Jeśli nazwę w `ask(name)` zostawisz pustą, zostanie użyty agent domyślny. Nawiasów nie można pominąć.

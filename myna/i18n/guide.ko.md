@@ -27,6 +27,8 @@ C 컴파일러만 있으면 됩니다.
 cc -O2 -o myna myna.c -lm
 ```
 
+Windows에서는 GCC(MinGW)나 MSVC로 빌드합니다: `gcc -O2 -o myna.exe myna.c` 또는 `cl /O2 /std:c11 /utf-8 myna.c`.
+
 `안녕.myn` 파일을 만들고:
 
 ```myna

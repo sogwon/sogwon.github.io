@@ -253,6 +253,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `cli` | Bất kỳ chương trình nào khác: `cmd [args...] prompt` | Đầu ra chuẩn |
 
 - Agent được khai báo trước mọi câu lệnh khác. Loại nào cũng hoạt động bằng cách chạy một chương trình dòng lệnh, không đi qua shell, nên prompt luôn an toàn dù chứa ký tự gì.
+- Trên Windows, chương trình cài bằng npm (một tệp `.cmd`) được khởi chạy trực tiếp, không qua command prompt. Mọi tệp batch khác do command prompt chạy, với prompt được đặt trong dấu ngoặc kép để không ký tự nào trong đó hoạt động như một lệnh; prompt có xuống dòng không thể truyền cho tệp như vậy.
 - Tùy chọn được viết dưới dạng giá trị nguyên văn (một chuỗi, `true`/`false`, hoặc một danh sách chuỗi). Dùng chung: `cmd` (tệp thực thi; bắt buộc với `cli`), `args` (đối số dòng lệnh bổ sung), `model`, `system` (system prompt), `dir` (thư mục làm việc). Chỉ dành cho `claude`: `tools` (các công cụ được phép), `permission`, `bare`. `cli` không có tùy chọn `model`.
 - Với các loại trả lời qua đầu ra chuẩn, `-> type` thêm một chỉ dẫn JSON Schema vào cuối prompt, và JSON được trích ra từ văn bản trả về. `system` được thêm vào đầu prompt.
 - Nếu để trống tên trong `ask(name)` thì agent mặc định được dùng. Không được bỏ dấu ngoặc đơn.
