@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>문댕과 친구들</title>
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/favicon.ico" sizes="32x32 64x64">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -65,15 +68,15 @@ header p{margin:0;color:var(--soft);font-size:15px}
 .cats{display:flex;justify-content:center;width:min(100%,420px)}
 .cats svg{width:16.66%;aspect-ratio:1;filter:drop-shadow(0 4px 4px rgba(0,0,0,.3));animation:bob 1.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-14%) rotate(5deg)}}
-#play,#login{font-size:26px;min-height:60px;padding:0 44px;border:2px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111}
-#play:active,#login:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
+#play,#login,#cont{font-size:26px;min-height:60px;padding:0 44px;border:2px solid #111;border-radius:18px;box-shadow:4px 4px 0 #111}
+#play:active,#login:active,#cont:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #111}
 .title button:focus-visible,.auth button:focus-visible{outline-color:var(--acc)}
 [hidden]{display:none!important}
 [aria-busy=true] button{opacity:.6;pointer-events:none}
 .tbtn{display:flex;flex-direction:column;align-items:center;gap:12px}
-.tbtn .sub,.acct button{background:#fff;color:var(--ink)}
+.tbtn .sub,.acct button,.over .sub{background:#fff;color:var(--ink)}
 .acct{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-family:Jua,sans-serif;font-size:18px}
-.msg{margin:0;min-height:1.5em;font-size:14px;color:var(--soft)}
+.msg{margin:0;min-height:1.5em;font-size:14px;color:var(--soft);word-break:keep-all}
 .msg[data-k=err]{color:#c21f48}
 .msg[data-k=ok]{color:#1e7a37}
 .auth{width:min(100% - 32px,380px);padding:22px 20px 16px;border:2px solid #111;border-radius:18px;background:var(--bg);color:var(--ink);box-shadow:4px 4px 0 #111}
@@ -92,7 +95,7 @@ header p{margin:0;color:var(--soft);font-size:15px}
 <h1>문댕과 친구들</h1>
 <p>같은 고양이를 셋 이상 나란히 맞춰 보세요.<br>맞출수록 시간이 늘어나요!</p>
 <p class="tbest" id="tbest"></p>
-<div class="acct" id="acct" hidden><span id="who"></span><button id="logout" type="button">로그아웃</button></div>
+<div class="acct" id="acct" hidden><span id="who"></span><button id="link" type="button" hidden>계정으로 전환</button><button id="relog" type="button" hidden>다른 계정으로 로그인</button><button id="logout" type="button">로그아웃</button></div>
 <div class="tbtn">
 <button id="play" type="button" hidden>시작하기</button>
 <button id="login" type="button">로그인</button>
@@ -103,6 +106,7 @@ header p{margin:0;color:var(--soft);font-size:15px}
 <dialog class="auth" id="auth" aria-labelledby="atitle">
 <button class="x" id="aclose" type="button" aria-label="닫기">✕</button>
 <h2 id="atitle">로그인</h2>
+<p class="msg" id="ahint" hidden>지금 게스트 계정에 Username과 Password를 붙입니다. 전환한 뒤에는 이 Username으로 로그인하세요.</p>
 <p class="msg" id="amsg" role="status"></p>
 <form id="flogin">
 <label for="lu">Username</label>
@@ -116,7 +120,7 @@ header p{margin:0;color:var(--soft);font-size:15px}
 <input id="su" name="username" type="text" required minlength="3" maxlength="20" autocomplete="username" autocapitalize="none" spellcheck="false">
 <label for="sp">Password</label>
 <input id="sp" name="password" type="password" required autocomplete="new-password">
-<button type="submit">새 계정 만들기</button>
+<button id="sbtn" type="submit">새 계정 만들기</button>
 </form>
 <button class="lnk" id="aswitch" type="button">새 계정 만들기</button>
 </dialog>
@@ -149,6 +153,9 @@ background:radial-gradient(circle at 50% 30%,#fff,#f3eefb);}
 @keyframes cb{0%{opacity:0;transform:translate(-50%,-30%) rotate(-8deg) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.25)}100%{opacity:0;transform:translate(-50%,-90%) rotate(-8deg) scale(1)}}
 .over{position:absolute;inset:0;border-radius:18px;background:rgba(255,250,240,.93);backdrop-filter:blur(3px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}
 .over[hidden]{display:none}
+.over{overflow:auto}
+.over>*{flex-shrink:0}
+#cont{font-size:22px;line-height:1.25;padding:8px 28px;max-width:100%}
 .over h2{margin:0;font:clamp(36px,9vw,52px)/1.05 Jua,sans-serif;color:#ff5c7a;-webkit-text-stroke:2.5px #111;paint-order:stroke fill;text-shadow:4px 4px 0 #111;transform:rotate(-4deg)}
 .over p{margin:0;color:var(--soft)}
 .stars{font-size:44px;letter-spacing:6px;color:#ddd2ee}
@@ -175,18 +182,23 @@ background:radial-gradient(circle at 50% 30%,#fff,#f3eefb);}
 <h2 id="ot">클리어!</h2>
 <div class="stars" id="st"></div>
 <p id="od"></p>
+<button id="cont" type="button" hidden>이어서 하기</button>
 <button id="again" type="button">다시 하기</button>
+<button class="sub" id="recheck" type="button" hidden>결제 다시 확인</button>
+<p class="msg" id="omsg" role="status"></p>
 </div>
 </div>
 <div class="foot"><span class="btns"><button id="snd" type="button" aria-pressed="true">소리 켜짐</button><button id="restart" type="button">처음부터</button><button id="home" type="button">타이틀로</button></span></div>
 </main>
 
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@com2usplatform/hiveaxyl@1.0.1/dist/hiveaxyl-sdk.iife.js" integrity="sha384-V0Z0tbtS5w8um5mdCm/um7lrTIPdo6qktkFPfZYQqj5nCL6UFO99Skm0Weou5N/p" crossorigin="anonymous"></script>
+<script type="module">
+// 결제 레시피(js/payment.js): hiveaxyl-sdk-example-js 의 recipes/payment.ts 를 JavaScript로 컴파일한 것. Apache License 2.0, js/LICENSE.txt 참조.
+import {createPayment,accountUuid,pageReturn} from './js/payment.js';
 {
 const N=8,T=6,TIME0=60,TMAX=90;
 const board=document.getElementById('board'),$=id=>document.getElementById(id);
 let g=[],time=TIME0,score=0,busy=false,over=false,sel=null,start=null,hintT=0,running=false,last=0,raf=0,best=0,lastTick=0;
-try{best=+localStorage.getItem('m3best')||0}catch(_){}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const rnd=()=>Math.floor(Math.random()*T);
 const at=([r,c])=>g[r][c];
@@ -332,6 +344,7 @@ function init(drop){
   fillTypes();
   for(let r=0;r<N;r++)for(let c=0;c<N;c++){makeEl(g[r][c]);place(g[r][c],r,c)}
   cancelAnimationFrame(raf);time=TIME0;score=0;over=false;busy=false;sel=null;running=false;lastTick=0;
+  contUsed=false;gameSeq++;$('recheck').hidden=true;setMsg(omsg);
   $('over').hidden=true;hud();armHint();
   if(drop&&!RM){
     const all=[];
@@ -460,13 +473,14 @@ async function attempt(a,b){
 function end(){
   if(over)return;
   over=true;running=false;busy=false;clearHint();select(null);hud();
-  const rec=score>0&&score>best;if(rec){best=score;try{localStorage.setItem('m3best',String(best))}catch(_){}}
+  const rec=score>0&&score>best;if(rec){best=score;if(me&&me.pid===gamePid)sset('m3best:'+me.pid,String(best))}
   if(rec){sfx.win();confetti()}else sfx.lose();
   const stars=(score>=1000)+(score>=3000)+(score>=6000);
   $('ot').textContent=rec?'신기록!':'시간 종료';
   $('st').innerHTML=[0,1,2].map(i=>`<span class="${i<stars?'on':''}">★</span>`).join('');
   $('od').textContent=`${score.toLocaleString('ko-KR')}점 · 최고 ${best.toLocaleString('ko-KR')}점`;
-  setTimeout(()=>{$('over').hidden=false;$('again').focus()},350);
+  updateContinue();
+  setTimeout(()=>{$('over').hidden=false;$($('cont').hidden?'again':'cont').focus()},350);
 }
 
 function cellAt(e){const b=board.getBoundingClientRect();return [Math.floor((e.clientY-b.top)/b.height*N),Math.floor((e.clientX-b.left)/b.width*N)]}
@@ -499,149 +513,338 @@ $('restart').addEventListener('click',reset);
 const titleEl=$('title'),mainEl=document.querySelector('main');
 $('tcats').innerHTML=IMG.map((u,i)=>`<svg viewBox="0 0 100 100" style="animation-delay:${-i*.27}s"><image href="${u}" x="-12" y="-9" width="124" height="124"/></svg>`).join('');
 
-/* 로그인 — 서버가 없는 정적 페이지라 브라우저에서 인증 API를 직접 호출한다(PKCE). App ID·Client ID는 시크릿이 아니다. */
-const AUTH={api:'https://core-api.hiveaxyl.com',appId:'pumila.game1.web.direct.1',clientId:'1b59918f-7ff6-45d2-0c84-3e00cd97'};
+/* 로그인·결제 — Hive Axyl JavaScript SDK. 서버가 없는 정적 페이지라 영수증 검증도 브라우저에서 한다. App ID·Client ID는 시크릿이 아니다. */
+const AUTH={appId:'pumila.game1.web.direct.1',clientId:'1b59918f-7ff6-45d2-0c84-3e00cd97'};
+// '이어서 하기' 상품. ns는 accountUuid용 네임스페이스라 한 번 정하면 바꾸지 않는다. sandbox는 결제를 테스트할 때만 true로 두고 배포 전에 false로 되돌린다.
+const PAY={sandbox:true,productId:'continue_30s',seconds:30,country:'KR',language:'ko',currency:'KRW',ns:'eaa3e2c8-1af6-49c0-872e-ceef123da520'};
+const PAY_API=PAY.sandbox?'https://sandbox-commerce-api.hiveaxyl.com':'https://commerce-api.hiveaxyl.com';
 const AUTH_MSG={
   missing_field:'요청 정보가 올바르지 않습니다.',missing_app_id:'요청 정보가 올바르지 않습니다.',invalid_parameter:'요청 정보가 올바르지 않습니다.',
   app_not_found:'서비스 연결 설정에 문제가 있습니다.',invalid_client_id:'서비스 연결 설정에 문제가 있습니다.',terminate_service:'서비스 연결 설정에 문제가 있습니다.',
   ip_blocked:'이 IP에서는 로그인할 수 없습니다.',
-  username_verify_failed:'Username 또는 Password가 올바르지 않습니다.',username_already_exists:'이미 사용 중인 Username입니다.',
+  username_verify_failed:'Username 또는 Password가 올바르지 않습니다.',username_already_exists:'이미 사용 중인 Username입니다.',provider_owned_by_other:'이미 사용 중인 Username입니다.',
+  invalid_username_format:'Username 형식이 올바르지 않습니다.',invalid_password_format:'Password 형식이 올바르지 않습니다.',
+  provider_type_already_exists:'이미 Username이 연결된 계정입니다.',provider_already_connected:'이미 Username이 연결된 계정입니다.',
   invalid_grant_key:'계정 생성 설정에 문제가 있습니다.',grant_required_missing:'계정 생성 설정에 문제가 있습니다.',
-  network_error:'네트워크 연결을 확인한 뒤 다시 시도해 주세요.',insecure_context:'이 주소에서는 로그인할 수 없습니다. https 주소로 열어 주세요.'
+  unauthorized:'로그인이 만료되었습니다. 다시 로그인해 주세요.',
+  Unavailable:'네트워크 연결을 확인한 뒤 다시 시도해 주세요.',DeadlineExceeded:'네트워크 연결을 확인한 뒤 다시 시도해 주세요.',
+  Env_InsecureContext:'이 주소에서는 로그인할 수 없습니다. https 주소로 열어 주세요.',
+  sdk_load_failed:'로그인 모듈을 불러오지 못했습니다. 네트워크 연결을 확인한 뒤 새로고침해 주세요.'
+};
+const PAY_MSG={
+  WebAuthPopupBlocked:'브라우저가 결제 창을 막았어요. 팝업을 허용하거나 버튼을 다시 눌러 주세요.',
+  Payment_InProgress:'이미 열려 있는 결제 창이 있어요.',
+  Auth_SessionChanged:'결제 중에 로그인 상태가 바뀌었어요. 결제한 계정으로 다시 로그인해 주세요.',
+  Unavailable:'결제 창을 열지 못했어요. 다시 시도해 주세요.'
 };
 class AuthError extends Error{constructor(code,text){super(code);this.code=code;this.text=text}}
 const authMsg=e=>e instanceof AuthError?e.text||AUTH_MSG[e.code]||`문제가 발생했습니다. (${e.code})`:'문제가 발생했습니다. 다시 시도해 주세요.';
-// 저장소 키: m3dev=deviceKey(기기당 하나, 로그아웃해도 유지) · m3auth=세션 · m3guest=게스트 재로그인 자격
+// SDK 호출 결과가 성공이면 data를 돌려주고, 아니면 코드를 담아 던진다. externalCode는 안내 문구가 있는 값만 쓴다(HTTP 500 같은 값은 정해져 있지 않다).
+function ok(r){
+  if(r.kind==='success')return r.data;
+  if(r.kind==='failure')throw new AuthError(r.error.externalCode&&AUTH_MSG[r.error.externalCode]?r.error.externalCode:r.error.code);
+  throw new AuthError(r.code||'unknown_error');
+}
+// localStorage 키: m3best:<플레이어 ID>=계정별 최고 점수 · m3cont:<플레이어 ID>=보유한 이어서 하기 횟수 · m3paid:<플레이어 ID>=지급을 마친 결제 거래 ID
+// 토큰은 SDK가 메모리에만 둔다(새로고침하면 다시 로그인). 게스트 자격은 sessionStorage(m3guest)에만 둔다.
 const mem={};
 const sget=k=>{try{const v=localStorage.getItem(k);if(v!==null)return v}catch(_){}return k in mem?mem[k]:null};
 const sset=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v)}catch(_){}};
 const sdel=k=>{delete mem[k];try{localStorage.removeItem(k)}catch(_){}};
-const b64u=b=>btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const sha256=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
-const pwHash=async p=>Array.from(await sha256(p),x=>x.toString(16).padStart(2,'0')).join('');
-async function pkce(){const v=b64u(crypto.getRandomValues(new Uint8Array(48)));return {v,c:b64u(await sha256(v))}}
-function deviceKey(){
-  let k=sget('m3dev');
-  if(!k){k=crypto.randomUUID?crypto.randomUUID():'10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));sset('m3dev',k)}
-  return k;
-}
-function jwtSub(t){try{return JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).sub}catch(_){return null}}
-async function api(path,body,token,method='POST'){
-  const headers={Accept:'application/json','Accept-Language':'ko','X-App-Id':AUTH.appId};
-  if(body)headers['Content-Type']='application/json';
-  if(token)headers.Authorization='Bearer '+token;
-  let res;
-  try{res=await fetch(AUTH.api+path,{method,headers,body:body?JSON.stringify(body):undefined})}catch(_){throw new AuthError('network_error')}
-  let p=null;try{p=await res.json()}catch(_){}
-  if(!res.ok)throw new AuthError(p&&p.code||'unknown_error');
-  return p&&p.data||null;
-}
-let session=null,checking=null,authBusy=false;
-try{session=JSON.parse(sget('m3auth'))}catch(_){}
-if(!session||!session.at)session=null;
-function setSession(tok,info){
-  session={at:tok.accessToken,rt:tok.refreshToken||info.rt||null,exp:Date.now()+(tok.expiresIn||3600)*1000,pid:jwtSub(tok.accessToken)||info.pid,name:info.name||'',guest:!!info.guest};
-  sset('m3auth',JSON.stringify(session));
-}
-function clearSession(){session=null;sdel('m3auth')}
-// 로그인 수단 호출 → 일회용 authorizationCode → 토큰 교환. onLogin은 교환 전에 응답을 먼저 넘겨받는다.
-async function signIn(path,extra,info,onLogin){
-  const {v,c}=await pkce();
-  const r=await api(path,{deviceKey:deviceKey(),clientId:AUTH.clientId,codeChallenge:c,codeChallengeMethod:'S256',...extra});
-  if(onLogin)onLogin(r);
-  const tok=await api('/token/v1/issue',{grantType:'authorization_code',clientId:AUTH.clientId,authorizationCode:r.authorizationCode,codeVerifier:v});
-  if(r.isBlock){
-    let b=null;try{b=(await api('/auth/v1/block',null,tok.accessToken,'GET')).block}catch(_){}
-    throw new AuthError('player_blocked',b&&b.message||'이용이 제한된 계정입니다.');
+let memGuest=null;
+function guestCred(){try{const g=JSON.parse(sessionStorage.getItem('m3guest'));if(g&&g.guestPlayerId&&g.guestToken)return g}catch(_){}return memGuest}
+function saveGuest(g){memGuest=g;try{sessionStorage.setItem('m3guest',JSON.stringify(g))}catch(_){}}
+function dropGuest(){memGuest=null;try{sessionStorage.removeItem('m3guest')}catch(_){}}
+// 이전 버전이 localStorage에 두던 세션·게스트 자격·deviceKey를 치운다. 게스트 자격은 이 탭 세션으로 한 번 옮겨 준다.
+try{const o=JSON.parse(localStorage.getItem('m3guest'));if(o&&o.id&&o.token&&!guestCred())saveGuest({guestPlayerId:String(o.id),guestToken:o.token})}catch(_){}
+['m3guest','m3auth','m3dev'].forEach(k=>{try{localStorage.removeItem(k)}catch(_){}});
+
+// SDK 클라이언트는 이 블록 안 변수에만 둔다(window에 두지 않는다).
+let axyl=null,shop=null,sdkError='';
+try{
+  const S=window.HiveAxylSDK;
+  if(!S)sdkError='sdk_load_failed';
+  else{
+    const c=S.createAxyl({appId:AUTH.appId,clientId:AUTH.clientId,language:'ko',modules:{auth:S.auth(),token:S.token(),payment:S.payment(PAY.sandbox?{sandbox:true}:{})}});
+    if(c.kind==='success'){axyl=c.client;shop=createPayment(axyl)}else sdkError=c.error.externalCode||c.error.code;
   }
-  setSession(tok,{pid:r.playerId,...info});
+}catch(e){console.error(e);sdkError='sdk_error'}
+
+// me: 지금 로그인한 플레이어 {pid,name,guest}. gamePid: 진행 중인 판을 시작한 플레이어.
+let me=null,gamePid=null,authBusy=false;
+// 최고 점수는 계정(플레이어 ID)별로 둔다. 로그인 도입 전의 브라우저 기록(m3best)은 이 브라우저에서 처음 로그인한 계정이 이어받는다.
+function loadBest(){
+  best=0;if(!me)return;
+  const k='m3best:'+me.pid,old=+sget('m3best')||0;best=+sget(k)||0;
+  if(old){if(old>best){best=old;sset(k,String(best))}sdel('m3best')}
+}
+const pkceBody=p=>({clientId:AUTH.clientId,codeChallenge:p.challenge,codeChallengeMethod:'S256',deviceKey:axyl.auth.deviceKey()});
+// 로그인 응답의 일회용 authorizationCode로 토큰을 발급하면 SDK가 세션을 시작한다. 이용 제한 계정은 들이지 않는다.
+async function finish(data,verifier,info){
+  ok(await axyl.token.issueToken({body:{grantType:'authorization_code',clientId:AUTH.clientId,authorizationCode:data.authorizationCode,codeVerifier:verifier}},{playerId:String(data.playerId)}));
+  if(data.isBlock){
+    const s=await axyl.auth.getBlockStatus();
+    if(s.kind!=='success'||s.data.isBlocked){
+      me=null;await axyl.auth.logoutPlayer();
+      throw new AuthError('player_blocked',s.kind==='success'&&s.data.block&&s.data.block.message||'이용이 제한된 계정입니다.');
+    }
+  }
+  me={pid:String(axyl.session.playerId()||data.playerId),name:'',guest:false,...info};
+  onSignedIn();
 }
 async function guestLogin(){
-  let gs=null;try{gs=JSON.parse(sget('m3guest'))}catch(_){}
-  if(gs&&gs.id&&gs.token){
-    try{return await signIn('/auth/v1/guest/login',{guestPlayerId:gs.id,guestToken:gs.token},{guest:true})}
-    catch(e){if(e.code!=='invalid_guest_token')throw e;sdel('m3guest')}
+  const g=guestCred();
+  if(g){
+    const p=await axyl.auth.newPkce();
+    const r=await axyl.auth.loginGuest({body:{guestPlayerId:String(g.guestPlayerId),guestToken:g.guestToken,...pkceBody(p)}});
+    if(r.kind==='success')return finish(r.data,p.verifier,{guest:true});
+    if(!(r.kind==='outcome'&&r.code==='invalid_guest_token'))ok(r);
+    dropGuest();
   }
-  // guestToken은 이 게스트 계정으로 다시 들어오는 유일한 자격이라 토큰 교환보다 먼저 저장한다.
-  await signIn('/auth/v1/guest',{},{guest:true},r=>sset('m3guest',JSON.stringify({id:r.playerId,token:r.guestToken})));
+  const p=await axyl.auth.newPkce();
+  const d=ok(await axyl.auth.createGuest({body:pkceBody(p)}));
+  // guestToken은 이 게스트 계정으로 다시 들어오는 유일한 자격이라 토큰 발급보다 먼저 보관한다.
+  saveGuest({guestPlayerId:String(d.playerId),guestToken:d.guestToken});
+  await finish(d,p.verifier,{guest:true});
 }
-async function checkSession(){
-  if(!session)return false;
-  if(Date.now()<session.exp-60000)return true;
-  if(session.rt){
-    try{setSession(await api('/token/v1/issue',{grantType:'refresh_token',clientId:AUTH.clientId,refreshToken:session.rt}),session);return true}
-    catch(e){if(e.code==='network_error')return true}
-  }
-  clearSession();return false;
+// Password는 입력한 그대로 넘긴다. SDK가 SHA-256으로 해시해 보낸다.
+async function usernameLogin(u,pw){
+  const p=await axyl.auth.newPkce();
+  await finish(ok(await axyl.auth.loginUsername({body:{username:u,password:pw,...pkceBody(p)}})),p.verifier,{name:u});
 }
-const ensureSession=()=>checking||(checking=checkSession().finally(()=>{checking=null}));
+// 계정만 만든다(자동 로그인 아님). 응답의 authorizationCode는 쓰지 않는다.
+async function usernameSignup(u,pw){
+  const p=await axyl.auth.newPkce();
+  ok(await axyl.auth.createUsername({body:{username:u,password:pw,...pkceBody(p)}}));
+}
+// 게스트 승격: 로그인된 게스트 계정에 Username을 연결한다. 플레이어 ID는 그대로이고, 첫 연결과 함께 guestToken은 무효가 된다.
+async function linkUsername(u,pw){
+  if(!me||!me.guest||!axyl.session.isSignedIn()){me=null;throw new AuthError('unauthorized')}
+  const pid=me.pid,linked=name=>{const g=guestCred();if(g&&String(g.guestPlayerId)===pid)dropGuest();if(me&&me.pid===pid)me={...me,guest:false,name}};
+  try{ok(await axyl.auth.linkProvider({body:{providerId:'USERNAME',providerUserId:u,providerToken:pw}}))}
+  catch(e){if(e.code==='provider_type_already_exists'||e.code==='provider_already_connected')linked('');throw e}
+  linked(u);
+}
 
-const dlg=$('auth'),fLogin=$('flogin'),fSignup=$('fsignup'),tmsg=$('tmsg'),amsg=$('amsg');
+const dlg=$('auth'),fLogin=$('flogin'),fSignup=$('fsignup'),tmsg=$('tmsg'),amsg=$('amsg'),omsg=$('omsg');
+const onTitle=()=>!titleEl.classList.contains('off');
 function setMsg(el,text,kind){el.textContent=text||'';el.dataset.k=kind||''}
 function renderAuth(){
-  const on=!!session;
+  const on=!!me;loadBest();
   $('play').hidden=$('acct').hidden=!on;$('login').hidden=$('guest').hidden=on;
-  $('who').textContent=on?(session.guest?'게스트로 로그인됨':`${session.name} 님`):'';
+  $('link').hidden=$('relog').hidden=!(on&&me.guest);$('logout').hidden=!(on&&!me.guest);
+  $('who').textContent=on?(me.guest?'게스트로 로그인됨':me.name?`${me.name} 님`:'로그인됨'):'';
+  $('tbest').textContent=best>0?`최고 ${best.toLocaleString('ko-KR')}점`:'';
 }
-function authMode(signup){
-  fLogin.hidden=signup;fSignup.hidden=!signup;fLogin.reset();fSignup.reset();setMsg(amsg);
-  $('atitle').textContent=signup?'새 계정 만들기':'로그인';
-  $('aswitch').textContent=signup?'로그인으로 돌아가기':'새 계정 만들기';
-  $(signup?'su':'lu').focus();
+let amode='login';
+function authMode(m){
+  const login=m==='login',link=m==='link';amode=m;
+  fLogin.hidden=!login;fSignup.hidden=login;fLogin.reset();fSignup.reset();setMsg(amsg);
+  $('atitle').textContent=login?'로그인':link?'계정으로 전환':'새 계정 만들기';
+  $('sbtn').textContent=link?'계정으로 전환':'새 계정 만들기';
+  $('ahint').hidden=!link;$('aswitch').hidden=link;
+  $('aswitch').textContent=login?'새 계정 만들기':'로그인으로 돌아가기';
+  $(login?'lu':'su').focus();
 }
 async function authRun(el,fn){
   if(authBusy)return false;
   authBusy=true;titleEl.setAttribute('aria-busy','true');dlg.setAttribute('aria-busy','true');setMsg(el,'확인하는 중…');
   try{
-    if(!(window.crypto&&crypto.subtle))throw new AuthError('insecure_context');
+    if(!axyl)throw new AuthError(sdkError);
     await fn();setMsg(el);return true;
   }catch(e){
     if(!(e instanceof AuthError))console.error(e);
     setMsg(el,authMsg(e),'err');return false;
   }finally{authBusy=false;titleEl.removeAttribute('aria-busy');dlg.removeAttribute('aria-busy')}
 }
-$('login').addEventListener('click',()=>{setMsg(tmsg);dlg.showModal();authMode(false)});
+// 세션이 끝나면(로그아웃, 다른 곳에서 로그인해 갱신이 거절된 경우 등) 로그인 화면으로 되돌린다. 진행 중인 판은 그대로 둔다.
+if(axyl)axyl.session.on('change',({state})=>{
+  uuid=null;
+  if(state!=='signedOut')return;
+  me=null;product=null;
+  if(onTitle())renderAuth();else updateContinue();
+});
+const openLogin=()=>{setMsg(tmsg);dlg.showModal();authMode('login')};
+$('login').addEventListener('click',openLogin);
+$('relog').addEventListener('click',openLogin);
+$('link').addEventListener('click',()=>{setMsg(tmsg);dlg.showModal();authMode('link')});
 $('aclose').addEventListener('click',()=>dlg.close());
-$('aswitch').addEventListener('click',()=>{if(!authBusy)authMode(fSignup.hidden)});
+$('aswitch').addEventListener('click',()=>{if(!authBusy)authMode(amode==='login'?'signup':'login')});
 fLogin.addEventListener('submit',async e=>{
   e.preventDefault();const u=$('lu').value.trim(),p=$('lp').value;
-  if(!await authRun(amsg,async()=>signIn('/auth/v1/username/login',{username:u,password:await pwHash(p)},{name:u})))return;
+  if(!await authRun(amsg,()=>usernameLogin(u,p)))return;
   dlg.close();fLogin.reset();renderAuth();$('play').focus({preventScroll:true});
 });
 fSignup.addEventListener('submit',async e=>{
   e.preventDefault();const u=$('su').value.trim(),p=$('sp').value;
-  // 계정만 만든다(자동 로그인 아님). 이 PKCE 쌍은 요청 형식을 맞추는 일회용이고 응답의 code는 쓰지 않는다.
-  if(!await authRun(amsg,async()=>api('/auth/v1/username',{deviceKey:deviceKey(),username:u,password:await pwHash(p),clientId:AUTH.clientId,codeChallenge:(await pkce()).c,codeChallengeMethod:'S256'})))return;
-  authMode(false);$('lu').value=u;setMsg(amsg,'계정이 생성되었습니다. 로그인해 주세요.','ok');$('lp').focus();
+  if(amode==='link'){
+    const done=await authRun(amsg,()=>linkUsername(u,p));
+    if(!done&&me)return;
+    dlg.close();fSignup.reset();renderAuth();updateContinue();
+    if(!done){setMsg(tmsg,AUTH_MSG.unauthorized,'err');return}
+    setMsg(onTitle()?tmsg:omsg,'계정으로 전환했습니다. 다음부터 이 Username으로 로그인하세요.','ok');
+    if(onTitle())$('play').focus({preventScroll:true});
+    return;
+  }
+  if(!await authRun(amsg,()=>usernameSignup(u,p)))return;
+  authMode('login');$('lu').value=u;setMsg(amsg,'계정이 생성되었습니다. 로그인해 주세요.','ok');$('lp').focus();
 });
 $('guest').addEventListener('click',async()=>{
   if(soundOn)audio();
   if(await authRun(tmsg,guestLogin)){renderAuth();startGame()}
 });
-$('logout').addEventListener('click',()=>{
-  // 세션만 지운다. deviceKey와 게스트 자격은 로그아웃과 무관하게 유지한다.
-  const s=session;clearSession();renderAuth();setMsg(tmsg);$('login').focus({preventScroll:true});
-  if(s)api('/auth/v1/session/logout',{},s.at).catch(()=>{});
+// 로그아웃은 서버가 확인하면, 또는 네트워크 실패여도 SDK가 세션을 지운다. 게스트 전용 계정은 로그아웃할 수 없어 버튼을 보이지 않는다.
+$('logout').addEventListener('click',async()=>{
+  if(!await authRun(tmsg,async()=>{const r=await axyl.auth.logoutPlayer();if(axyl.session.isSignedIn())ok(r)}))return;
+  me=null;renderAuth();$('login').focus({preventScroll:true});
 });
+
+/* 이어서 하기 — 시간이 끝났을 때 결제하면 점수와 판을 유지한 채 시간을 더해 이어 간다. 한 판에 한 번. */
+let product=null,uuid=null,contUsed=false,gameSeq=0,paying=false,recovering=false,stopReturn=null;
+const credits=pid=>Math.max(0,+sget('m3cont:'+pid)||0);
+const setCredits=(pid,n)=>n>0?sset('m3cont:'+pid,String(n)):sdel('m3cont:'+pid);
+function paidList(pid){try{const a=JSON.parse(sget('m3paid:'+pid));if(Array.isArray(a))return a}catch(_){}return []}
+// 로그인 상태가 바뀌면(같은 플레이어의 재로그인 포함) 그 전에 받은 구매는 보내지도 닫지도 않는다.
+function watchSignIn(){let changed=false;const stop=axyl.session.on('change',()=>{changed=true});return {get changed(){return changed||axyl.isDisposed()},stop}}
+function onSignedIn(){
+  const pid=me.pid;product=null;uuid=null;
+  // accountUuid는 결제 버튼을 누르기 전에 미리 계산해 둔다. 클릭 처리 중에 await하면 결제 창이 열리지 않는다.
+  accountUuid(PAY.ns,pid).then(u=>{if(me&&me.pid===pid)uuid=u},()=>{});
+  loadProduct();recover();
+}
+async function loadProduct(){
+  if(!shop||!me)return;
+  const r=await shop.listProducts({country:PAY.country,language:PAY.language,currency:PAY.currency});
+  // 가격을 확인하지 못한 상품은 팔지 않는다.
+  if(r.kind==='success'){const p=r.products.find(x=>x.productId===PAY.productId);product=p&&typeof p.price==='number'&&p.currency?p:null}
+  updateContinue();
+}
+function updateContinue(){
+  const b=$('cont'),can=over&&time<=0&&!contUsed&&!!me&&me.pid===gamePid,have=can?credits(me.pid):0;
+  b.hidden=!(can&&(have>0||product));b.disabled=paying;
+  if(b.hidden)return;
+  b.textContent=have>0?`이어서 하기 (+${PAY.seconds}초)`:`이어서 하기 · ${product.displayPrice||product.price.toLocaleString('ko-KR')+' '+product.currency} (+${PAY.seconds}초)`;
+}
+async function resume(){
+  over=false;time=PAY.seconds;lastTick=0;$('over').hidden=true;$('recheck').hidden=true;setMsg(omsg);hud();
+  if(!findMove()){busy=true;await shuffle();busy=false}
+  armHint();startClock();
+}
+function useContinue(){setCredits(me.pid,credits(me.pid)-1);contUsed=true;updateContinue();resume()}
+// 결제나 확인이 끝난 뒤: 같은 판이 아직 끝난 채로 있고 보유 횟수가 생겼으면 바로 이어 간다.
+function settle(seq){
+  updateContinue();
+  if(me&&seq===gameSeq&&over&&time<=0&&!contUsed&&me.pid===gamePid&&credits(me.pid)>0)useContinue();
+}
+// 영수증 검증과 지급. 서버가 없어 검증 API를 브라우저에서 결제한 플레이어의 토큰으로 직접 부른다.
+// 지급은 보유한 이어서 하기 횟수를 올리는 것이고, 지급한 거래는 m3paid에 적어 두 번 지급하지 않는다. 지급한 뒤에만 구매를 닫는다.
+async function grant(purchase,watch,requestType){
+  if(watch.changed||!me)return;
+  const pid=me.pid,tok=await axyl.session.getAccessToken();
+  if(watch.changed||!tok)return;
+  const id=uuid||await accountUuid(PAY.ns,pid);
+  if(watch.changed||!id)return;
+  let v=null;
+  try{
+    const res=await fetch(PAY_API+'/payment/v1/purchase/verify',{method:'POST',
+      headers:{'Content-Type':'application/json',Accept:'application/json','X-App-Id':AUTH.appId,Authorization:'Bearer '+tok},
+      body:JSON.stringify({providerId:'PG',axylReceipt:purchase.axylReceipt,productId:purchase.productId,accountUuid:id,requestType})});
+    if(res.ok)v=(await res.json()).data;
+  }catch(_){}
+  if(watch.changed||!v)return;
+  // 취소된 결제나 이 게임이 모르는 상품은 지급하지 않고 닫지도 않는다.
+  const tx=v.hiveAxylTransactionId,qty=v.hiveAxylQuantity>0?v.hiveAxylQuantity:1;
+  if(v.hiveAxylPurchaseCancelState===1||v.hiveAxylProductId!==PAY.productId||!tx)return;
+  const paid=paidList(pid),fresh=!paid.includes(tx);
+  if(fresh){setCredits(pid,credits(pid)+qty);sset('m3paid:'+pid,JSON.stringify([...paid,tx].slice(-50)))}
+  const c=await shop.closePurchase(purchase);
+  // 닫지 못한 구매는 다음 조회에 다시 나오고, m3paid 덕분에 다시 지급되지 않는다. 결과 전체는 남기지 않는다(영수증이 들어 있을 수 있다).
+  if(c.kind!=='success')console.warn('closePurchase',c.step,c.kind==='failure'?c.error.code:c.code);
+  else if(fresh&&!watch.changed)axyl.payment.itemResult({body:{axylTransactionId:tx,status:1,assets:[{assetId:PAY.productId,assetName:'이어서 하기',quantity:qty}]}}).catch(()=>{});
+}
+// 결제는 끝났지만 아직 지급하지 않은 구매를 찾아 지급한다. 로그인 직후, 결제 뒤, '결제 다시 확인'에서 부른다. 한 번에 하나만 돈다.
+async function recover(){
+  if(!shop||!me||recovering)return false;
+  recovering=true;const watch=watchSignIn();
+  try{
+    const r=await shop.recoverPurchases({country:PAY.country,language:PAY.language});
+    if(r.kind==='success')for(const p of r.purchases)await grant(p,watch,2);
+    return r.kind==='success'||(r.kind==='businessOutcome'&&r.code==='payment_resource_not_found');
+  }catch(e){console.error(e);return false}
+  finally{watch.stop();recovering=false}
+}
+// 결제 창이 닫힌 것처럼 보여도 결제가 나중에 끝날 수 있다. 플레이어가 다음에 이 탭으로 돌아올 때 한 번 더 찾아본다.
+function armReturn(){
+  if(stopReturn)stopReturn();
+  stopReturn=pageReturn(()=>{
+    if(paying||!me)return;
+    stopReturn();stopReturn=null;const seq=gameSeq;recover().then(()=>settle(seq));
+  });
+}
+async function handlePayment(r,watch){
+  if(r.purchase){
+    // success이거나, 결제는 찾았지만 기록 단계에서 멈춘 경우다. 결제 확정이 아니므로 검증부터 한다.
+    await grant(r.purchase,watch,1);
+    if(!(watch.changed&&!axyl.session.isSignedIn()))await recover();
+    if(me&&credits(me.pid)>0)setMsg(omsg);
+    else{setMsg(omsg,'결제를 확인하지 못했어요. 잠시 뒤 다시 확인해 주세요.','err');$('recheck').hidden=false}
+    return;
+  }
+  if(r.kind==='notFound'||(r.kind==='businessOutcome'&&r.code==='payment_resource_not_found')){
+    setMsg(omsg,'결제를 찾지 못했어요. 결제를 마쳤다면 아래 버튼으로 다시 확인해 주세요.');$('recheck').hidden=false;return;
+  }
+  const code=r.kind==='failure'?(r.error.externalCode&&PAY_MSG[r.error.externalCode]?r.error.externalCode:r.error.code):r.code;
+  if(code==='Cancelled')return setMsg(omsg);
+  setMsg(omsg,PAY_MSG[code]||`결제를 진행하지 못했어요. (${code})`,'err');
+  if(code==='Auth_SessionChanged'&&axyl.session.isSignedIn())await recover();
+}
+function buy(p){
+  // 브라우저는 클릭을 처리하는 동안에만 창을 연다. openPayment 앞에는 await를 두지 않는다.
+  const seq=gameSeq,watch=watchSignIn();
+  paying=true;$('recheck').hidden=true;setMsg(omsg,'열린 결제 창에서 결제를 마쳐 주세요.');updateContinue();
+  let again=false;
+  shop.openPayment({productId:p.productId,price:p.price,currency:p.currency,country:PAY.country,language:PAY.language,...(uuid?{accountUuid:uuid}:{})})
+    .then(r=>{
+      again=r.kind==='notFound'||r.purchase!==undefined||(r.kind==='businessOutcome'&&r.code==='payment_resource_not_found')
+        ||(r.kind==='failure'&&(r.step==='restore'||(r.step==='storePurchase'&&r.error.code==='Cancelled')));
+      return handlePayment(r,watch);
+    })
+    .catch(e=>{console.error(e);setMsg(omsg,'결제를 진행하지 못했어요.','err')})
+    .finally(()=>{watch.stop();paying=false;if(again)armReturn();settle(seq)});
+}
+$('cont').addEventListener('click',()=>{
+  if(!over||contUsed||!me||paying)return;
+  if(credits(me.pid)>0)return useContinue();
+  if(!product||!shop)return;
+  // 게스트 자격은 탭을 닫으면 사라져 결제한 구매를 되찾을 수 없으므로, 계정으로 전환한 뒤에 결제하게 한다.
+  if(me.guest){setMsg(omsg,'게스트는 먼저 계정으로 전환해야 결제할 수 있어요.');dlg.showModal();authMode('link');return}
+  buy(product);
+});
+$('recheck').addEventListener('click',async()=>{
+  if(paying||recovering||!me)return;
+  const seq=gameSeq;setMsg(omsg,'결제를 확인하는 중…');
+  const done=await recover();
+  if(me&&credits(me.pid)>0){setMsg(omsg);$('recheck').hidden=true}
+  else setMsg(omsg,done?'아직 확인된 결제가 없어요.':'결제를 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.',done?'':'err');
+  settle(seq);
+});
+
 function showTitle(){
-  $('tbest').textContent=best>0?`최고 ${best.toLocaleString('ko-KR')}점`:'';
   renderAuth();
-  titleEl.classList.remove('off');mainEl.inert=true;$(session?'play':'login').focus({preventScroll:true});
+  titleEl.classList.remove('off');mainEl.inert=true;$(me?'play':'login').focus({preventScroll:true});
 }
 function startGame(){
-  if(!session||titleEl.classList.contains('off'))return;
+  if(!me||!onTitle())return;
   if(soundOn)audio();
-  titleEl.classList.add('off');mainEl.inert=false;init(true);
+  gamePid=me.pid;titleEl.classList.add('off');mainEl.inert=false;init(true);
 }
-$('play').addEventListener('click',async()=>{
-  if(soundOn)audio();
-  if(await ensureSession())return startGame();
-  renderAuth();setMsg(tmsg,'로그인이 만료되었습니다. 다시 로그인해 주세요.','err');$('login').focus({preventScroll:true});
+$('play').addEventListener('click',()=>{
+  if(me&&axyl&&axyl.session.isSignedIn())return startGame();
+  me=null;renderAuth();setMsg(tmsg,AUTH_MSG.unauthorized,'err');$('login').focus({preventScroll:true});
 });
 $('home').addEventListener('click',()=>{if(busy)return;clearHint();select(null);init();showTitle()});
 init();showTitle();
-// 저장된 세션이 만료됐으면 갱신해 보고, 안 되면 로그인 화면으로 되돌린다.
-ensureSession().then(ok=>{if(!ok&&!$('play').hidden){renderAuth();$('login').focus({preventScroll:true})}});
+if(!axyl)setMsg(tmsg,AUTH_MSG[sdkError]||`로그인을 사용할 수 없습니다. (${sdkError})`,'err');
 }
 </script>
 </body>
