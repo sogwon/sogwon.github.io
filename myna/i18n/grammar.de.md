@@ -181,7 +181,7 @@ Ein unbekannter Methodenname, eine falsche Anzahl von Argumenten und `xs.shift` 
 | `type(value)` | Der Typname als String |
 | `split(string, separator)` | Eine Liste der Teile des Strings |
 | `args()` | Die Argumente, die beim Start nach dem Skriptnamen angegeben wurden (eine Liste von Strings) |
-| `input()`, `input(prompt text)` | Während der Ausführung eine Zeile lesen. Immer ein String (`""` am Ende der Eingabe) |
+| `input()`, `input(prompt text)` | Während der Ausführung eine Zeile lesen, als String ohne Zeilenumbruch. Eine leere Zeile ist `""`; am Ende der Eingabe `nil` |
 | `log(value, ...)` | Eine Zeile nur in die Logdatei schreiben, ohne sie auf dem Bildschirm auszugeben |
 | `sleep(seconds)` | So lange pausieren. Bruchteile sind erlaubt |
 | `await(value, ...)` | Auf jedes ausstehende `async ask` unter den Werten warten, auch auf solche in Listen und Maps. Gibt `nil` zurück |

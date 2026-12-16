@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # één regel lezen. Altijd een string
+let name = input("Name: ")           # één regel als string lezen
 let age = int(input("Age: "))        # omzetten om het als getal te gebruiken
 log("received", name, age)           # alleen naar het logbestand schrijven, niet naar het scherm
 sleep(0.5)                           # 0.5 seconden pauzeren
+```
+
+Als de invoer op is, geeft `input()` `nil` terug. Om tekst te lezen die via een pipe binnenkomt (`cat notes.txt | ./myna count.myn`), lees je tot dan:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # een lege regel is "" en stopt de lus dus niet
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Alles wat tijdens het uitvoeren op het scherm verschijnt, wordt **automatisch ook naar het logbestand geschreven.**

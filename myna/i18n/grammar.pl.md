@@ -181,7 +181,7 @@ Nieznana nazwa metody, błędna liczba argumentów i `xs.shift` bez nawiasów s�
 | `type(value)` | Nazwa typu jako ciąg znaków |
 | `split(string, separator)` | Lista fragmentów ciągu znaków |
 | `args()` | Argumenty podane przy uruchomieniu po nazwie skryptu (lista ciągów znaków) |
-| `input()`, `input(prompt text)` | Wczytuje jeden wiersz w trakcie wykonania. Zawsze ciąg znaków (`""` na końcu wejścia) |
+| `input()`, `input(prompt text)` | Wczytuje jeden wiersz w trakcie wykonania, jako ciąg znaków bez znaku końca wiersza. Pusty wiersz to `""`; na końcu wejścia `nil` |
 | `log(value, ...)` | Zapisuje jeden wiersz tylko do pliku logu, bez wypisywania go na ekranie |
 | `sleep(seconds)` | Wstrzymuje działanie na podany czas. Ułamki są dozwolone |
 | `await(value, ...)` | Czeka na każde oczekujące `async ask` wśród wartości, także te wewnątrz list i map. Zwraca `nil` |

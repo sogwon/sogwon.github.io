@@ -181,7 +181,7 @@ Nama metode yang tidak dikenal, jumlah argumen yang salah, dan `xs.shift` tanpa 
 | `type(value)` | Nama tipe sebagai string |
 | `split(string, separator)` | List berisi potongan-potongan string |
 | `args()` | Argumen yang ditulis setelah nama skrip saat dijalankan (list berisi string) |
-| `input()`, `input(prompt text)` | Membaca satu baris saat program berjalan. Selalu string (`""` di akhir input) |
+| `input()`, `input(prompt text)` | Membaca satu baris saat program berjalan, sebagai string tanpa pemisah baris. Baris kosong adalah `""`; di akhir input, `nil` |
 | `log(value, ...)` | Menulis satu baris hanya ke file log, tanpa mencetaknya ke layar |
 | `sleep(seconds)` | Berhenti sejenak selama itu. Pecahan diperbolehkan |
 | `await(value, ...)` | Menunggu setiap `async ask` yang tertunda di antara nilai-nilai itu, termasuk yang ada di dalam list dan map. Mengembalikan `nil` |

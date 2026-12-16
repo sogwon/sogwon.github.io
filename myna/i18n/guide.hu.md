@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # egy sor beolvasása. Mindig sztring
+let name = input("Name: ")           # egy sor beolvasása sztringként
 let age = int(input("Age: "))        # átalakítás, hogy számként használható legyen
 log("received", name, age)           # csak a naplófájlba ír, a képernyőre nem
 sleep(0.5)                           # szünet 0.5 másodpercig
+```
+
+Amikor a bemenet elfogy, az `input()` `nil`-t ad vissza. Csővezetéken átadott szöveg (`cat notes.txt | ./myna count.myn`) beolvasásához addig olvass:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # az üres sor "", így nem állítja le a ciklust
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Minden, ami futás közben megjelenik a képernyőn, **automatikusan a naplófájlba is bekerül.**

@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # bir satır oku. Her zaman bir dizedir
+let name = input("Name: ")           # bir satırı dize olarak oku
 let age = int(input("Age: "))        # sayı olarak kullanmak için dönüştür
 log("received", name, age)           # ekrana değil, yalnızca günlük dosyasına yaz
 sleep(0.5)                           # 0.5 saniye bekle
+```
+
+Girdi bittiğinde `input()` `nil` döndürür. Boru ile gönderilen metni (`cat notes.txt | ./myna count.myn`) okumak için o ana kadar okuyun:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # boş satır "" olduğu için döngüyü durdurmaz
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Çalışma sırasında ekranda görünen her şey **otomatik olarak günlük dosyasına da yazılır.**

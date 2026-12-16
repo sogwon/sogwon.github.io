@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # এক লাইন পড়া। সবসময় স্ট্রিং
+let name = input("Name: ")           # এক লাইন স্ট্রিং হিসেবে পড়া
 let age = int(input("Age: "))        # নাম্বার হিসেবে ব্যবহার করতে কনভার্ট করা
 log("received", name, age)           # শুধু লগ ফাইলে লেখা, স্ক্রিনে নয়
 sleep(0.5)                           # 0.5 সেকেন্ড থামা
+```
+
+ইনপুট শেষ হলে `input()` `nil` ফেরত দেয়। পাইপ করে পাঠানো লেখা (`cat notes.txt | ./myna count.myn`) পড়তে, ততক্ষণ পর্যন্ত পড়ুন:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # খালি লাইন হলো "", তাই এতে লুপ থামে না
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 রান চলাকালে স্ক্রিনে যা কিছু দেখা যায়, তার সবই **নিজে থেকেই লগ ফাইলেও লেখা হয়।**

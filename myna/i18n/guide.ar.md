@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # قراءة سطر واحد. دائمًا سلسلة نصية
+let name = input("Name: ")           # قراءة سطر واحد كسلسلة نصية
 let age = int(input("Age: "))        # تحويله لاستخدامه رقمًا
 log("received", name, age)           # الكتابة في ملف السجل فقط، لا على الشاشة
 sleep(0.5)                           # توقف مؤقت مدة 0.5 ثانية
+```
+
+عندما ينتهي الإدخال، تعيد `input()` القيمة `nil`. لقراءة نص ممرَّر عبر أنبوب (`cat notes.txt | ./myna count.myn`)، اقرأ حتى ذلك الحين:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # السطر الفارغ هو ""، فلا يوقف الحلقة
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 كل ما يظهر على الشاشة أثناء التشغيل **يُكتب تلقائيًّا في ملف السجل أيضًا.**

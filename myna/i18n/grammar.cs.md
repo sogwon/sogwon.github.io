@@ -181,7 +181,7 @@ Neznámý název metody, špatný počet argumentů a `xs.shift` bez závorek js
 | `type(value)` | Název typu jako řetězec |
 | `split(string, separator)` | Seznam částí řetězce |
 | `args()` | Argumenty zapsané při spuštění za názvem skriptu (seznam řetězců) |
-| `input()`, `input(prompt text)` | Za běhu přečte jeden řádek. Vždy řetězec (`""` na konci vstupu) |
+| `input()`, `input(prompt text)` | Za běhu přečte jeden řádek jako řetězec bez konce řádku. Prázdný řádek je `""`; na konci vstupu `nil` |
 | `log(value, ...)` | Zapíše jeden řádek jen do souboru logu, bez výpisu na obrazovku |
 | `sleep(seconds)` | Pozastaví běh na danou dobu. Desetinná čísla jsou povolena |
 | `await(value, ...)` | Počká na všechna čekající `async ask` mezi hodnotami, včetně těch uvnitř seznamů a map. Vrací `nil` |

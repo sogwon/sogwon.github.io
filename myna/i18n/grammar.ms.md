@@ -181,7 +181,7 @@ Nama kaedah yang tidak dikenali, bilangan argumen yang salah dan `xs.shift` tanp
 | `type(value)` | Nama jenis sebagai rentetan |
 | `split(string, separator)` | Senarai bahagian-bahagian rentetan |
 | `args()` | Argumen yang ditulis selepas nama skrip semasa dilancarkan (senarai rentetan) |
-| `input()`, `input(prompt text)` | Baca satu baris semasa larian. Sentiasa rentetan (`""` pada hujung input) |
+| `input()`, `input(prompt text)` | Baca satu baris semasa larian, sebagai rentetan tanpa pemisah baris. Baris kosong ialah `""`; pada hujung input, `nil` |
 | `log(value, ...)` | Tulis satu baris ke fail log sahaja, tanpa mencetaknya ke skrin |
 | `sleep(seconds)` | Jeda selama tempoh itu. Pecahan dibenarkan |
 | `await(value, ...)` | Tunggu setiap `async ask` yang tertunda antara nilai-nilai itu, termasuk yang di dalam senarai dan peta. Mengembalikan `nil` |

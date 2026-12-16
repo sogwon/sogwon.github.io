@@ -181,7 +181,7 @@ print(add(1, 2))
 | `type(value)` | 以字串形式給出型別名稱 |
 | `split(string, separator)` | 由字串各片段組成的串列 |
 | `args()` | 啟動時寫在腳本名稱之後的引數（字串的串列） |
-| `input()`、`input(prompt text)` | 執行時讀取一行。一律是字串（輸入結束時為 `""`） |
+| `input()`、`input(prompt text)` | 執行時讀取一行，作為不含換行字元的字串。空行是 `""`；輸入結束時為 `nil` |
 | `log(value, ...)` | 只在日誌檔寫入一行，不印到螢幕上 |
 | `sleep(seconds)` | 暫停指定的時間。可以是小數 |
 | `await(value, ...)` | 等待這些值中所有待定的 `async ask`，包括串列和映射內部的。傳回 `nil` |

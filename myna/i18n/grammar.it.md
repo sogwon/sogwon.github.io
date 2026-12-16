@@ -181,7 +181,7 @@ Un nome di metodo sconosciuto, un numero sbagliato di argomenti e `xs.shift` sen
 | `type(value)` | Il nome del tipo come stringa |
 | `split(string, separator)` | Una lista dei pezzi della stringa |
 | `args()` | Gli argomenti scritti dopo il nome dello script all'avvio (una lista di stringhe) |
-| `input()`, `input(prompt text)` | Legge una riga durante l'esecuzione. Sempre una stringa (`""` alla fine dell'input) |
+| `input()`, `input(prompt text)` | Legge una riga durante l'esecuzione, come stringa senza il ritorno a capo. Una riga vuota è `""`; alla fine dell'input, `nil` |
 | `log(value, ...)` | Scrive una riga solo nel file di log, senza stamparla sullo schermo |
 | `sleep(seconds)` | Si ferma per quel tempo. Sono ammesse le frazioni |
 | `await(value, ...)` | Aspetta tutti gli `async ask` in sospeso tra i valori, compresi quelli dentro liste e mappe. Restituisce `nil` |

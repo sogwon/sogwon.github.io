@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # přečte jeden řádek. Vždy řetězec
+let name = input("Name: ")           # přečte jeden řádek jako řetězec
 let age = int(input("Age: "))        # převod, aby šla použít jako číslo
 log("received", name, age)           # zapíše jen do souboru logu, ne na obrazovku
 sleep(0.5)                           # pauza 0.5 sekundy
+```
+
+Když vstup dojde, `input()` vrátí `nil`. Text předaný rourou (`cat notes.txt | ./myna count.myn`) čtěte až do té chvíle:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # prázdný řádek je "", takže cyklus nezastaví
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Vše, co se během běhu objeví na obrazovce, se **automaticky zapisuje i do souboru logu.**

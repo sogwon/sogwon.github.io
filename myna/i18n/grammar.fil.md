@@ -181,7 +181,7 @@ Compile error ang hindi kilalang pangalan ng method, maling bilang ng argument, 
 | `type(value)` | Ang pangalan ng type bilang string |
 | `split(string, separator)` | List ng mga piraso ng string |
 | `args()` | Ang mga argument na isinulat pagkatapos ng pangalan ng script noong pinatakbo (list ng mga string) |
-| `input()`, `input(prompt text)` | Magbasa ng isang linya habang tumatakbo. Laging string (`""` sa dulo ng input) |
+| `input()`, `input(prompt text)` | Magbasa ng isang linya habang tumatakbo, bilang string na walang line break. Ang walang-lamang linya ay `""`; sa dulo ng input, `nil` |
 | `log(value, ...)` | Sumulat ng isang linya sa log file lang, nang hindi ito pini-print sa screen |
 | `sleep(seconds)` | Huminto nang ganoon katagal. Puwede ang fraction |
 | `await(value, ...)` | Hintayin ang bawat pending na `async ask` sa mga value, kasama ang nasa loob ng mga list at map. Nagbabalik ng `nil` |

@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # magbasa ng isang linya. Laging string
+let name = input("Name: ")           # magbasa ng isang linya bilang string
 let age = int(input("Age: "))        # i-convert para magamit bilang numero
 log("received", name, age)           # isulat sa log file lang, hindi sa screen
 sleep(0.5)                           # huminto nang 0.5 segundo
+```
+
+Kapag naubos na ang input, ibinabalik ng `input()` ang `nil`. Para basahin ang tekstong ipinasa sa pipe (`cat notes.txt | ./myna count.myn`), magbasa hanggang doon:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # ang walang-lamang linya ay "", kaya hindi nito ititigil ang loop
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Lahat ng lumalabas sa screen habang tumatakbo ay **awtomatikong isinusulat din sa log file.**

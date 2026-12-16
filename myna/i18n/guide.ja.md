@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # 1 行読み込む。常に文字列
+let name = input("Name: ")           # 1 行を文字列として読み込む
 let age = int(input("Age: "))        # 数値として使うには変換する
 log("received", name, age)           # 画面には出さず、ログファイルにだけ書き込む
 sleep(0.5)                           # 0.5 秒間停止する
+```
+
+入力が尽きると `input()` は `nil` を返します。パイプで渡されたテキスト（`cat notes.txt | ./myna count.myn`）は、そこまで読み続けます:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # 空行は "" なのでループは止まらない
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 実行中に画面に表示されたものはすべて、**ログファイルにも自動的に書き込まれます**。

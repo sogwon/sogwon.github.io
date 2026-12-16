@@ -242,10 +242,18 @@ await(summaries)
 <span class="k">print</span>(<span class="k">ask</span>() -&gt; int /* any number */)</pre>
 <h2 id="s10">10. Input, arguments, and logging</h2>
 <pre class="code"><span class="k">let</span> argv = args()                    <span class="c"># ./myna file.myn a 3  →  [&quot;a&quot;, &quot;3&quot;]</span>
-<span class="k">let</span> name = input(<span class="s">&quot;Name: &quot;</span>)           <span class="c"># read one line. Always a string</span>
+<span class="k">let</span> name = input(<span class="s">&quot;Name: &quot;</span>)           <span class="c"># read one line as a string</span>
 <span class="k">let</span> age = int(input(<span class="s">&quot;Age: &quot;</span>))        <span class="c"># convert it to use it as a number</span>
 log(<span class="s">&quot;received&quot;</span>, name, age)           <span class="c"># write to the log file only, not to the screen</span>
 sleep(0.5)                           <span class="c"># pause for 0.5 seconds</span></pre>
+<p>When the input runs out, <code>input()</code> returns <code>nil</code>. To read text piped in (<code>cat notes.txt | ./myna count.myn</code>), read until then:</p>
+<pre class="code"><span class="k">let</span> count = 0
+<span class="k">let</span> line = input()
+<span class="k">while</span> line != <span class="k">nil</span> {                  <span class="c"># an empty line is &quot;&quot;, so it does not stop the loop</span>
+  count = count + 1
+  line = input()
+}
+<span class="k">print</span>(<span class="s">&quot;${count} lines&quot;</span>)</pre>
 <p>Everything that appears on the screen during a run is <strong>also written to the log file automatically.</strong> The log file is created next to the script under the same name (<code>a.myn</code> → <code>a.log</code>), and you can change it with <code>--log</code>.</p>
 <h2 id="s11">11. Freeing variables</h2>
 <p>When you are done with a large value, you can remove the variable with <code>free</code>.</p>

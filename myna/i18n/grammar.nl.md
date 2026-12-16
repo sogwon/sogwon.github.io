@@ -181,7 +181,7 @@ Een onbekende methodenaam, een verkeerd aantal argumenten en `xs.shift` zonder h
 | `type(value)` | De typenaam als string |
 | `split(string, separator)` | Een lijst met de stukken van de string |
 | `args()` | De argumenten die bij het starten na de scriptnaam zijn opgegeven (een lijst van strings) |
-| `input()`, `input(prompt text)` | Tijdens het uitvoeren één regel lezen. Altijd een string (`""` aan het einde van de invoer) |
+| `input()`, `input(prompt text)` | Tijdens het uitvoeren één regel lezen, als string zonder de regeleinde. Een lege regel is `""`; aan het einde van de invoer `nil` |
 | `log(value, ...)` | Eén regel alleen naar het logbestand schrijven, zonder die op het scherm af te drukken |
 | `sleep(seconds)` | Zo lang pauzeren. Breuken zijn toegestaan |
 | `await(value, ...)` | Wachten op elke openstaande `async ask` tussen de waarden, ook die binnen lijsten en maps. Geeft `nil` terug |

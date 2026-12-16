@@ -181,7 +181,7 @@ Um nome de método desconhecido, um número errado de argumentos e `xs.shift` se
 | `type(value)` | O nome do tipo como string |
 | `split(string, separator)` | Uma lista com os pedaços da string |
 | `args()` | Os argumentos escritos depois do nome do script na inicialização (uma lista de strings) |
-| `input()`, `input(prompt text)` | Lê uma linha durante a execução. Sempre uma string (`""` no fim da entrada) |
+| `input()`, `input(prompt text)` | Lê uma linha durante a execução, como string sem a quebra de linha. Uma linha vazia é `""`; no fim da entrada, `nil` |
 | `log(value, ...)` | Grava uma linha só no arquivo de log, sem exibi-la na tela |
 | `sleep(seconds)` | Pausa por esse tempo. Frações são permitidas |
 | `await(value, ...)` | Espera por todos os `async ask` pendentes entre os valores, inclusive os que estão dentro de listas e mapas. Retorna `nil` |

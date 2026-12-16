@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # baca satu baris. Sentiasa rentetan
+let name = input("Name: ")           # baca satu baris sebagai rentetan
 let age = int(input("Age: "))        # tukar untuk digunakan sebagai nombor
 log("received", name, age)           # tulis ke fail log sahaja, bukan ke skrin
 sleep(0.5)                           # jeda selama 0.5 saat
+```
+
+Apabila input habis, `input()` memulangkan `nil`. Untuk membaca teks yang dihantar melalui paip (`cat notes.txt | ./myna count.myn`), baca sehingga itu:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # baris kosong ialah "", jadi ia tidak menghentikan gelung
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Semua yang muncul pada skrin semasa larian **juga ditulis ke fail log secara automatik.**

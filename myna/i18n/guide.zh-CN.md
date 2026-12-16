@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # 读取一行。始终是字符串
+let name = input("Name: ")           # 读取一行，作为字符串
 let age = int(input("Age: "))        # 要当作数字使用，需先转换
 log("received", name, age)           # 只写入日志文件，不显示在屏幕上
 sleep(0.5)                           # 暂停 0.5 秒
+```
+
+输入结束时，`input()` 返回 `nil`。要读取通过管道传入的文本（`cat notes.txt | ./myna count.myn`），就一直读到那时：
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # 空行是 ""，所以不会结束循环
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 运行期间屏幕上出现的所有内容，**也会自动写入日志文件**。

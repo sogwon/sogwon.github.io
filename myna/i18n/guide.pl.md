@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # wczytuje jeden wiersz. Zawsze ciąg znaków
+let name = input("Name: ")           # wczytuje jeden wiersz jako ciąg znaków
 let age = int(input("Age: "))        # konwersja, aby użyć tego jako liczby
 log("received", name, age)           # zapis tylko do pliku logu, nie na ekran
 sleep(0.5)                           # pauza na 0.5 sekundy
+```
+
+Gdy wejście się skończy, `input()` zwraca `nil`. Aby wczytać tekst przekazany potokiem (`cat notes.txt | ./myna count.myn`), czytaj do tego momentu:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # pusty wiersz to "", więc nie zatrzymuje pętli
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Wszystko, co pojawia się na ekranie podczas wykonania, jest **automatycznie zapisywane także do pliku logu.**

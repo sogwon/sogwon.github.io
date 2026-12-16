@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # קריאת שורה אחת. תמיד מחרוזת
+let name = input("Name: ")           # קריאת שורה אחת כמחרוזת
 let age = int(input("Age: "))        # המרה כדי להשתמש בו כמספר
 log("received", name, age)           # כתיבה לקובץ הלוג בלבד, לא למסך
 sleep(0.5)                           # השהיה של 0.5 שניות
+```
+
+כשהקלט נגמר, `input()` מחזירה `nil`. כדי לקרוא טקסט שמועבר בצינור (`cat notes.txt | ./myna count.myn`), קראו עד אז:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # שורה ריקה היא "", ולכן היא לא עוצרת את הלולאה
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 כל מה שמופיע על המסך במהלך ריצה **נכתב אוטומטית גם לקובץ הלוג.**

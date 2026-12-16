@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # lit une ligne. Toujours une chaîne
+let name = input("Name: ")           # lit une ligne sous forme de chaîne
 let age = int(input("Age: "))        # convertissez-la pour l'utiliser comme un nombre
 log("received", name, age)           # écrit seulement dans le fichier journal, pas à l'écran
 sleep(0.5)                           # pause de 0.5 seconde
+```
+
+Quand l'entrée est épuisée, `input()` renvoie `nil`. Pour lire un texte reçu par un tube (`cat notes.txt | ./myna count.myn`), lisez jusque-là :
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # une ligne vide vaut "", elle n'arrête donc pas la boucle
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Tout ce qui s'affiche à l'écran pendant une exécution est **aussi écrit automatiquement dans le fichier journal.**

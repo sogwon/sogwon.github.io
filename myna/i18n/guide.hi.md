@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # एक लाइन पढ़ें। हमेशा स्ट्रिंग
+let name = input("Name: ")           # एक लाइन स्ट्रिंग के रूप में पढ़ें
 let age = int(input("Age: "))        # नंबर की तरह इस्तेमाल करने के लिए कन्वर्ट करें
 log("received", name, age)           # सिर्फ़ लॉग फ़ाइल में लिखें, स्क्रीन पर नहीं
 sleep(0.5)                           # 0.5 सेकंड रुकें
+```
+
+इनपुट खत्म होने पर `input()` `nil` लौटाता है। पाइप से भेजा गया टेक्स्ट (`cat notes.txt | ./myna count.myn`) पढ़ने के लिए, तब तक पढ़ें:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # खाली लाइन "" है, इसलिए लूप नहीं रुकता
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 रन के दौरान स्क्रीन पर जो कुछ भी दिखता है, वह **अपने आप लॉग फ़ाइल में भी लिखा जाता है।**

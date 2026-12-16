@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # eine Zeile lesen. Immer ein String
+let name = input("Name: ")           # eine Zeile als String lesen
 let age = int(input("Age: "))        # umwandeln, um den Wert als Zahl zu verwenden
 log("received", name, age)           # nur in die Logdatei schreiben, nicht auf den Bildschirm
 sleep(0.5)                           # 0.5 Sekunden pausieren
+```
+
+Wenn die Eingabe zu Ende ist, gibt `input()` `nil` zurück. Um per Pipe übergebenen Text zu lesen (`cat notes.txt | ./myna count.myn`), lies bis dahin:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # eine leere Zeile ist "" und beendet die Schleife nicht
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Alles, was während der Ausführung auf dem Bildschirm erscheint, wird **automatisch auch in die Logdatei geschrieben.**

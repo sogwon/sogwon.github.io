@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # đọc một dòng. Luôn là chuỗi
+let name = input("Name: ")           # đọc một dòng dưới dạng chuỗi
 let age = int(input("Age: "))        # chuyển đổi để dùng như một số
 log("received", name, age)           # chỉ ghi vào tệp log, không hiện ra màn hình
 sleep(0.5)                           # tạm dừng 0.5 giây
+```
+
+Khi hết dữ liệu nhập, `input()` trả về `nil`. Để đọc văn bản được truyền qua ống (`cat notes.txt | ./myna count.myn`), hãy đọc cho đến lúc đó:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # dòng trống là "" nên không làm dừng vòng lặp
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Mọi thứ hiện trên màn hình trong lúc chạy **cũng được tự động ghi vào tệp log.**

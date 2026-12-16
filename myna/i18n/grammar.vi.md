@@ -181,7 +181,7 @@ Tên phương thức không tồn tại, sai số lượng đối số, và `xs.
 | `type(value)` | Tên kiểu dưới dạng chuỗi |
 | `split(string, separator)` | Danh sách các đoạn của chuỗi |
 | `args()` | Các đối số viết sau tên script khi khởi chạy (danh sách các chuỗi) |
-| `input()`, `input(prompt text)` | Đọc một dòng trong lúc chạy. Luôn là chuỗi (`""` khi hết dữ liệu nhập) |
+| `input()`, `input(prompt text)` | Đọc một dòng trong lúc chạy, dưới dạng chuỗi không có ký tự xuống dòng. Dòng trống là `""`; khi hết dữ liệu nhập là `nil` |
 | `log(value, ...)` | Ghi một dòng chỉ vào tệp log, không in ra màn hình |
 | `sleep(seconds)` | Tạm dừng trong khoảng thời gian đó. Cho phép số thập phân |
 | `await(value, ...)` | Chờ mọi `async ask` chưa xong trong các giá trị, kể cả những cái nằm trong danh sách và map. Trả về `nil` |

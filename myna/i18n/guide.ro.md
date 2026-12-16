@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # citește o linie. Întotdeauna un șir
+let name = input("Name: ")           # citește o linie ca șir
 let age = int(input("Age: "))        # conversie, pentru a o folosi ca număr
 log("received", name, age)           # scrie doar în fișierul jurnal, nu pe ecran
 sleep(0.5)                           # pauză de 0.5 secunde
+```
+
+Când intrarea se termină, `input()` returnează `nil`. Pentru a citi un text primit printr-un pipe (`cat notes.txt | ./myna count.myn`), citește până atunci:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # o linie goală este "", deci nu oprește bucla
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Tot ce apare pe ecran în timpul unei rulări este **scris automat și în fișierul jurnal.**

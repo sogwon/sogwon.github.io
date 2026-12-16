@@ -181,7 +181,7 @@ Az ismeretlen metódusnév, a hibás argumentumszám és a zárójel nélküli `
 | `type(value)` | A típus neve sztringként |
 | `split(string, separator)` | A sztring darabjainak listája |
 | `args()` | Az indításkor a szkript neve után írt argumentumok (sztringek listája) |
-| `input()`, `input(prompt text)` | Egy sor beolvasása futás közben. Mindig sztring (a bemenet végén `""`) |
+| `input()`, `input(prompt text)` | Egy sor beolvasása futás közben, sztringként, sortörés nélkül. Az üres sor `""`; a bemenet végén `nil` |
 | `log(value, ...)` | Egy sort ír csak a naplófájlba, a képernyőre nem írja ki |
 | `sleep(seconds)` | Ennyi ideig vár. Törtérték is megadható |
 | `await(value, ...)` | Megvárja az értékek között lévő összes függőben lévő `async ask` hívást, a listákban és a leképezésekben lévőket is. `nil` értéket ad vissza |

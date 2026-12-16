@@ -181,7 +181,7 @@ Ett okänt metodnamn, fel antal argument och `xs.shift` utan parenteser är komp
 | `type(value)` | Typnamnet som en sträng |
 | `split(string, separator)` | En lista med strängens delar |
 | `args()` | Argumenten som skrevs efter skriptnamnet vid start (en lista av strängar) |
-| `input()`, `input(prompt text)` | Läs en rad under körning. Alltid en sträng (`""` vid slutet av inmatningen) |
+| `input()`, `input(prompt text)` | Läs en rad under körning, som sträng utan radbrytningen. En tom rad är `""`; vid slutet av inmatningen `nil` |
 | `log(value, ...)` | Skriv en rad enbart till loggfilen, utan att skriva ut den på skärmen |
 | `sleep(seconds)` | Pausa så länge. Decimaler är tillåtna |
 | `await(value, ...)` | Vänta på varje väntande `async ask` bland värdena, även de som ligger i listor och map:ar. Returnerar `nil` |

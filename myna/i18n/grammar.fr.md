@@ -181,7 +181,7 @@ Un nom de méthode inconnu, un nombre d'arguments incorrect et `xs.shift` sans p
 | `type(value)` | Le nom du type sous forme de chaîne |
 | `split(string, separator)` | Une liste des morceaux de la chaîne |
 | `args()` | Les arguments écrits après le nom du script au lancement (une liste de chaînes) |
-| `input()`, `input(prompt text)` | Lit une ligne pendant l'exécution. Toujours une chaîne (`""` en fin de saisie) |
+| `input()`, `input(prompt text)` | Lit une ligne pendant l'exécution, sous forme de chaîne sans le saut de ligne. Une ligne vide vaut `""` ; en fin de saisie, `nil` |
 | `log(value, ...)` | Écrit une ligne dans le fichier journal seulement, sans l'afficher à l'écran |
 | `sleep(seconds)` | Fait une pause de cette durée. Les fractions sont permises |
 | `await(value, ...)` | Attend tous les `async ask` en attente parmi les valeurs, y compris ceux qui se trouvent dans des listes et des dictionnaires. Renvoie `nil` |

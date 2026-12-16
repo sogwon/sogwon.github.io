@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # baca satu baris. Selalu string
+let name = input("Name: ")           # baca satu baris sebagai string
 let age = int(input("Age: "))        # konversi agar bisa dipakai sebagai angka
 log("received", name, age)           # tulis hanya ke file log, tidak ke layar
 sleep(0.5)                           # jeda selama 0.5 detik
+```
+
+Saat input habis, `input()` mengembalikan `nil`. Untuk membaca teks yang dikirim lewat pipe (`cat notes.txt | ./myna count.myn`), baca sampai saat itu:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # baris kosong adalah "", jadi tidak menghentikan perulangan
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Semua yang muncul di layar selama program berjalan **juga ditulis otomatis ke file log.**

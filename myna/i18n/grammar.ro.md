@@ -181,7 +181,7 @@ Un nume de metodă necunoscut, un număr greșit de argumente și `xs.shift` fă
 | `type(value)` | Numele tipului, ca șir |
 | `split(string, separator)` | O listă cu bucățile șirului |
 | `args()` | Argumentele scrise la lansare după numele scriptului (o listă de șiruri) |
-| `input()`, `input(prompt text)` | Citește o linie în timpul rulării. Întotdeauna un șir (`""` la sfârșitul intrării) |
+| `input()`, `input(prompt text)` | Citește o linie în timpul rulării, ca șir fără sfârșitul de linie. O linie goală este `""`; la sfârșitul intrării, `nil` |
 | `log(value, ...)` | Scrie o linie doar în fișierul jurnal, fără a o afișa pe ecran |
 | `sleep(seconds)` | Pauză pe durata dată. Sunt permise fracții |
 | `await(value, ...)` | Așteaptă fiecare `async ask` în așteptare dintre valori, inclusiv pe cele din interiorul listelor și al dicționarelor. Returnează `nil` |

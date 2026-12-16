@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # อ่านหนึ่งบรรทัด เป็นสตริงเสมอ
+let name = input("Name: ")           # อ่านหนึ่งบรรทัดเป็นสตริง
 let age = int(input("Age: "))        # แปลงเพื่อใช้เป็นตัวเลข
 log("received", name, age)           # เขียนลงไฟล์ล็อกเท่านั้น ไม่แสดงบนหน้าจอ
 sleep(0.5)                           # หยุดพัก 0.5 วินาที
+```
+
+เมื่ออินพุตหมด `input()` จะคืนค่า `nil` หากต้องการอ่านข้อความที่ส่งผ่านไปป์ (`cat notes.txt | ./myna count.myn`) ให้อ่านไปจนถึงตอนนั้น:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # บรรทัดว่างคือ "" จึงไม่ทำให้ลูปหยุด
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 ทุกอย่างที่ปรากฏบนหน้าจอระหว่างการรันจะ**ถูกเขียนลงไฟล์ล็อกโดยอัตโนมัติด้วย**

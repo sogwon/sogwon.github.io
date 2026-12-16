@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # خواندن یک خط. همیشه رشته است
+let name = input("Name: ")           # خواندن یک خط به‌صورت رشته
 let age = int(input("Age: "))        # تبدیل برای استفاده به‌صورت عدد
 log("received", name, age)           # نوشتن فقط در فایل لاگ، نه روی صفحه
 sleep(0.5)                           # مکث به مدت 0.5 ثانیه
+```
+
+وقتی ورودی تمام شود، `input()` مقدار `nil` را برمی‌گرداند. برای خواندن متنی که با لوله فرستاده شده (`cat notes.txt | ./myna count.myn`)، تا آن لحظه بخوانید:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # خط خالی "" است، پس حلقه را متوقف نمی‌کند
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 هر چیزی که هنگام اجرا روی صفحه ظاهر می‌شود **به‌طور خودکار در فایل لاگ هم نوشته می‌شود.**

@@ -181,7 +181,7 @@ print(add(1, 2))
 | `type(value)` | 以字符串形式给出类型名 |
 | `split(string, separator)` | 由字符串各片段组成的列表 |
 | `args()` | 启动时写在脚本名之后的参数（字符串列表） |
-| `input()`、`input(prompt text)` | 运行时读取一行。始终是字符串（输入结束时为 `""`） |
+| `input()`、`input(prompt text)` | 运行时读取一行，作为不含换行符的字符串。空行是 `""`；输入结束时为 `nil` |
 | `log(value, ...)` | 只向日志文件写入一行，不打印到屏幕 |
 | `sleep(seconds)` | 暂停指定的时长。可以是小数 |
 | `await(value, ...)` | 等待这些值中所有待定的 `async ask`，包括列表和映射内部的。返回 `nil` |

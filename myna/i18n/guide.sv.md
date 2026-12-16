@@ -326,10 +326,22 @@ print(ask() -> int /* any number */)
 
 ```myna
 let argv = args()                    # ./myna file.myn a 3  →  ["a", "3"]
-let name = input("Name: ")           # läs en rad. Alltid en sträng
+let name = input("Name: ")           # läs en rad som sträng
 let age = int(input("Age: "))        # konvertera för att använda det som ett tal
 log("received", name, age)           # skriv bara till loggfilen, inte till skärmen
 sleep(0.5)                           # pausa i 0.5 sekunder
+```
+
+När indata tar slut returnerar `input()` `nil`. För att läsa text som skickas via en pipe (`cat notes.txt | ./myna count.myn`) läser du fram till dess:
+
+```myna
+let count = 0
+let line = input()
+while line != nil {                  # en tom rad är "", så den stoppar inte loopen
+  count = count + 1
+  line = input()
+}
+print("${count} lines")
 ```
 
 Allt som visas på skärmen under en körning **skrivs också automatiskt till loggfilen.**

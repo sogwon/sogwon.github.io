@@ -181,7 +181,7 @@ Bilinmeyen bir metot adı, yanlış sayıda argüman ve parantezsiz `xs.shift` d
 | `type(value)` | Dize olarak tür adı |
 | `split(string, separator)` | Dizenin parçalarından oluşan bir liste |
 | `args()` | Başlatma sırasında betik adından sonra yazılan argümanlar (dizelerden oluşan bir liste) |
-| `input()`, `input(prompt text)` | Çalışma sırasında bir satır okur. Her zaman bir dizedir (girdinin sonunda `""`) |
+| `input()`, `input(prompt text)` | Çalışma sırasında bir satırı, satır sonu olmadan dize olarak okur. Boş satır `""`; girdinin sonunda `nil` |
 | `log(value, ...)` | Ekrana yazdırmadan yalnızca günlük dosyasına bir satır yazar |
 | `sleep(seconds)` | O süre kadar bekler. Kesirli değerler kullanılabilir |
 | `await(value, ...)` | Listelerin ve eşlemlerin içindekiler de dâhil, değerler arasındaki beklemedeki her `async ask` çağrısını bekler. `nil` döndürür |
