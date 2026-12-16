@@ -235,7 +235,7 @@
       $("doc-title").textContent = doc.title;
       $("doc-toc").innerHTML = doc.toc;
       $("doc-main").innerHTML = doc.body;
-      document.title = doc.title + " — Myna";
+      document.title = doc.title + " — " + (ui && ui.brand || "Myna language");   /* 언어 이름: i18n/<언어>.json 의 brand */
       desc = og = doc.desc;
     } else if (!ui) {
       document.title = english.title;

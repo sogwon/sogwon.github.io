@@ -1,5 +1,5 @@
 {
- "title": "Myna — interpretovaný jazyk pro práci s LLM",
+ "title": "Jazyk Myna — Volejte AI agenty mezi řádky kódu",
  "desc": "Myna je interpretovaný jazyk, který má volání AI agentů zabudované přímo v sobě. Agenty deklarujete pomocí agent, voláte je pomocí ask a bloku promptu a výsledek se vrátí jako hodnota zadaného typu.",
  "og_desc": "Jazyk, který volá AI agenty mezi řádky kódu",
  "lang_label": "Jazyk",
@@ -53,5 +53,6 @@
  "foot_license": "Licence MIT",
  "foot_tag": "Interpret bajtkódu · napsáno v C",
  "nav_home": "Úvod",
- "toc": "Obsah"
+ "toc": "Obsah",
+ "brand": "jazyk Myna"
 }

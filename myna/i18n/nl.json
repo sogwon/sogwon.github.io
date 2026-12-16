@@ -1,5 +1,5 @@
 {
- "title": "Myna — een interpretertaal voor LLM's",
+ "title": "Myna-taal — Roep AI-agents aan tussen regels code",
  "desc": "Myna is een geïnterpreteerde taal waarin aanroepen van AI-agents in de taal zelf zijn ingebouwd. Je declareert agents met agent, roept ze aan met ask en een promptblok, en het resultaat komt terug als waarde van het type dat je hebt opgegeven.",
  "og_desc": "Een taal die AI-agents aanroept tussen regels code",
  "lang_label": "Taal",
@@ -53,5 +53,6 @@
  "foot_license": "MIT-licentie",
  "foot_tag": "Bytecode-interpreter · geschreven in C",
  "nav_home": "Home",
- "toc": "Inhoud"
+ "toc": "Inhoud",
+ "brand": "Myna-taal"
 }

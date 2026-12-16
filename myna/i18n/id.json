@@ -1,5 +1,5 @@
 {
- "title": "Myna — bahasa interpreter LLM",
+ "title": "Bahasa Myna — Panggil agen AI di antara baris kode",
  "desc": "Myna adalah bahasa terinterpretasi yang memasukkan pemanggilan agen AI ke dalam bahasanya sendiri. Deklarasikan agen dengan agent, panggil dengan ask dan blok prompt, lalu hasilnya kembali sebagai nilai dengan tipe yang Anda tentukan.",
  "og_desc": "Bahasa yang memanggil agen AI di antara baris kode",
  "lang_label": "Bahasa",
@@ -53,5 +53,6 @@
  "foot_license": "Lisensi MIT",
  "foot_tag": "Interpreter bytecode · ditulis dalam C",
  "nav_home": "Beranda",
- "toc": "Daftar isi"
+ "toc": "Daftar isi",
+ "brand": "bahasa Myna"
 }

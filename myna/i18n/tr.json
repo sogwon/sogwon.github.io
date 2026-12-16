@@ -1,5 +1,5 @@
 {
- "title": "Myna — bir LLM yorumlayıcı dili",
+ "title": "Myna dili — Kod satırları arasında yapay zekâ ajanlarını çağırın",
  "desc": "Myna, yapay zekâ ajanı çağrılarını dilin kendisine yerleştiren yorumlanan bir dildir. Ajanları agent ile bildirir, ask ve bir istem bloğuyla çağırırsınız; sonuç, belirttiğiniz türde bir değer olarak döner.",
  "og_desc": "Kod satırları arasında yapay zekâ ajanlarını çağıran bir dil",
  "lang_label": "Dil",
@@ -53,5 +53,6 @@
  "foot_license": "MIT Lisansı",
  "foot_tag": "Bayt kodu yorumlayıcısı · C ile yazıldı",
  "nav_home": "Ana sayfa",
- "toc": "İçindekiler"
+ "toc": "İçindekiler",
+ "brand": "Myna dili"
 }

@@ -1,5 +1,5 @@
 {
- "title": "Myna — ngôn ngữ thông dịch LLM",
+ "title": "Ngôn ngữ Myna — Gọi agent AI ngay giữa các dòng code",
  "desc": "Myna là ngôn ngữ thông dịch đưa lời gọi agent AI vào ngay trong chính ngôn ngữ. Khai báo agent bằng agent, gọi chúng bằng ask và khối prompt, rồi nhận kết quả dưới dạng giá trị thuộc kiểu bạn đã chỉ định.",
  "og_desc": "Ngôn ngữ gọi agent AI ngay giữa các dòng code",
  "lang_label": "Ngôn ngữ",
@@ -53,5 +53,6 @@
  "foot_license": "Giấy phép MIT",
  "foot_tag": "Trình thông dịch bytecode · viết bằng C",
  "nav_home": "Trang chủ",
- "toc": "Mục lục"
+ "toc": "Mục lục",
+ "brand": "ngôn ngữ Myna"
 }

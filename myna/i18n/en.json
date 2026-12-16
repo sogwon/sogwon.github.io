@@ -1,5 +1,5 @@
 {
- "title": "Myna — an LLM interpreter language",
+ "title": "Myna language — Call AI agents between lines of code",
  "desc": "Myna is an interpreted language with AI-agent calls built into the language itself. You declare agents with agent, call them with ask and a prompt block, and the result comes back as a value of the type you specified.",
  "og_desc": "A language that calls AI agents between lines of code",
  "lang_label": "Language",
@@ -63,5 +63,6 @@
  "id_points": "points",
  "id_article": "article",
  "nav_home": "Home",
- "toc": "Contents"
+ "toc": "Contents",
+ "brand": "Myna language"
 }

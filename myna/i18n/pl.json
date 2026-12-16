@@ -1,5 +1,5 @@
 {
- "title": "Myna — interpretowany język do pracy z LLM",
+ "title": "Język Myna — Wywołuj agentów AI między wierszami kodu",
  "desc": "Myna to język interpretowany, w który wbudowano wywołania agentów AI. Agentów deklarujesz za pomocą agent, wywołujesz ich za pomocą ask i bloku promptu, a wynik wraca jako wartość podanego typu.",
  "og_desc": "Język, który wywołuje agentów AI między wierszami kodu",
  "lang_label": "Język",
@@ -53,5 +53,6 @@
  "foot_license": "Licencja MIT",
  "foot_tag": "Interpreter kodu bajtowego · napisany w C",
  "nav_home": "Start",
- "toc": "Spis treści"
+ "toc": "Spis treści",
+ "brand": "język Myna"
 }

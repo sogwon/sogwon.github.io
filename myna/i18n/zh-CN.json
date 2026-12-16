@@ -1,5 +1,5 @@
 {
- "title": "Myna — LLM 解释型语言",
+ "title": "Myna 语言 — 在代码行之间调用 AI 智能体的语言",
  "desc": "Myna 是一门把 AI 智能体调用纳入语言本身的解释型语言。用 agent 声明智能体，用 ask 和提示词块调用它们，结果以你指定类型的值返回。",
  "og_desc": "在代码行之间调用 AI 智能体的语言",
  "lang_label": "语言",
@@ -53,5 +53,6 @@
  "foot_license": "MIT 许可证",
  "foot_tag": "字节码解释器 · C 实现",
  "nav_home": "首页",
- "toc": "目录"
+ "toc": "目录",
+ "brand": "Myna 语言"
 }

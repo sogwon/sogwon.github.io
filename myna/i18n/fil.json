@@ -1,5 +1,5 @@
 {
- "title": "Myna — isang LLM interpreter language",
+ "title": "Wikang Myna — Tumawag ng mga AI agent sa pagitan ng mga linya ng code",
  "desc": "Ang Myna ay isang interpreted na wika na may mga AI agent call na bahagi ng wika mismo. Idine-declare mo ang mga agent gamit ang agent, tinatawag ang mga ito gamit ang ask at isang prompt block, at bumabalik ang resulta bilang value ng type na tinukoy mo.",
  "og_desc": "Isang language na tumatawag ng mga AI agent sa pagitan ng mga linya ng code",
  "lang_label": "Wika",
@@ -53,5 +53,6 @@
  "foot_license": "Lisensyang MIT",
  "foot_tag": "Bytecode interpreter · isinulat sa C",
  "nav_home": "Home",
- "toc": "Mga Nilalaman"
+ "toc": "Mga Nilalaman",
+ "brand": "wikang Myna"
 }

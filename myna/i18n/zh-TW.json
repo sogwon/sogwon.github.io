@@ -1,5 +1,5 @@
 {
- "title": "Myna — LLM 直譯式語言",
+ "title": "Myna 語言 — 在程式碼行間呼叫 AI 代理的語言",
  "desc": "Myna 是一門把 AI 代理呼叫納入語言本身的直譯式語言。用 agent 宣告代理，用 ask 和提示詞區塊呼叫它們，結果會以你指定型別的值傳回。",
  "og_desc": "在程式碼行間呼叫 AI 代理的語言",
  "lang_label": "語言",
@@ -53,5 +53,6 @@
  "foot_license": "MIT 授權條款",
  "foot_tag": "位元組碼直譯器 · 以 C 實作",
  "nav_home": "首頁",
- "toc": "目錄"
+ "toc": "目錄",
+ "brand": "Myna 語言"
 }

@@ -1,5 +1,5 @@
 {
- "title": "Myna — bahasa pentafsir LLM",
+ "title": "Bahasa Myna — Panggil ejen AI di antara baris kod",
  "desc": "Myna ialah bahasa tertafsir dengan panggilan ejen AI terbina dalam bahasa itu sendiri. Anda mengisytiharkan ejen dengan agent, memanggilnya dengan ask dan blok gesaan, dan hasilnya dikembalikan sebagai nilai daripada jenis yang anda tetapkan.",
  "og_desc": "Bahasa yang memanggil ejen AI di antara baris kod",
  "lang_label": "Bahasa",
@@ -53,5 +53,6 @@
  "foot_license": "Lesen MIT",
  "foot_tag": "Pentafsir bytecode · ditulis dalam C",
  "nav_home": "Laman utama",
- "toc": "Kandungan"
+ "toc": "Kandungan",
+ "brand": "bahasa Myna"
 }
