@@ -50,7 +50,7 @@ ${doc.toc}</div>
 <main id="doc-main">
 ${doc.body}</main>
 </div>
-<footer><div><span>Myna 1.1 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span><span data-i18n="foot_tag">Bytecode interpreter · written in C</span></div></footer>
+<footer><div><span>Myna 1.2 · <a href="https://github.com/sogwon/myna/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span><span data-i18n="foot_tag">Bytecode interpreter · written in C</span></div></footer>
 </body>
 </html>
 `;
