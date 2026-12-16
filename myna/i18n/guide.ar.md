@@ -362,7 +362,39 @@ print(count)
 
 حتى دون `free`، تختفي المتغيرات المنشأة داخل كتلة عند انتهاء الكتلة.
 
-## 12. انظر أيضًا
+## 12. تشغيل السكربتات من Node.js أو Python
+
+لاستخدام سكربت Myna من داخل برنامج، كخادم ويب مثلًا، استخدم حزمة Node.js أو Python الموجودة في المستودع.
+يعمل كل سكربت في عملية `myna` خاصة به. تمرّر الحزمة إليه الإدخال، وتجمع مخرجاته، وتحوّل الإخفاقات إلى أخطاء، وتوقف السكربت مع الوكلاء الذين شغّلهم.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 أو أحدث
+pip install /path/to/myna/python     # Python 3.8 أو أحدث
+```
+
+يقرأ السكربت إدخاله بـ `from_json(input())` ويطبع نتيجته بصيغة JSON في السطر الأخير.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+تسلّم `stream` كل سطر فور طباعته، ويوقف `timeout` السكربت الذي يطول تشغيله أكثر من اللازم.
+مرّر ما يرسله المستخدمون كإدخال، لا كشيفرة أبدًا. للتفاصيل، انظر [حزمة Node.js](../node/README.md) و[حزمة Python](../python/README.md).
+
+## 13. انظر أيضًا
 
 - [`examples/sample.myn`](../examples/sample.myn) — مثال كشف درجات يجمع ما يتناوله هذا الدليل في برنامج واحد
 - [`examples/features.myn`](../examples/features.myn) — أمثلة قصيرة لكل ميزة

@@ -362,7 +362,39 @@ print(count)
 
 แม้ไม่ใช้ `free` ตัวแปรที่สร้างภายในบล็อกก็จะหายไปเมื่อบล็อกจบลง
 
-## 12. ดูเพิ่มเติม
+## 12. เรียกใช้สคริปต์จาก Node.js หรือ Python
+
+หากต้องการใช้สคริปต์ Myna จากโปรแกรม เช่น เว็บเซิร์ฟเวอร์ ให้ใช้แพ็กเกจ Node.js หรือ Python ในรีโพสิทอรี
+แต่ละสคริปต์ทำงานในโปรเซส `myna` ของตัวเอง แพ็กเกจจะส่งอินพุตให้ รวบรวมเอาต์พุต แปลงความล้มเหลวเป็นข้อผิดพลาด และหยุดสคริปต์พร้อมกับเอเจนต์ที่สคริปต์นั้นเริ่มไว้
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 ขึ้นไป
+pip install /path/to/myna/python     # Python 3.8 ขึ้นไป
+```
+
+สคริปต์อ่านอินพุตด้วย `from_json(input())` และพิมพ์ผลลัพธ์เป็น JSON ในบรรทัดสุดท้าย
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` ส่งต่อแต่ละบรรทัดทันทีที่พิมพ์ออกมา และ `timeout` จะหยุดสคริปต์ที่ทำงานนานเกินไป
+ส่งสิ่งที่ผู้ใช้ส่งมาเป็นอินพุต อย่าส่งเป็นโค้ดเด็ดขาด ดูรายละเอียดได้ที่ [แพ็กเกจ Node.js](../node/README.md) และ [แพ็กเกจ Python](../python/README.md)
+
+## 13. ดูเพิ่มเติม
 
 - [`examples/sample.myn`](../examples/sample.myn) — ตัวอย่างสมุดรายงานผลการเรียนที่รวมสิ่งที่คู่มือนี้อธิบายไว้ในโปรแกรมเดียว
 - [`examples/features.myn`](../examples/features.myn) — ตัวอย่างสั้น ๆ ของแต่ละฟีเจอร์

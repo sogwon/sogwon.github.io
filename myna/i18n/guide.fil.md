@@ -362,7 +362,39 @@ print(count)
 
 Kahit walang `free`, nawawala ang mga variable na ginawa sa loob ng isang block kapag natapos ang block.
 
-## 12. Tingnan din
+## 12. Pagpapatakbo ng mga script mula sa Node.js o Python
+
+Para gamitin ang isang Myna script mula sa isang programa, halimbawa sa isang web server, gamitin ang Node.js o Python package sa repository.
+Tumatakbo ang bawat script sa sarili nitong `myna` process. Ipinapasa ng package ang input, kinokolekta ang output, ginagawang error ang mga pagkabigo, at pinahihinto ang script kasama ang mga agent na sinimulan nito.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 o mas bago
+pip install /path/to/myna/python     # Python 3.8 o mas bago
+```
+
+Binabasa ng script ang input nito gamit ang `from_json(input())` at ipinapakita ang resulta bilang JSON sa huling linya.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+Iniaabot ng `stream` ang bawat linya sa sandaling maipakita ito, at pinahihinto ng `timeout` ang script na masyadong matagal tumakbo.
+Ipasa bilang input ang ipinapadala ng mga user, huwag kailanman bilang code. Para sa mga detalye, tingnan ang [Node.js package](../node/README.md) at ang [Python package](../python/README.md).
+
+## 13. Tingnan din
 
 - [`examples/sample.myn`](../examples/sample.myn) — halimbawang report card na pinagsasama sa iisang program ang mga tinalakay sa gabay na ito
 - [`examples/features.myn`](../examples/features.myn) — maiikling halimbawa para sa bawat feature

@@ -362,7 +362,39 @@ print(count)
 
 Навіть без `free` змінні, створені всередині блоку, зникають, коли блок закінчується.
 
-## 12. Дивіться також
+## 12. Запуск скриптів із Node.js або Python
+
+Щоб використати скрипт Myna з програми, наприклад із вебсервера, скористайтеся пакетом для Node.js або Python з репозиторію.
+Кожен скрипт працює у власному процесі `myna`. Пакет передає йому введення, збирає його виведення, перетворює збої на помилки й зупиняє скрипт разом із запущеними ним агентами.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 або новіший
+pip install /path/to/myna/python     # Python 3.8 або новіший
+```
+
+Скрипт читає введення через `from_json(input())` і друкує результат у форматі JSON в останньому рядку.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` передає кожен рядок одразу, щойно його надруковано, а `timeout` зупиняє скрипт, який працює надто довго.
+Передавайте те, що надсилають користувачі, як введення, але ніколи як код. Подробиці — у [пакеті для Node.js](../node/README.md) і [пакеті для Python](../python/README.md).
+
+## 13. Дивіться також
 
 - [`examples/sample.myn`](../examples/sample.myn) — приклад табеля успішності, який збирає в одній програмі все, про що йдеться в цьому посібнику
 - [`examples/features.myn`](../examples/features.myn) — короткі приклади для кожної можливості

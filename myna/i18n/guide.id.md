@@ -362,7 +362,39 @@ print(count)
 
 Tanpa `free` pun, variabel yang dibuat di dalam blok hilang saat blok berakhir.
 
-## 12. Lihat juga
+## 12. Menjalankan skrip dari Node.js atau Python
+
+Untuk memakai skrip Myna dari sebuah program, misalnya server web, gunakan paket Node.js atau Python di repositori.
+Setiap skrip berjalan dalam proses `myna`-nya sendiri. Paket ini memberinya input, mengumpulkan output-nya, mengubah kegagalan menjadi error, dan menghentikan skrip bersama agen yang dijalankannya.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 atau lebih baru
+pip install /path/to/myna/python     # Python 3.8 atau lebih baru
+```
+
+Skrip membaca input-nya dengan `from_json(input())` dan mencetak hasilnya sebagai JSON di baris terakhir.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` menyerahkan setiap baris begitu dicetak, dan `timeout` menghentikan skrip yang berjalan terlalu lama.
+Teruskan apa yang dikirim pengguna sebagai input, jangan pernah sebagai kode. Untuk detailnya, lihat [paket Node.js](../node/README.md) dan [paket Python](../python/README.md).
+
+## 13. Lihat juga
 
 - [`examples/sample.myn`](../examples/sample.myn) — contoh rapor yang merangkum isi panduan ini dalam satu program
 - [`examples/features.myn`](../examples/features.myn) — contoh singkat untuk tiap fitur

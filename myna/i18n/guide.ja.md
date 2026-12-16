@@ -362,7 +362,39 @@ print(count)
 
 `free` を使わなくても、ブロックの中で作った変数はブロックの終わりで消えます。
 
-## 12. 関連項目
+## 12. Node.js や Python からスクリプトを実行する
+
+Web サーバーなどのプログラムから Myna スクリプトを使うには、リポジトリにある Node.js または Python のパッケージを使います。
+スクリプトはそれぞれ独立した `myna` プロセスで動きます。パッケージが入力を渡し、出力を集め、失敗をエラーに変え、スクリプトをそれが起動したエージェントごと止めます。
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 以降
+pip install /path/to/myna/python     # Python 3.8 以降
+```
+
+スクリプトは `from_json(input())` で入力を読み、最後の行に結果を JSON で出力します。
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` は各行を出力されたそばから渡し、`timeout` は長くかかりすぎるスクリプトを止めます。
+ユーザーから届いたものは入力として渡し、コードとしては決して渡さないでください。詳しくは [Node.js パッケージ](../node/README.md) と [Python パッケージ](../python/README.md) を参照してください。
+
+## 13. 関連項目
 
 - [`examples/sample.myn`](../examples/sample.myn) — このガイドの内容を 1 つのプログラムにまとめた成績表の例
 - [`examples/features.myn`](../examples/features.myn) — 機能ごとの短い例

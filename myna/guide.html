@@ -43,7 +43,8 @@
 <a href="#s9">9. Asking an agent</a>
 <a href="#s10">10. Input, arguments, and logging</a>
 <a href="#s11">11. Freeing variables</a>
-<a href="#s12">12. See also</a>
+<a href="#s12">12. Running scripts from Node.js or Python</a>
+<a href="#s13">13. See also</a>
 </div>
 </aside>
 <main id="doc-main">
@@ -264,7 +265,21 @@ sleep(0.5)                           <span class="c"># pause for 0.5 seconds</sp
 gc()                     <span class="c"># when you want the memory back right away</span>
 <span class="k">print</span>(count)</pre>
 <p>Even without <code>free</code>, variables made inside a block disappear when the block ends.</p>
-<h2 id="s12">12. See also</h2>
+<h2 id="s12">12. Running scripts from Node.js or Python</h2>
+<p>To use a Myna script from a program, for example a web server, use the Node.js or Python package in the repository. Each script runs as its own <code>myna</code> process. The package passes it input, collects its output, turns failures into errors, and stops the script together with the agents it started.</p>
+<pre class="code">npm install /path/to/myna/node       <span class="c"># Node.js 18 or later</span>
+pip install /path/to/myna/python     <span class="c"># Python 3.8 or later</span></pre>
+<p>The script reads its input with <code>from_json(input())</code> and prints its result as JSON on the last line.</p>
+<pre class="code"><span class="k">agent</span> claude
+
+<span class="k">let</span> req = from_json(input())
+<span class="k">print</span>(to_json(<span class="k">ask</span>(claude) -&gt; {<span class="s">&quot;summary&quot;</span>: string, <span class="s">&quot;tags&quot;</span>: [string]} /* Summarize: ${req[&quot;text&quot;]} */))</pre>
+<pre class="code">const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();</pre>
+<pre class="code">import myna
+summary = myna.run(&quot;summarize.myn&quot;, input={&quot;text&quot;: text}).json()[&quot;summary&quot;]</pre>
+<p><code>stream</code> hands over each line as soon as it is printed, and a <code>timeout</code> stops a script that runs too long. Pass what users send as input, never as code. For the details, see the <a href="https://github.com/sogwon/myna/blob/main/node/README.md">Node.js package</a> and the <a href="https://github.com/sogwon/myna/blob/main/python/README.md">Python package</a>.</p>
+<h2 id="s13">13. See also</h2>
 <ul><li><a href="https://github.com/sogwon/myna/blob/main/examples/sample.myn"><code>examples/sample.myn</code></a> — a report card example that gathers what this guide covers into one program</li><li><a href="https://github.com/sogwon/myna/blob/main/examples/features.myn"><code>examples/features.myn</code></a> — short examples for each feature</li><li><a href="grammar.html">grammar reference</a> — every rule collected in tables</li></ul>
 </main>
 </div>

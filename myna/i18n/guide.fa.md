@@ -362,7 +362,39 @@ print(count)
 
 حتی بدون `free`، متغیرهایی که درون یک بلوک ساخته شده‌اند با پایان بلوک از بین می‌روند.
 
-## 12. همچنین ببینید
+## 12. اجرای اسکریپت‌ها از Node.js یا Python
+
+برای استفاده از یک اسکریپت Myna در یک برنامه، مثلاً یک سرور وب، از بستهٔ Node.js یا Python موجود در مخزن استفاده کنید.
+هر اسکریپت در فرایند `myna` مخصوص خودش اجرا می‌شود. بسته ورودی را به آن می‌دهد، خروجی‌اش را جمع می‌کند، شکست‌ها را به خطا تبدیل می‌کند و اسکریپت را همراه با عامل‌هایی که راه انداخته متوقف می‌کند.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 یا جدیدتر
+pip install /path/to/myna/python     # Python 3.8 یا جدیدتر
+```
+
+اسکریپت ورودی‌اش را با `from_json(input())` می‌خواند و نتیجه‌اش را در آخرین خط به صورت JSON چاپ می‌کند.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` هر خط را به محض چاپ شدن تحویل می‌دهد، و `timeout` اسکریپتی را که بیش از حد طول بکشد متوقف می‌کند.
+آنچه کاربران می‌فرستند را به عنوان ورودی بدهید، هرگز به عنوان کد. برای جزئیات، [بستهٔ Node.js](../node/README.md) و [بستهٔ Python](../python/README.md) را ببینید.
+
+## 13. همچنین ببینید
 
 - [`examples/sample.myn`](../examples/sample.myn) — نمونهٔ یک کارنامه که مطالب این راهنما را در یک برنامه گرد آورده است
 - [`examples/features.myn`](../examples/features.myn) — نمونه‌های کوتاه برای هر قابلیت

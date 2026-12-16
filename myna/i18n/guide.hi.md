@@ -362,7 +362,39 @@ print(count)
 
 `free` के बिना भी, ब्लॉक के अंदर बने वेरिएबल ब्लॉक खत्म होते ही हट जाते हैं।
 
-## 12. यह भी देखें
+## 12. Node.js या Python से स्क्रिप्ट चलाना
+
+किसी प्रोग्राम से, जैसे वेब सर्वर से, Myna स्क्रिप्ट इस्तेमाल करने के लिए रिपॉज़िटरी का Node.js या Python पैकेज इस्तेमाल करें।
+हर स्क्रिप्ट अपनी अलग `myna` प्रोसेस में चलती है। पैकेज उसे इनपुट देता है, उसका आउटपुट इकट्ठा करता है, विफलताओं को एरर में बदलता है, और स्क्रिप्ट को उसके शुरू किए एजेंटों के साथ रोक देता है।
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 या बाद का
+pip install /path/to/myna/python     # Python 3.8 या बाद का
+```
+
+स्क्रिप्ट `from_json(input())` से अपना इनपुट पढ़ती है और आख़िरी पंक्ति में नतीजा JSON के रूप में प्रिंट करती है।
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` हर पंक्ति प्रिंट होते ही सौंप देता है, और `timeout` बहुत देर तक चलने वाली स्क्रिप्ट को रोक देता है।
+उपयोगकर्ता जो भेजें उसे इनपुट के रूप में दें, कभी कोड के रूप में नहीं। विस्तार के लिए [Node.js पैकेज](../node/README.md) और [Python पैकेज](../python/README.md) देखें।
+
+## 13. यह भी देखें
 
 - [`examples/sample.myn`](../examples/sample.myn) — रिपोर्ट कार्ड का उदाहरण, जो इस गाइड की बातों को एक प्रोग्राम में समेटता है
 - [`examples/features.myn`](../examples/features.myn) — हर फ़ीचर के छोटे उदाहरण

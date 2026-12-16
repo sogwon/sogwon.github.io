@@ -362,7 +362,39 @@ print(count)
 
 即使不用 `free`，在區塊內建立的變數也會在區塊結束時消失。
 
-## 12. 另請參閱
+## 12. 從 Node.js 或 Python 執行腳本
+
+要在程式中（例如 Web 伺服器）使用 Myna 腳本，請使用儲存庫中的 Node.js 或 Python 套件。
+每個腳本都在自己的 `myna` 行程中執行。套件負責傳入輸入、收集輸出、把失敗轉為錯誤，並把腳本連同它啟動的代理一起停止。
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 或更新版本
+pip install /path/to/myna/python     # Python 3.8 或更新版本
+```
+
+腳本用 `from_json(input())` 讀取輸入，並在最後一行以 JSON 印出結果。
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` 在每一行印出時立即交出，`timeout` 會停止執行過久的腳本。
+使用者傳來的內容要當作輸入傳入，絕不能當作程式碼。詳情請參閱 [Node.js 套件](../node/README.md) 與 [Python 套件](../python/README.md)。
+
+## 13. 另請參閱
 
 - [`examples/sample.myn`](../examples/sample.myn) — 一個成績單範例，把本指南涵蓋的內容彙整在一個程式中
 - [`examples/features.myn`](../examples/features.myn) — 各項功能的簡短範例

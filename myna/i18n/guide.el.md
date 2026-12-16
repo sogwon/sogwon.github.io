@@ -362,7 +362,39 @@ print(count)
 
 Ακόμη και χωρίς `free`, οι μεταβλητές που δημιουργούνται μέσα σε ένα μπλοκ εξαφανίζονται όταν τελειώνει το μπλοκ.
 
-## 12. Δείτε επίσης
+## 12. Εκτέλεση σεναρίων από Node.js ή Python
+
+Για να χρησιμοποιήσετε ένα σενάριο Myna μέσα από ένα πρόγραμμα, για παράδειγμα έναν διακομιστή ιστού, χρησιμοποιήστε το πακέτο Node.js ή Python του αποθετηρίου.
+Κάθε σενάριο εκτελείται στη δική του διεργασία `myna`. Το πακέτο του δίνει την είσοδο, συλλέγει την έξοδό του, μετατρέπει τις αποτυχίες σε σφάλματα και σταματά το σενάριο μαζί με τους πράκτορες που ξεκίνησε.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 ή νεότερο
+pip install /path/to/myna/python     # Python 3.8 ή νεότερο
+```
+
+Το σενάριο διαβάζει την είσοδό του με `from_json(input())` και τυπώνει το αποτέλεσμα ως JSON στην τελευταία γραμμή.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+Η `stream` παραδίδει κάθε γραμμή μόλις τυπωθεί, και ένα `timeout` σταματά ένα σενάριο που τρέχει υπερβολικά πολύ.
+Περάστε ό,τι στέλνουν οι χρήστες ως είσοδο, ποτέ ως κώδικα. Για λεπτομέρειες, δείτε το [πακέτο Node.js](../node/README.md) και το [πακέτο Python](../python/README.md).
+
+## 13. Δείτε επίσης
 
 - [`examples/sample.myn`](../examples/sample.myn) — παράδειγμα δελτίου βαθμολογίας που συγκεντρώνει σε ένα πρόγραμμα όσα καλύπτει αυτός ο οδηγός
 - [`examples/features.myn`](../examples/features.myn) — σύντομα παραδείγματα για κάθε δυνατότητα

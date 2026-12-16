@@ -362,7 +362,39 @@ print(count)
 
 גם בלי `free`, משתנים שנוצרו בתוך בלוק נעלמים כשהבלוק מסתיים.
 
-## 12. ראו גם
+## 12. הרצת סקריפטים מ־Node.js או מ־Python
+
+כדי להשתמש בסקריפט Myna מתוך תוכנה, למשל משרת אינטרנט, השתמשו בחבילת Node.js או Python שבמאגר.
+כל סקריפט רץ בתהליך `myna` משלו. החבילה מעבירה לו קלט, אוספת את הפלט שלו, הופכת כשלים לשגיאות ועוצרת את הסקריפט יחד עם הסוכנים שהפעיל.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 ומעלה
+pip install /path/to/myna/python     # Python 3.8 ומעלה
+```
+
+הסקריפט קורא את הקלט שלו עם `from_json(input())` ומדפיס את התוצאה כ־JSON בשורה האחרונה.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` מוסרת כל שורה ברגע שהיא מודפסת, ו־`timeout` עוצר סקריפט שרץ זמן רב מדי.
+העבירו את מה שהמשתמשים שולחים כקלט, לעולם לא כקוד. לפרטים, ראו את [חבילת Node.js](../node/README.md) ואת [חבילת Python](../python/README.md).
+
+## 13. ראו גם
 
 - [`examples/sample.myn`](../examples/sample.myn) — דוגמה של גיליון ציונים שמרכזת בתוכנית אחת את מה שהמדריך מכסה
 - [`examples/features.myn`](../examples/features.myn) — דוגמאות קצרות לכל תכונה

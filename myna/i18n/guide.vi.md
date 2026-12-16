@@ -362,7 +362,39 @@ print(count)
 
 Dù không dùng `free`, các biến tạo bên trong một khối cũng biến mất khi khối kết thúc.
 
-## 12. Xem thêm
+## 12. Chạy script từ Node.js hoặc Python
+
+Để dùng một script Myna từ một chương trình, chẳng hạn một máy chủ web, hãy dùng gói Node.js hoặc Python trong kho mã.
+Mỗi script chạy trong một tiến trình `myna` riêng. Gói này truyền đầu vào cho nó, thu thập đầu ra, biến các lần thất bại thành lỗi, và dừng script cùng với các tác nhân mà nó đã khởi chạy.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 trở lên
+pip install /path/to/myna/python     # Python 3.8 trở lên
+```
+
+Script đọc đầu vào bằng `from_json(input())` và in kết quả dưới dạng JSON ở dòng cuối cùng.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` chuyển từng dòng ngay khi nó được in ra, và `timeout` dừng một script chạy quá lâu.
+Hãy truyền những gì người dùng gửi đến dưới dạng đầu vào, đừng bao giờ dưới dạng mã. Để biết chi tiết, xem [gói Node.js](../node/README.md) và [gói Python](../python/README.md).
+
+## 13. Xem thêm
 
 - [`examples/sample.myn`](../examples/sample.myn) — ví dụ bảng điểm, gom những gì hướng dẫn này đề cập vào một chương trình
 - [`examples/features.myn`](../examples/features.myn) — các ví dụ ngắn cho từng tính năng

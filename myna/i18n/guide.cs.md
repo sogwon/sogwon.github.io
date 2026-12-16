@@ -362,7 +362,39 @@ print(count)
 
 I bez `free` proměnné vytvořené uvnitř bloku zaniknou, když blok skončí.
 
-## 12. Viz také
+## 12. Spouštění skriptů z Node.js nebo Pythonu
+
+Chcete-li použít skript Myna z programu, například z webového serveru, použijte balíček pro Node.js nebo Python z repozitáře.
+Každý skript běží ve vlastním procesu `myna`. Balíček mu předá vstup, posbírá jeho výstup, převede selhání na chyby a zastaví skript spolu s agenty, které spustil.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 nebo novější
+pip install /path/to/myna/python     # Python 3.8 nebo novější
+```
+
+Skript čte vstup pomocí `from_json(input())` a výsledek vypíše jako JSON na posledním řádku.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` předává každý řádek hned, jak je vypsán, a `timeout` zastaví skript, který běží příliš dlouho.
+To, co posílají uživatelé, předávejte jako vstup, nikdy jako kód. Podrobnosti najdete v [balíčku pro Node.js](../node/README.md) a [balíčku pro Python](../python/README.md).
+
+## 13. Viz také
 
 - [`examples/sample.myn`](../examples/sample.myn) — příklad vysvědčení, který spojuje látku tohoto průvodce do jednoho programu
 - [`examples/features.myn`](../examples/features.myn) — krátké příklady ke každé funkci jazyka

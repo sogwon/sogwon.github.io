@@ -362,7 +362,39 @@ print(count)
 
 A blokkon belül létrehozott változók `free` nélkül is megszűnnek, amikor a blokk véget ér.
 
-## 12. Lásd még
+## 12. Szkriptek futtatása Node.js-ből vagy Pythonból
+
+Ha egy Myna-szkriptet programból, például webszerverről szeretnél használni, használd a tárolóban lévő Node.js- vagy Python-csomagot.
+Minden szkript a saját `myna` folyamatában fut. A csomag átadja neki a bemenetet, összegyűjti a kimenetét, a sikertelenségeket hibákká alakítja, és leállítja a szkriptet az általa indított ágensekkel együtt.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 vagy újabb
+pip install /path/to/myna/python     # Python 3.8 vagy újabb
+```
+
+A szkript a `from_json(input())` segítségével olvassa a bemenetét, és az eredményt JSON-ként írja ki az utolsó sorba.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+A `stream` minden sort azonnal továbbad, ahogy kiíródik, a `timeout` pedig leállítja a túl sokáig futó szkriptet.
+Amit a felhasználók küldenek, azt bemenetként add át, soha ne kódként. A részletekért lásd a [Node.js-csomagot](../node/README.md) és a [Python-csomagot](../python/README.md).
+
+## 13. Lásd még
 
 - [`examples/sample.myn`](../examples/sample.myn) — bizonyítványpélda, amely egyetlen programban foglalja össze az útmutató anyagát
 - [`examples/features.myn`](../examples/features.myn) — rövid példák az egyes funkciókhoz

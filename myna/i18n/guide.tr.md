@@ -362,7 +362,39 @@ print(count)
 
 `free` kullanılmasa bile bir blok içinde oluşturulan değişkenler blok bittiğinde yok olur.
 
-## 12. Ayrıca bakın
+## 12. Betikleri Node.js veya Python'dan çalıştırmak
+
+Bir Myna betiğini bir programdan, örneğin bir web sunucusundan kullanmak için depodaki Node.js veya Python paketini kullanın.
+Her betik kendi `myna` sürecinde çalışır. Paket ona girdiyi verir, çıktısını toplar, başarısızlıkları hataya çevirir ve betiği başlattığı ajanlarla birlikte durdurur.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 veya üstü
+pip install /path/to/myna/python     # Python 3.8 veya üstü
+```
+
+Betik girdisini `from_json(input())` ile okur ve sonucunu son satırda JSON olarak yazdırır.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` her satırı yazdırıldığı anda iletir, `timeout` ise çok uzun süren bir betiği durdurur.
+Kullanıcıların gönderdiğini girdi olarak verin, asla kod olarak değil. Ayrıntılar için [Node.js paketine](../node/README.md) ve [Python paketine](../python/README.md) bakın.
+
+## 13. Ayrıca bakın
 
 - [`examples/sample.myn`](../examples/sample.myn) — bu kılavuzda anlatılanları tek bir programda toplayan bir karne örneği
 - [`examples/features.myn`](../examples/features.myn) — her özellik için kısa örnekler

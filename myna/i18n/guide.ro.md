@@ -362,7 +362,39 @@ print(count)
 
 Chiar și fără `free`, variabilele create în interiorul unui bloc dispar când blocul se termină.
 
-## 12. Vedeți și
+## 12. Rularea scripturilor din Node.js sau Python
+
+Pentru a folosi un script Myna dintr-un program, de exemplu un server web, folosește pachetul Node.js sau Python din depozit.
+Fiecare script rulează în propriul proces `myna`. Pachetul îi transmite intrarea, îi colectează ieșirea, transformă eșecurile în erori și oprește scriptul împreună cu agenții pe care i-a pornit.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 sau mai nou
+pip install /path/to/myna/python     # Python 3.8 sau mai nou
+```
+
+Scriptul își citește intrarea cu `from_json(input())` și afișează rezultatul ca JSON pe ultima linie.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` predă fiecare linie imediat ce este afișată, iar un `timeout` oprește un script care durează prea mult.
+Transmite ce trimit utilizatorii ca intrare, niciodată ca cod. Pentru detalii, vezi [pachetul Node.js](../node/README.md) și [pachetul Python](../python/README.md).
+
+## 13. Vedeți și
 
 - [`examples/sample.myn`](../examples/sample.myn) — un exemplu de carnet de note care adună într-un singur program ce acoperă acest ghid
 - [`examples/features.myn`](../examples/features.myn) — exemple scurte pentru fiecare funcționalitate

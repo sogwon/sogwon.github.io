@@ -362,7 +362,39 @@ print(count)
 
 Mesmo sem `free`, as variáveis criadas dentro de um bloco desaparecem quando o bloco termina.
 
-## 12. Veja também
+## 12. Executar scripts a partir de Node.js ou Python
+
+Para usar um script Myna a partir de um programa, por exemplo um servidor web, use o pacote de Node.js ou Python do repositório.
+Cada script roda em seu próprio processo `myna`. O pacote passa a entrada, coleta a saída, transforma falhas em erros e interrompe o script junto com os agentes que ele iniciou.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 ou posterior
+pip install /path/to/myna/python     # Python 3.8 ou posterior
+```
+
+O script lê sua entrada com `from_json(input())` e imprime o resultado como JSON na última linha.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` entrega cada linha assim que ela é impressa, e um `timeout` interrompe um script que demora demais.
+Passe o que os usuários enviam como entrada, nunca como código. Para os detalhes, veja o [pacote de Node.js](../node/README.md) e o [pacote de Python](../python/README.md).
+
+## 13. Veja também
 
 - [`examples/sample.myn`](../examples/sample.myn) — um exemplo de boletim escolar que reúne em um só programa o que este guia aborda
 - [`examples/features.myn`](../examples/features.myn) — exemplos curtos de cada recurso

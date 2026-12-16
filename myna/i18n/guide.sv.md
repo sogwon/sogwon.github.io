@@ -362,7 +362,39 @@ print(count)
 
 Även utan `free` försvinner variabler som skapats i ett block när blocket tar slut.
 
-## 12. Se även
+## 12. Köra skript från Node.js eller Python
+
+För att använda ett Myna-skript från ett program, till exempel en webbserver, använder du Node.js- eller Python-paketet i repot.
+Varje skript körs i en egen `myna`-process. Paketet skickar indata till det, samlar in utdata, gör om misslyckanden till fel och stoppar skriptet tillsammans med de agenter det har startat.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 eller senare
+pip install /path/to/myna/python     # Python 3.8 eller senare
+```
+
+Skriptet läser sin indata med `from_json(input())` och skriver ut resultatet som JSON på sista raden.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` lämnar över varje rad så fort den skrivs ut, och en `timeout` stoppar ett skript som tar för lång tid.
+Skicka det användare skickar som indata, aldrig som kod. Se [Node.js-paketet](../node/README.md) och [Python-paketet](../python/README.md) för detaljer.
+
+## 13. Se även
 
 - [`examples/sample.myn`](../examples/sample.myn) — ett betygsexempel som samlar det guiden går igenom i ett enda program
 - [`examples/features.myn`](../examples/features.myn) — korta exempel för varje funktion i språket

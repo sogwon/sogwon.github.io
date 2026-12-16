@@ -362,7 +362,39 @@ print(count)
 
 Nawet bez `free` zmienne utworzone wewnątrz bloku znikają, gdy blok się kończy.
 
-## 12. Zobacz też
+## 12. Uruchamianie skryptów z Node.js lub Pythona
+
+Aby użyć skryptu Myna z poziomu programu, na przykład serwera WWW, użyj pakietu Node.js lub Python z repozytorium.
+Każdy skrypt działa we własnym procesie `myna`. Pakiet przekazuje mu wejście, zbiera jego wyjście, zamienia niepowodzenia na błędy i zatrzymuje skrypt razem z uruchomionymi przez niego agentami.
+
+```sh
+npm install /path/to/myna/node       # Node.js 18 lub nowszy
+pip install /path/to/myna/python     # Python 3.8 lub nowszy
+```
+
+Skrypt czyta wejście za pomocą `from_json(input())` i wypisuje wynik jako JSON w ostatnim wierszu.
+
+```myna
+agent claude
+
+let req = from_json(input())
+print(to_json(ask(claude) -> {"summary": string, "tags": [string]} /* Summarize: ${req["text"]} */))
+```
+
+```js
+const { run } = require('myna-node');
+const { summary, tags } = (await run('summarize.myn', { input: { text } })).json();
+```
+
+```python
+import myna
+summary = myna.run("summarize.myn", input={"text": text}).json()["summary"]
+```
+
+`stream` przekazuje każdy wiersz, gdy tylko zostanie wypisany, a `timeout` zatrzymuje skrypt, który działa zbyt długo.
+To, co przysyłają użytkownicy, przekazuj jako wejście, nigdy jako kod. Szczegóły znajdziesz w [pakiecie Node.js](../node/README.md) i [pakiecie Python](../python/README.md).
+
+## 13. Zobacz też
 
 - [`examples/sample.myn`](../examples/sample.myn) — przykład ze świadectwem szkolnym, który zbiera w jednym programie to, co omawia ten przewodnik
 - [`examples/features.myn`](../examples/features.myn) — krótkie przykłady dla każdej funkcji języka
