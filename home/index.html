@@ -11,7 +11,7 @@
 /* STYLE follows the Mynah site (sogwon.github.io/mynah/): warm paper background, ink text, one yellow accent
    COLOUR paper #F6F4EE, ink #1B1B18, yellow #F2B705, soft text #5C5A52, ink sidebar and tab band; group colours are muted warm tones
    TYPE IBM Plex Sans KR for text and headings + JetBrains Mono for numbers, dates and small labels
-   LAYOUT unchanged: 236px sidebar, content with feature row, then main card + 340px document card; phone: sidebar becomes a top bar */
+   LAYOUT 236px sidebar holding the clock; content = feature row + group cards flowing into as many 250px columns as fit; each group colour marks its bar and icons; phone: sidebar becomes a top bar */
 :root{color-scheme:light dark;--side:#1B1B18;--side2:#26251F;--blue:#F2B705;--y:#F2B705;--bg:light-dark(#F6F4EE,#141411);--card:light-dark(#FFFDF8,#1F1E1A);--tile:light-dark(#F1EEE5,#26251F);--line:light-dark(#E3DFD3,#3A3832);--ink:light-dark(#1B1B18,#EDEAE0);--mute:light-dark(#5C5A52,#9C9888);--lk:light-dark(#6B5A00,#F2B705)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -20,9 +20,12 @@ body{word-break:keep-all;background:var(--bg);color:var(--ink);font:15px/1.5 "IB
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);color:#C9C5B8;padding:18px 12px;display:flex;flex-direction:column;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;min-height:34px;padding:6px 12px 2px;font-weight:700;font-size:19px;color:#F6F4EE}
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:#C9C5B8;padding:18px 12px;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;min-height:34px;padding:6px 12px 2px}
 .dot{flex:none;width:13px;height:13px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px #F6F4EE}
+.now{display:flex;flex-direction:column;gap:6px;padding:0 12px 16px;border-bottom:1px solid #3A3832}
+.now b{font:700 34px/1 "JetBrains Mono",monospace;color:#F6F4EE;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.now span{font-size:13px;color:#9C9888}
 nav{display:flex;flex-direction:column;gap:4px}
 nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:500;color:#C9C5B8;text-align:left;cursor:pointer}
 nav button svg{flex:none;width:18px;height:18px;color:#9C9888}
@@ -35,78 +38,46 @@ nav button:focus-visible{outline:2px solid var(--y);outline-offset:1px}
 .sfoot a:hover{color:var(--y)}
 .sfoot a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
 .main{display:flex;flex-direction:column;min-width:0}
-.bar{position:sticky;top:0;z-index:4;display:flex;align-items:center;justify-content:flex-end;gap:12px;background:var(--card);border-bottom:1px solid var(--line);padding:14px 22px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-h1{margin:0;font:700 20px/1.2 "IBM Plex Sans KR",sans-serif}
-.when{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);white-space:nowrap}
-.when b{font:700 15px/1 "JetBrains Mono",monospace;color:#1B1B18;background:var(--y);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
-.content{padding:18px 22px 48px;max-width:1280px;width:100%}
+.content{padding:20px 22px 40px;max-width:1680px;width:100%}
 .foot{display:none;margin-top:auto;padding:0 22px 22px;font-size:13px;color:var(--mute)}
 .foot a{display:inline-block;padding:4px 0}
 .foot a:hover{color:var(--lk)}
 .view{display:none}
 .view.on{display:block}
-.band{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#1B1B18;border-radius:14px 14px 0 0;padding:10px 14px 0;color:#fff}
-.tabs{display:flex;gap:2px;flex-wrap:wrap}
-.tabs button{border:0;background:transparent;color:#C9C5B8;font-weight:700;font-size:15px;padding:10px 22px 12px;border-radius:12px 12px 0 0;cursor:pointer}
-.tabs button:hover{background:rgba(255,255,255,.12)}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink)}
-.tabs a{color:#C9C5B8;font-weight:700;font-size:15px;padding:10px 22px 12px;border-radius:12px 12px 0 0}
-.tabs a:hover{background:rgba(255,255,255,.12)}
-.tabs a[aria-current]{background:var(--bg);color:var(--ink)}
-.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.tabs a:hover[aria-current]{background:var(--bg)}
-.tabs button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
-.binfo{font-size:13px;padding-bottom:12px;color:#C9C5B8}
-.binfo b{font:600 15px "JetBrains Mono",monospace;color:var(--y)}
-.stage{padding-top:0}
-#v-home .stage{padding-top:0;display:grid;gap:18px}
-.feat{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;margin-bottom:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:none}
-.fc{position:relative}
-.fh{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-bottom:10px}
-.fi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--y);color:#1B1B18}
-.fi svg{width:18px;height:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
+/* 시작: 위쪽 대표 카드 3개, 그 아래 그룹 카드를 여러 단으로 흘려 채운다 */
+.feat{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
 .fl,.ftop{list-style:none;margin:0;padding:0}
-.fl{display:flex;flex-wrap:wrap;gap:8px}
-.fl li{flex:none}
-.ftop{margin-bottom:12px}
-.ftop a{font:700 22px/1.2 "IBM Plex Sans KR",sans-serif;display:inline-flex;align-items:center;gap:8px}
+.ftop{margin-bottom:10px}
+.ftop a{font:700 20px/1.2 "IBM Plex Sans KR",sans-serif}
 .ftop a:hover{color:var(--lk)}
-.fl a{display:inline-flex;align-items:center;white-space:nowrap;min-height:36px;padding:6px 10px;border-radius:9px;background:var(--tile);font-size:15px;font-weight:500}
-.fl a:hover{background:color-mix(in srgb,var(--t) 20%,var(--card))}
-.cols{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 340px;align-items:start}
+.fl{display:flex;flex-wrap:wrap;gap:6px}
+.fl a{display:inline-flex;align-items:center;white-space:nowrap;min-height:32px;padding:4px 10px;border-radius:8px;background:var(--tile);font-size:14px;font-weight:500}
+.fl a:hover{background:color-mix(in srgb,var(--y) 28%,var(--card))}
+.grid{display:flex;gap:16px;align-items:flex-start}
+.gc{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
+.gc>.card{padding:12px 10px 10px}
+.gh{display:flex;align-items:center;gap:8px;margin:0 6px 6px;font:700 14px/1.3 "IBM Plex Sans KR",sans-serif}
+.gh::before{content:"";flex:none;width:4px;height:14px;border-radius:2px;background:var(--c)}
+.gh span{margin-left:auto;font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
+.rl{list-style:none;margin:0;padding:0}
+.rl a{display:flex;align-items:center;gap:10px;min-height:32px;padding:4px 6px;border-radius:8px;font-size:14.5px;font-weight:500}
+.rl a:hover{background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.rl .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--c);color:#FFFDF8;font:700 12px/1 "JetBrains Mono","IBM Plex Sans KR",monospace}
+.sq svg{width:14px;height:14px}
+.mt{display:flex;flex-wrap:wrap;gap:4px;margin:0 4px 8px}
+.mt button{border:0;border-radius:8px;padding:5px 10px;background:var(--tile);font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
+.mt button:hover{color:var(--ink)}
+.mt button[aria-selected=true]{background:var(--y);color:#1B1B18}
+.mt button:focus-visible{outline:2px solid var(--lk);outline-offset:1px}
+/* 뮤지엄 & 위인 */
 .stack{display:grid;gap:18px}
 #v-life .stack{gap:28px;align-items:start}
 @media(min-width:1101px){#v-life .stack{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#v-life .ppl{grid-template-columns:minmax(0,1fr)}}
 .vt{margin:0 0 12px;font:700 15px/1.3 "IBM Plex Sans KR",sans-serif}
-.ch{display:flex;align-items:center;justify-content:space-between;margin:0 0 12px}
-.ch h2{margin:0;font:700 15px/1.2 "IBM Plex Sans KR",sans-serif}
-.ch small{font:600 13px "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--line);border-radius:8px;padding:5px 10px}
-.sub+.sub{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
-.sub h3{display:flex;justify-content:space-between;margin:0 0 10px;font:700 15px/1.3 "IBM Plex Sans KR",sans-serif}
-.sub h3 span{font-weight:500;color:var(--mute);font-size:13px}
-.tiles{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(178px,1fr))}
-#media{display:grid;gap:22px 28px;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));align-items:start}
-#media .sub+.sub{border-top:0;margin-top:0;padding-top:0}
-#media .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
-.tl{display:flex;align-items:center;gap:12px;min-height:54px;padding:10px 12px;border-radius:12px;background:var(--tile);border:1px solid var(--line);font-weight:500;font-size:15px}
-.tl:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--card))}
-.sq{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#F6F4EE;font:700 15px/1 "JetBrains Mono","IBM Plex Sans KR",monospace}
-.sq svg{width:17px;height:17px}
-.tl .n{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;line-height:1.3}
-a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.docs{position:sticky;top:76px}
-.docs .ch{margin:0 0 10px}
-.docs .ch h2{font:700 15px/1.3 "IBM Plex Sans KR",sans-serif}
-.dl{list-style:none;margin:0;padding:0}
-.dl a{display:flex;align-items:center;gap:10px;min-height:44px;padding:7px 8px;border-radius:10px}
-.dl a:hover{background:var(--tile)}
-.dl .sq{width:26px;height:26px;border-radius:7px}
-.dl .sq svg{width:15px;height:15px}
-.dl .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px;font-weight:500}
-.tag{flex:none;font-size:13px;line-height:1;color:var(--mute);background:var(--tile);border:1px solid var(--line);border-radius:99px;padding:4px 8px}
-.hide{display:none!important}
 .ppl{display:grid;gap:0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .p{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:9px 2px;border-top:1px solid var(--line)}
 .p>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 12px}
@@ -114,34 +85,27 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .p h2{margin:0;font:700 15px/1.4 "JetBrains Mono","IBM Plex Sans KR",monospace}
 .p h2 a:hover{color:var(--lk)}
 .p h2 span{margin-left:6px;font:500 13px/1 "JetBrains Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
-.known{margin:0 0 8px;color:var(--mute);font-size:14px}
 .bio{flex:0 0 100%;margin:0;font-size:14px}
 .bio a,.chips a{color:var(--lk);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:13px}
-.stats{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}
-.stats .card{display:flex;flex-direction:column;gap:4px}
-.stats span{font-size:13px;color:var(--mute)}
-.stats b{font:700 30px/1.1 "JetBrains Mono",monospace}
 .tline{list-style:none;margin:0;padding:0}
 .tline li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:11px 4px;border-top:1px solid var(--line)}
 .tline li:first-child{border-top:0}
 .yr{font:700 15px/1.5 "JetBrains Mono",monospace;color:var(--lk);white-space:nowrap;font-variant-numeric:tabular-nums}
-:root[data-theme=dark] .yr{color:var(--y)}
 .yr.rep{visibility:hidden}
 .ex a{font-size:15px;font-weight:500}
 .ex a:hover{color:var(--lk)}
-.ex small{display:block;color:var(--mute);font-size:13px}
-@media(max-width:1100px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.docs{position:static}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto;padding:8px 12px}.sfoot{display:none}.feat,.stats{grid-template-columns:minmax(0,1fr)}.bar{padding:12px 16px}.content{padding:16px 16px 40px}.foot{display:block;padding:0 16px 18px}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:12px 16px;gap:10px 16px;flex-direction:row;flex-wrap:wrap;align-items:center}.brand,.sfoot{display:none}.now{flex-direction:row;align-items:baseline;gap:10px;padding:0;border:0;margin-right:auto}.now b{font-size:22px}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto;padding:8px 12px}.feat{grid-template-columns:minmax(0,1fr)}.content{padding:16px 16px 32px}.foot{display:block;padding:0 16px 18px}}
 @media(max-width:700px){.ppl{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tiles,#media .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{gap:9px;padding:9px}.tabs button{padding:9px 14px 11px}.tline li{grid-template-columns:minmax(0,1fr);gap:2px}.yr.rep{display:none}.when span{display:none}}
-@media(prefers-reduced-motion:no-preference){.tl,.dl a,nav button{transition:background .12s,border-color .12s}}
+@media(max-width:600px){.tline li{grid-template-columns:minmax(0,1fr);gap:2px}.yr.rep{display:none}.now span{display:none}}
+@media(prefers-reduced-motion:no-preference){.rl a,.fl a,nav button,.mt button{transition:background .12s,color .12s}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side">
     <div class="brand" aria-hidden="true"><span class="dot"></span></div>
+    <div class="now"><b id="clock">--:--</b><span id="today"></span></div>
     <nav aria-label="페이지">
       <button type="button" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</button>
       <button type="button" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 위인</button>
@@ -149,24 +113,12 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
     <div class="sfoot"><a href="https://sogwon.github.io/">홈페이지</a> · <a href="../me/">Sogwon Choé</a></div>
   </aside>
   <main class="main">
-    <div class="bar"><h1 id="h1" class="sr">시작</h1><div class="when"><span id="today"></span><b id="clock">--:--</b></div></div>
+    <h1 id="h1" class="sr">시작</h1>
     <div class="content">
 
       <div class="view" id="v-home">
-        <div class="stage">
-          <div class="feat" id="feat"></div>
-          <div class="cols">
-            <section class="card sec"><div id="work"></div></section>
-            <aside class="card sec docs" aria-label="문서와 경비 시스템"><div class="sub"><div class="ch"><h2>Claude 시트</h2></div><div id="clW"></div></div><div class="sub"><div class="ch"><h2>경비 시스템</h2></div><div id="expW"></div></div><div class="sub"><div class="ch"><h2>유틸리티</h2></div><div id="utilW"></div></div></aside>
-          </div>
-          <div class="cols">
-            <div class="stack">
-              <section class="card sec"><div id="life"></div></section>
-              <section class="card sec" aria-label="미디어"><div id="media"></div></section>
-            </div>
-            <aside class="card sec docs" aria-label="업무 참고와 기타"><div class="sub"><div class="ch"><h2>업무 참고</h2></div><div id="refW"></div></div><div class="sub"><div class="ch"><h2>기타</h2></div><div id="sideW"></div></div></aside>
-          </div>
-        </div>
+        <div class="feat" id="feat"></div>
+        <div class="grid" id="grid"></div>
       </div>
 
       <div class="view" id="v-life">
@@ -366,24 +318,24 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 {
 const V={home:'시작',life:'뮤지엄 & 위인'};
 const G=[
- {s:'work',t:'영업 & 기술지원',c:'',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
- {s:'work',t:'연락 & 약속',c:'#1B1B18',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
+ {s:'work',t:'영업 & 기술지원',c:'#3A5A7A',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
+ {s:'work',t:'연락 & 약속',c:'#9C4A3A',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
  {s:'feat',t:'사내 협업',c:'#1B1B18',w:0,l:[['그룹웨어','https://gw.com2us.com/'],['Site','https://sites.google.com/com2us.com/platform/'],['Jira','https://com2us.atlassian.net/jira/'],['Wiki','https://com2us.atlassian.net/wiki/'],['Nexus','https://script.google.com/a/macros/com2us.com/s/AKfycbx_Ohpd1dX8NUOt72TUYotS_0zYzprLDuuh7ZZReQ2_KZYdtxv_fqi7716h-8UZpjnL/exec'],['finder','https://cosmicgarden578.ddns.net/']]},
  {s:'feat',t:'Hive',c:'#1B1B18',w:0,l:[['Hive','https://hiveplatform.ai/'],['Group','https://group.withhive.com/'],['Console','https://console.withhive.com/'],['Developers','https://developers.withhive.com/']]},
  {s:'feat',t:'Tencent Cloud',c:'#1B1B18',w:0,l:[['Tencent Cloud','https://www.tencentcloud.com/'],['Console','https://console.tencentcloud.com/'],['CloudBase','https://tcb.tencentcloud.com/dev'],['WAND Guide','https://doc.tencentpoc.com/justinkim/page']]},
  {s:'work',t:'회사 드라이브',c:'#4F6B3A',w:1,l:[['내 드라이브','https://drive.google.com/drive/u/0/my-drive'],['컴투스플랫폼','https://drive.google.com/drive/u/0/folders/0AItLcZJsAzyeUk9PVA'],['플랫폼 사업','https://drive.google.com/drive/u/0/folders/0AO8UVXmlZITqUk9PVA'],['회의록','https://drive.google.com/drive/u/0/folders/1yTZ6ric-nk8HWTRgIRIPAEoGFAI06j8X'],['월간보고','https://drive.google.com/drive/u/0/folders/16xg_r7hRGh89wO0vhDw93wUerpGSdRoO'],['그룹사 공유','https://drive.google.com/drive/u/0/folders/0AG4A7-ScHuoIUk9PVA'],['지주정책부문','https://drive.google.com/drive/u/0/folders/1qUOtMdCbtSbvhpv_LKcL3vCd41N-743X'],['외부 배포','https://drive.google.com/drive/u/0/folders/0AP2sNWW5ht9tUk9PVA']]},
  {s:'exp',t:'경비 시스템',c:'#6B5A00',w:0,l:[['삼성카드','https://www.samsungcard.com/personal/main/UHPPCO0101M0.jsp','S'],['컴투스플랫폼','https://em.com2us.com/','P'],['컴투스홀딩스','https://ch-em.com2us.com/','H'],['비용 청구','https://docs.google.com/spreadsheets/d/1kMfQemHS1Wt8qwlRgoZbA_m_fV50GAzTx6vW-Jpfvb8/edit?gid=543132581#gid=543132581']]},
- {s:'side',t:'기타',c:'',w:0,l:[['Keychron launcher','https://launcher.keychron.com/#/keymap'],['서버 시간','https://time.navyism.com/']]},
- {s:'util',t:'유틸리티',c:'',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/']]},
- {s:'work',t:'영어 학습',c:'#4F6B3A',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
- {s:'work',t:'소셜 포스팅',c:'#4F6B3A',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
- {s:'life',t:'AI & 개발',c:'#1B1B18',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/'],['Mynah','https://sogwon.github.io/mynah/']]},
+ {s:'side',t:'기타',c:'#5C5A52',w:0,l:[['Keychron launcher','https://launcher.keychron.com/#/keymap'],['서버 시간','https://time.navyism.com/']]},
+ {s:'util',t:'유틸리티',c:'#5C5A52',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/']]},
+ {s:'work',t:'영어 학습',c:'#6A5A8C',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
+ {s:'work',t:'소셜 포스팅',c:'#2F6F6A',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
+ {s:'life',t:'AI & 개발',c:'#7A3E5C',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/'],['Mynah','https://sogwon.github.io/mynah/']]},
  {s:'life',t:'개인 드라이브',c:'#8A5A2B',w:0,l:[['내 드라이브','https://drive.google.com/drive/u/2/my-drive'],['개인 노트','https://drive.google.com/drive/u/2/folders/1TwAJdQrdFSYfZwMdahpiDjCNO9FbOVDc'],['하드락골프클럽','https://drive.google.com/drive/u/2/folders/1GdFGUMBZb8B_tTpQ7XEWHPDEExxpOCHw'],['가계부','https://docs.google.com/spreadsheets/d/1jio7FFkQgr08dkD9cU2AcKu-EYHSE9cW3u9tmH8IhTA/edit?gid=809448352#gid=809448352']]},
- {s:'ref',t:'업무 참고',c:'#9C4A3A',w:0,l:[['Product Hunt','https://www.producthunt.com/'],['위시켓','https://www.wishket.com/'],['Supabase','https://supabase.com/'],['Firebase','https://firebase.google.com/'],['Appwrite','https://appwrite.io/'],['Convex','https://www.convex.dev/'],['Neon','https://neon.com/'],['Vercel','https://vercel.com/']]},
- {s:'cl',t:'Claude 시트',c:'',w:0,l:[['입퇴사자','https://claude.ai/artifact/HShRFXF4oXoqqJ146R1ptf','시트'],['부의금 & 화환','https://claude.ai/artifact/TyBnufE4CFnPdDxGWGPuVc','시트'],['선물 교환','https://claude.ai/artifact/3cwx1xiCfkWj5esXoSadQP','시트']]},
- {s:'media',t:'뉴스',c:'#1B1B18',l:[['Google 뉴스','https://news.google.com/topstories?hl=ko&gl=KR&ceid=KR:ko'],['네이버 뉴스','https://news.naver.com/'],['다음 뉴스','https://news.daum.net/'],['연합뉴스','https://www.yna.co.kr/'],['경향신문','https://www.khan.co.kr/'],['네이버 스포츠','https://sports.news.naver.com/']]},
+ {s:'ref',t:'업무 참고',c:'#4A6670',w:0,l:[['Product Hunt','https://www.producthunt.com/'],['위시켓','https://www.wishket.com/'],['Supabase','https://supabase.com/'],['Firebase','https://firebase.google.com/'],['Appwrite','https://appwrite.io/'],['Convex','https://www.convex.dev/'],['Neon','https://neon.com/'],['Vercel','https://vercel.com/']]},
+ {s:'cl',t:'Claude 시트',c:'#B5562E',w:0,l:[['입퇴사자','https://claude.ai/artifact/HShRFXF4oXoqqJ146R1ptf','시트'],['부의금 & 화환','https://claude.ai/artifact/TyBnufE4CFnPdDxGWGPuVc','시트'],['선물 교환','https://claude.ai/artifact/3cwx1xiCfkWj5esXoSadQP','시트']]},
+ {s:'media',t:'뉴스',c:'#4A6670',l:[['Google 뉴스','https://news.google.com/topstories?hl=ko&gl=KR&ceid=KR:ko'],['네이버 뉴스','https://news.naver.com/'],['다음 뉴스','https://news.daum.net/'],['연합뉴스','https://www.yna.co.kr/'],['경향신문','https://www.khan.co.kr/'],['네이버 스포츠','https://sports.news.naver.com/']]},
  {s:'media',t:'테크',c:'#4F6B3A',l:[['Tech URLs','https://techurls.com/'],['GeekNews','https://news.hada.io/'],['ZDNET Korea','https://zdnet.co.kr/'],['전자신문','https://www.etnews.com/'],['블로터','https://www.bloter.net/'],['디지털타임스','https://www.dt.co.kr/']]},
- {s:'media',t:'게임',c:'#9C4A3A',l:[['게임메카','https://www.gamemeca.com/'],['게임톡','https://www.gametoc.co.kr/'],['디스이즈게임','https://www.thisisgame.com/'],['루리웹','https://bbs.ruliweb.com/'],['인벤','https://www.inven.co.kr/'],['GI.biz','https://www.gamesindustry.biz/']]},
+ {s:'media',t:'게임',c:'#3A5A7A',l:[['게임메카','https://www.gamemeca.com/'],['게임톡','https://www.gametoc.co.kr/'],['디스이즈게임','https://www.thisisgame.com/'],['루리웹','https://bbs.ruliweb.com/'],['인벤','https://www.inven.co.kr/'],['GI.biz','https://www.gamesindustry.biz/']]},
  {s:'media',t:'시사',c:'#8A5A2B',l:[['고발뉴스','https://www.gobalnews.com/'],['뉴스타파','https://newstapa.org/'],['민중의 소리','https://www.vop.co.kr/'],['오마이뉴스','https://www.ohmynews.com/'],['프레시안','https://www.pressian.com/'],['ㅍㅍㅅㅅ','https://ppss.kr/']]}
 ];
 
@@ -418,7 +370,6 @@ const M=[
  ['2014','국립현대미술관 서울관','https://www.mmca.go.kr/'],
  ['2012','텔미텔미 (국립현대미술관)','https://www.mmca.go.kr/']
 ];
-const TC=Array(6).fill('#1B1B18');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kind=u=>/spreadsheets/.test(u)?'시트':/\/document\//.test(u)?'문서':/\/forms\//.test(u)?'폼':/my-drive/.test(u)?'드라이브':/drive\.google\.com.*folders/.test(u)?'폴더':/sites\.google/.test(u)?'사이트':'';
 const P={
@@ -433,29 +384,35 @@ const P={
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${P[k]}</svg>`;
 const ini=n=>n.replace(/^(Google|Tencent)\s+/,'').charAt(0).toUpperCase();
 const A=(u,n,x,cls,inner)=>`<a class="go ${cls||''}" href="${esc(u)}" target="_blank" rel="noopener" data-n="${esc(n)}" data-x="${esc(x)}" title="${esc(n)}">${inner}</a>`;
-const sq=(k,n,c)=>`<span class="sq" style="--c:${c}">${P[k]?svg(k):esc(ini(n))}</span>`;
-const tiles=(g,k,gc)=>`<div class="sub grp"><h3>${esc(g.t)}</h3><ul class="tiles">${g.l.map(([n,u,ic],i)=>{const kd=kind(u),c=gc?g.c:TC[i%6];return `<li class="it" data-k="${k}">${A(u,n,g.t+' '+kd,'tl',sq(kd,ic||n,c)+`<span class="n">${esc(n)}</span>`).replace('class="go tl"',`class="go tl" style="--c:${c}"`)}</li>`}).join('')}</ul></div>`;
+// 아이콘 색은 카드(또는 미디어 목록)의 --c를 물려받는다
+const sq=(k,n)=>`<span class="sq">${P[k]?svg(k):esc(ini(n))}</span>`;
 const by=s=>G.filter(g=>g.s===s);
-const FI=['<path d="M4 6h16v12H4z"/><path d="M4 10h16M9 6v12"/>','<path d="M12 3 20 7.5v9L12 21l-8-4.5v-9z"/><path d="M12 12 20 7.5M12 12 4 7.5M12 12v9"/>','<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4.3 4.3 0 0 1-.5 8.5z"/>'];
-document.getElementById('feat').innerHTML=by('feat').map((g,gi)=>`<section class="card fc sec grp" data-k="work" style="--t:${g.c}"><ul class="ftop">${g.l.slice(0,1).map(([n,u])=>`<li class="it" data-k="work">${A(u,n,g.t,'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul><ul class="fl">${g.l.slice(1).map(([n,u])=>`<li class="it" data-k="work">${A(u,n,g.t+' '+kind(u),'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul></section>`).join('');
-document.getElementById('work').innerHTML=by('work').map(g=>tiles(g,'work')).join('');
-document.getElementById('life').innerHTML=by('life').map(g=>tiles(g,'life')).join('');
-const DK=['work','work','life'];
-const dl=(g,gi)=>`<div class="sub grp"><h3>${esc(g.t)}</h3><ul class="dl">${g.l.map(([n,u])=>{const k=kind(u),c='#1B1B18';return `<li class="it" data-k="${DK[gi]}">${A(u,n,'문서 '+g.t+' '+k,'',sq(k,n,c)+`<span class="n">${esc(n)}</span>`)}</li>`}).join('')}</ul></div>`;
-const dl1=(gs,k,c='#1B1B18')=>`<ul class="dl">${gs.flatMap(g=>g.l.map(([n,u,ic])=>{const t=P[ic]?ic:kind(u);return `<li class="it" data-k="${k}">${A(u,n,'문서 '+g.t+' '+t,'',sq(t,ic||n,c)+`<span class="n">${esc(n)}</span>`)}</li>`})).join('')}</ul>`;
-document.getElementById('clW').innerHTML=dl1(by('cl'),'work','#9C4A3A');
-document.getElementById('expW').innerHTML=dl1(by('exp'),'work');
-document.getElementById('utilW').innerHTML=dl1(by('util'),'work');
-document.getElementById('sideW').innerHTML=dl1(by('side'),'work');
-document.getElementById('refW').innerHTML=dl1(by('ref'),'work');
-const cnt=s=>by(s).reduce((a,g)=>a+g.l.length,0);
-const dn=a=>by('doc').slice(...a).reduce((x,g)=>x+g.l.length,0);
-
+const row=(g,[n,u,ic])=>{const k=P[ic]?ic:kind(u);return `<li>${A(u,n,g.t+' '+k,'',sq(k,ic||n)+`<span class="n">${esc(n)}</span>`)}</li>`};
+const card=g=>`<section class="card" style="--c:${g.c}"><h2 class="gh">${esc(g.t)}<span>${g.l.length}</span></h2><ul class="rl">${g.l.map(x=>row(g,x)).join('')}</ul></section>`;
+document.getElementById('feat').innerHTML=by('feat').map(g=>`<section class="card"><ul class="ftop">${g.l.slice(0,1).map(([n,u])=>`<li>${A(u,n,g.t,'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul><ul class="fl">${g.l.slice(1).map(([n,u])=>`<li>${A(u,n,g.t+' '+kind(u),'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul></section>`).join('');
+// 카드는 이 순서대로, 그때 가장 짧은 단에 하나씩 들어간다 (단 수는 폭에 따라 정해진다)
+const ORDER=['영업 & 기술지원','연락 & 약속','회사 드라이브','Claude 시트','경비 시스템','AI & 개발','개인 드라이브','영어 학습','소셜 포스팅','업무 참고','미디어','유틸리티','기타'];
 const MG=by('media');
-document.getElementById('media').innerHTML=MG.map((g,i)=>tiles(g,'m'+i,1)).join('');
+let mi=0;try{mi=Math.min(+localStorage.getItem('home.media')||0,MG.length-1)}catch(e){}
+const media=`<section class="card" style="--c:var(--y)"><h2 class="gh" id="mh">미디어</h2><div class="mt" role="tablist" aria-labelledby="mh">${MG.map((g,i)=>`<button type="button" role="tab" id="mt${i}" aria-controls="mp${i}" aria-selected="${i===mi}" tabindex="${i===mi?0:-1}">${esc(g.t)}</button>`).join('')}</div>${MG.map((g,i)=>`<ul class="rl" role="tabpanel" id="mp${i}" aria-labelledby="mt${i}" style="--c:${g.c}"${i===mi?'':' hidden'}>${g.l.map(x=>row(g,x)).join('')}</ul>`).join('')}</section>`;
+const grid=document.getElementById('grid');
+const tmp=document.createElement('div');
+tmp.innerHTML=ORDER.map(t=>t==='미디어'?media:card(G.find(g=>g.t===t))).join('');
+// 높이는 줄 수로 어림한다: 제목과 여백이 2.2줄, 미디어 탭이 1.5줄
+const cards=[...tmp.children].map((el,i)=>({el,h:2.2+(ORDER[i]==='미디어'?MG[mi].l.length+1.5:G.find(g=>g.t===ORDER[i]).l.length)}));
+let ncol=0;
+const lay=()=>{
+  const n=Math.max(1,Math.floor((grid.clientWidth+16)/(250+16)));
+  if(n===ncol)return;ncol=n;
+  const cols=Array.from({length:n},()=>{const d=document.createElement('div');d.className='gc';return {d,h:0}});
+  cards.forEach(c=>{const t=cols.reduce((a,b)=>b.h<a.h?b:a);t.d.append(c.el);t.h+=c.h});
+  grid.replaceChildren(...cols.map(c=>c.d));
+};
+lay();new ResizeObserver(lay).observe(grid);
+const tabs=[...document.querySelectorAll('.mt [role=tab]')];
+const pick=i=>{tabs.forEach((b,j)=>{b.setAttribute('aria-selected',i===j);b.tabIndex=i===j?0:-1;document.getElementById('mp'+j).hidden=i!==j});try{localStorage.setItem('home.media',i)}catch(e){}};
+tabs.forEach((b,i)=>{b.addEventListener('click',()=>pick(i));b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=(i+d+tabs.length)%tabs.length;pick(n);tabs[n].focus();e.preventDefault()}})});
 document.getElementById('museum').innerHTML=M.map(([y,t,u],i)=>{const r=i&&M[i-1][0]===y;return `<li class="it"><span class="yr${r?' rep':''}"${r?' data-r':''}>${esc(y)}</span><div class="ex">${A(u,t,y,'',`<span class="n">${esc(t)}</span>`)}</div></li>`}).join('');
-function src(u){return /blog\.naver/.test(u)?'네이버 블로그':/tistory/.test(u)?'티스토리':/brunch/.test(u)?'브런치':/khan\.co\.kr/.test(u)?'경향신문':/gncmedia/.test(u)?'지엔씨미디어':/daljin/.test(u)?'달진닷컴':new URL(u).hostname}
-const yrs=M.map(m=>+m[0].slice(0,4));
 const h1=document.getElementById('h1');
 let cur='home';
 // 화면 전환은 주소의 #를 쓰지 않는다. 예전 주소(#ref, #life 등)로 들어오면 그 화면을 연 뒤 #를 지운다.
