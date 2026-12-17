@@ -24,12 +24,12 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:12px;padding:6px 12px 2px;font-weight:700;font-size:19px;color:#F6F4EE}
 .dot{flex:none;width:13px;height:13px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px #F6F4EE}
 nav{display:flex;flex-direction:column;gap:4px}
-nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:500;color:#C9C5B8}
-nav a svg{flex:none;width:18px;height:18px;color:#9C9888}
-nav a:hover{background:rgba(255,255,255,.06)}
-nav a[aria-current]{background:var(--y);color:#1B1B18;font-weight:700}
-nav a[aria-current] svg{color:#1B1B18}
-nav a:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:500;color:#C9C5B8;text-align:left;cursor:pointer}
+nav button svg{flex:none;width:18px;height:18px;color:#9C9888}
+nav button:hover{background:rgba(255,255,255,.06)}
+nav button[aria-current]{background:var(--y);color:#1B1B18;font-weight:700}
+nav button[aria-current] svg{color:#1B1B18}
+nav button:focus-visible{outline:2px solid var(--y);outline-offset:1px}
 .sfoot{margin-top:auto;padding:0 12px;font-size:13px;color:#9C9888}
 .sfoot a{display:inline-block;padding:4px 0}
 .sfoot a:hover{color:var(--y)}
@@ -60,8 +60,7 @@ h1{margin:0;font:700 20px/1.2 "IBM Plex Sans KR",sans-serif}
 .binfo{font-size:13px;padding-bottom:12px;color:#C9C5B8}
 .binfo b{font:600 15px "JetBrains Mono",monospace;color:var(--y)}
 .stage{padding-top:0}
-#v-home .stage,#v-ref .stage{padding-top:0}
-#v-ref .stage{display:grid;gap:18px}
+#v-home .stage{padding-top:0;display:grid;gap:18px}
 .feat{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 340px;margin-bottom:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:none}
 .fc{position:relative}
@@ -133,10 +132,10 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ex a:hover{color:var(--lk)}
 .ex small{display:block;color:var(--mute);font-size:13px}
 @media(max-width:1100px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.docs{position:static}}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}nav{flex-direction:row;flex-wrap:wrap}nav a{padding:8px 12px}.sfoot{display:none}.feat,.stats{grid-template-columns:minmax(0,1fr)}.bar{padding:12px 16px}.content{padding:16px 16px 40px}.foot{display:block;padding:0 16px 18px}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:14px 16px;gap:12px}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto;padding:8px 12px}.sfoot{display:none}.feat,.stats{grid-template-columns:minmax(0,1fr)}.bar{padding:12px 16px}.content{padding:16px 16px 40px}.foot{display:block;padding:0 16px 18px}}
 @media(max-width:700px){.ppl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tiles,#media .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{gap:9px;padding:9px}.tabs button{padding:9px 14px 11px}.tline li{grid-template-columns:minmax(0,1fr);gap:2px}.yr.rep{display:none}.when span{display:none}}
-@media(prefers-reduced-motion:no-preference){.tl,.dl a,nav a{transition:background .12s,border-color .12s}}
+@media(prefers-reduced-motion:no-preference){.tl,.dl a,nav button{transition:background .12s,border-color .12s}}
 </style>
 </head>
 <body>
@@ -144,9 +143,8 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
   <aside class="side">
     <div class="brand"><span class="dot" aria-hidden="true"></span>시작</div>
     <nav aria-label="페이지">
-      <a href="#home" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</a>
-      <a href="#ref" data-v="ref"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4.5 20 11v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>참고</a>
-      <a href="#life" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 위인</a>
+      <button type="button" data-v="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17"/></svg>시작</button>
+      <button type="button" data-v="life"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9 12 4l8.5 5zM5.5 10v7M9.8 10v7M14.2 10v7M18.5 10v7M4 20h16"/></svg>뮤지엄 &amp; 위인</button>
     </nav>
     <div class="sfoot"><a href="https://sogwon.github.io/">홈페이지</a> · <a href="../me/">Sogwon Choé</a></div>
   </aside>
@@ -161,11 +159,6 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
             <section class="card sec"><div id="work"></div></section>
             <aside class="card sec docs" aria-label="문서와 경비 시스템"><div class="sub"><div class="ch"><h2>Claude 시트</h2></div><div id="clW"></div></div><div class="sub"><div class="ch"><h2>경비 시스템</h2></div><div id="expW"></div></div><div class="sub"><div class="ch"><h2>유틸리티</h2></div><div id="utilW"></div></div></aside>
           </div>
-        </div>
-      </div>
-
-      <div class="view" id="v-ref">
-        <div class="stage">
           <div class="cols">
             <div class="stack">
               <section class="card sec"><div id="life"></div></section>
@@ -371,7 +364,7 @@ a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 </div>
 <script>
 {
-const V={home:'시작',ref:'참고',life:'뮤지엄 & 위인'};
+const V={home:'시작',life:'뮤지엄 & 위인'};
 const G=[
  {s:'work',t:'영업 & 기술지원',c:'',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
  {s:'work',t:'연락 & 약속',c:'#1B1B18',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
@@ -465,17 +458,20 @@ function src(u){return /blog\.naver/.test(u)?'네이버 블로그':/tistory/.tes
 const yrs=M.map(m=>+m[0].slice(0,4));
 const h1=document.getElementById('h1');
 let cur='home';
-const show=()=>{
-  const h0=location.hash.slice(1),h={work:'home',media:'ref',people:'life',museum:'life'}[h0]||h0;cur=V[h]?h:'home';
+// 화면 전환은 주소의 #를 쓰지 않는다. 예전 주소(#ref, #life 등)로 들어오면 그 화면을 연 뒤 #를 지운다.
+const show=v=>{
+  cur=V[v]?v:'home';
   document.querySelectorAll('.view').forEach(d=>d.classList.toggle('on',d.id==='v-'+cur));
-  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===cur));
+  document.querySelectorAll('nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===cur));
   h1.textContent=V[cur];document.title=cur==='home'?'시작':'시작 - '+V[cur];
 };
-window.addEventListener('hashchange',()=>{show();window.scrollTo(0,0)});
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.v!==cur){show(b.dataset.v);window.scrollTo(0,0)}}));
+const h0=location.hash.slice(1);
+if(h0)history.replaceState(null,'',location.pathname+location.search);
 const clock=document.getElementById('clock'),today=document.getElementById('today');
 const tick=()=>{const d=new Date();clock.textContent=d.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false});today.textContent=d.toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'long'});};
 tick();setInterval(tick,15000);
-show();
+show({people:'life',museum:'life'}[h0]||h0);
 }
 </script>
 </body>
