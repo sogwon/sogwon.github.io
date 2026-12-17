@@ -368,8 +368,8 @@ Untuk memakai skrip Mynah dari sebuah program, misalnya server web, gunakan pake
 Setiap skrip berjalan dalam proses `mynah`-nya sendiri. Paket ini memberinya input, mengumpulkan output-nya, mengubah kegagalan menjadi error, dan menghentikan skrip bersama agen yang dijalankannya.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 atau lebih baru
-pip install /path/to/mynah/python     # Python 3.8 atau lebih baru
+npm install mynah-node      # Node.js 18 atau lebih baru
+pip install mynah-python    # Python 3.8 atau lebih baru
 ```
 
 Skrip membaca input-nya dengan `from_json(input())` dan mencetak hasilnya sebagai JSON di baris terakhir.

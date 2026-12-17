@@ -368,8 +368,8 @@ Para usar un script de Mynah desde un programa, por ejemplo un servidor web, usa
 Cada script se ejecuta en su propio proceso `mynah`. El paquete le pasa la entrada, recoge su salida, convierte los fallos en errores y detiene el script junto con los agentes que haya iniciado.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 o posterior
-pip install /path/to/mynah/python     # Python 3.8 o posterior
+npm install mynah-node      # Node.js 18 o posterior
+pip install mynah-python    # Python 3.8 o posterior
 ```
 
 El script lee su entrada con `from_json(input())` e imprime su resultado como JSON en la última línea.

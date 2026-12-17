@@ -368,8 +368,8 @@ print(count)
 Кожен скрипт працює у власному процесі `mynah`. Пакет передає йому введення, збирає його виведення, перетворює збої на помилки й зупиняє скрипт разом із запущеними ним агентами.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 або новіший
-pip install /path/to/mynah/python     # Python 3.8 або новіший
+npm install mynah-node      # Node.js 18 або новіший
+pip install mynah-python    # Python 3.8 або новіший
 ```
 
 Скрипт читає введення через `from_json(input())` і друкує результат у форматі JSON в останньому рядку.

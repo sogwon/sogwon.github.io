@@ -368,8 +368,8 @@ print(count)
 يعمل كل سكربت في عملية `mynah` خاصة به. تمرّر الحزمة إليه الإدخال، وتجمع مخرجاته، وتحوّل الإخفاقات إلى أخطاء، وتوقف السكربت مع الوكلاء الذين شغّلهم.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 أو أحدث
-pip install /path/to/mynah/python     # Python 3.8 أو أحدث
+npm install mynah-node      # Node.js 18 أو أحدث
+pip install mynah-python    # Python 3.8 أو أحدث
 ```
 
 يقرأ السكربت إدخاله بـ `from_json(input())` ويطبع نتيجته بصيغة JSON في السطر الأخير.

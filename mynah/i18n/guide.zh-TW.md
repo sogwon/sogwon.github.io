@@ -368,8 +368,8 @@ print(count)
 每個腳本都在自己的 `mynah` 行程中執行。套件負責傳入輸入、收集輸出、把失敗轉為錯誤，並把腳本連同它啟動的代理一起停止。
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 或更新版本
-pip install /path/to/mynah/python     # Python 3.8 或更新版本
+npm install mynah-node      # Node.js 18 或更新版本
+pip install mynah-python    # Python 3.8 或更新版本
 ```
 
 腳本用 `from_json(input())` 讀取輸入，並在最後一行以 JSON 印出結果。

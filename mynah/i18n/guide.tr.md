@@ -368,8 +368,8 @@ Bir Mynah betiğini bir programdan, örneğin bir web sunucusundan kullanmak iç
 Her betik kendi `mynah` sürecinde çalışır. Paket ona girdiyi verir, çıktısını toplar, başarısızlıkları hataya çevirir ve betiği başlattığı ajanlarla birlikte durdurur.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 veya üstü
-pip install /path/to/mynah/python     # Python 3.8 veya üstü
+npm install mynah-node      # Node.js 18 veya üstü
+pip install mynah-python    # Python 3.8 veya üstü
 ```
 
 Betik girdisini `from_json(input())` ile okur ve sonucunu son satırda JSON olarak yazdırır.

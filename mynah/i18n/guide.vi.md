@@ -368,8 +368,8 @@ Dù không dùng `free`, các biến tạo bên trong một khối cũng biến 
 Mỗi script chạy trong một tiến trình `mynah` riêng. Gói này truyền đầu vào cho nó, thu thập đầu ra, biến các lần thất bại thành lỗi, và dừng script cùng với các tác nhân mà nó đã khởi chạy.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 trở lên
-pip install /path/to/mynah/python     # Python 3.8 trở lên
+npm install mynah-node      # Node.js 18 trở lên
+pip install mynah-python    # Python 3.8 trở lên
 ```
 
 Script đọc đầu vào bằng `from_json(input())` và in kết quả dưới dạng JSON ở dòng cuối cùng.

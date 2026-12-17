@@ -368,8 +368,8 @@ print(count)
 Κάθε σενάριο εκτελείται στη δική του διεργασία `mynah`. Το πακέτο του δίνει την είσοδο, συλλέγει την έξοδό του, μετατρέπει τις αποτυχίες σε σφάλματα και σταματά το σενάριο μαζί με τους πράκτορες που ξεκίνησε.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 ή νεότερο
-pip install /path/to/mynah/python     # Python 3.8 ή νεότερο
+npm install mynah-node      # Node.js 18 ή νεότερο
+pip install mynah-python    # Python 3.8 ή νεότερο
 ```
 
 Το σενάριο διαβάζει την είσοδό του με `from_json(input())` και τυπώνει το αποτέλεσμα ως JSON στην τελευταία γραμμή.

@@ -368,8 +368,8 @@ Ha egy Mynah-szkriptet programból, például webszerverről szeretnél használ
 Minden szkript a saját `mynah` folyamatában fut. A csomag átadja neki a bemenetet, összegyűjti a kimenetét, a sikertelenségeket hibákká alakítja, és leállítja a szkriptet az általa indított ágensekkel együtt.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 vagy újabb
-pip install /path/to/mynah/python     # Python 3.8 vagy újabb
+npm install mynah-node      # Node.js 18 vagy újabb
+pip install mynah-python    # Python 3.8 vagy újabb
 ```
 
 A szkript a `from_json(input())` segítségével olvassa a bemenetét, és az eredményt JSON-ként írja ki az utolsó sorba.

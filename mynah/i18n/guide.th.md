@@ -368,8 +368,8 @@ print(count)
 แต่ละสคริปต์ทำงานในโปรเซส `mynah` ของตัวเอง แพ็กเกจจะส่งอินพุตให้ รวบรวมเอาต์พุต แปลงความล้มเหลวเป็นข้อผิดพลาด และหยุดสคริปต์พร้อมกับเอเจนต์ที่สคริปต์นั้นเริ่มไว้
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 ขึ้นไป
-pip install /path/to/mynah/python     # Python 3.8 ขึ้นไป
+npm install mynah-node      # Node.js 18 ขึ้นไป
+pip install mynah-python    # Python 3.8 ขึ้นไป
 ```
 
 สคริปต์อ่านอินพุตด้วย `from_json(input())` และพิมพ์ผลลัพธ์เป็น JSON ในบรรทัดสุดท้าย

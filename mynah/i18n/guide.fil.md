@@ -368,8 +368,8 @@ Para gamitin ang isang Mynah script mula sa isang programa, halimbawa sa isang w
 Tumatakbo ang bawat script sa sarili nitong `mynah` process. Ipinapasa ng package ang input, kinokolekta ang output, ginagawang error ang mga pagkabigo, at pinahihinto ang script kasama ang mga agent na sinimulan nito.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 o mas bago
-pip install /path/to/mynah/python     # Python 3.8 o mas bago
+npm install mynah-node      # Node.js 18 o mas bago
+pip install mynah-python    # Python 3.8 o mas bago
 ```
 
 Binabasa ng script ang input nito gamit ang `from_json(input())` at ipinapakita ang resulta bilang JSON sa huling linya.

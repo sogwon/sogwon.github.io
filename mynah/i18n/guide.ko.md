@@ -368,8 +368,8 @@ print(개수)
 스크립트는 저마다 따로 `mynah` 프로세스로 돕니다. 패키지가 입력을 넘기고, 출력을 모으고, 실패를 오류로 바꾸고, 스크립트를 그것이 띄운 에이전트와 함께 멈춥니다.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 이상
-pip install /path/to/mynah/python     # Python 3.8 이상
+npm install mynah-node      # Node.js 18 이상
+pip install mynah-python    # Python 3.8 이상
 ```
 
 스크립트는 `from_json(input())`으로 입력을 읽고, 결과를 마지막 줄에 JSON으로 출력합니다.

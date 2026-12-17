@@ -368,8 +368,8 @@ print(count)
 כל סקריפט רץ בתהליך `mynah` משלו. החבילה מעבירה לו קלט, אוספת את הפלט שלו, הופכת כשלים לשגיאות ועוצרת את הסקריפט יחד עם הסוכנים שהפעיל.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 ומעלה
-pip install /path/to/mynah/python     # Python 3.8 ומעלה
+npm install mynah-node      # Node.js 18 ומעלה
+pip install mynah-python    # Python 3.8 ומעלה
 ```
 
 הסקריפט קורא את הקלט שלו עם `from_json(input())` ומדפיס את התוצאה כ־JSON בשורה האחרונה.

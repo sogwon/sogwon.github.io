@@ -368,8 +368,8 @@ Untuk menggunakan skrip Mynah daripada sebuah program, contohnya pelayan web, gu
 Setiap skrip berjalan dalam proses `mynah` tersendiri. Pakej itu menghantar input kepadanya, mengumpul outputnya, menukar kegagalan menjadi ralat, dan menghentikan skrip bersama ejen yang dimulakannya.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 atau lebih baharu
-pip install /path/to/mynah/python     # Python 3.8 atau lebih baharu
+npm install mynah-node      # Node.js 18 atau lebih baharu
+pip install mynah-python    # Python 3.8 atau lebih baharu
 ```
 
 Skrip membaca inputnya dengan `from_json(input())` dan mencetak hasilnya sebagai JSON pada baris terakhir.

@@ -368,8 +368,8 @@ print(count)
 हर स्क्रिप्ट अपनी अलग `mynah` प्रोसेस में चलती है। पैकेज उसे इनपुट देता है, उसका आउटपुट इकट्ठा करता है, विफलताओं को एरर में बदलता है, और स्क्रिप्ट को उसके शुरू किए एजेंटों के साथ रोक देता है।
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 या बाद का
-pip install /path/to/mynah/python     # Python 3.8 या बाद का
+npm install mynah-node      # Node.js 18 या बाद का
+pip install mynah-python    # Python 3.8 या बाद का
 ```
 
 स्क्रिप्ट `from_json(input())` से अपना इनपुट पढ़ती है और आख़िरी पंक्ति में नतीजा JSON के रूप में प्रिंट करती है।

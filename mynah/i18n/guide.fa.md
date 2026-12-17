@@ -368,8 +368,8 @@ print(count)
 هر اسکریپت در فرایند `mynah` مخصوص خودش اجرا می‌شود. بسته ورودی را به آن می‌دهد، خروجی‌اش را جمع می‌کند، شکست‌ها را به خطا تبدیل می‌کند و اسکریپت را همراه با عامل‌هایی که راه انداخته متوقف می‌کند.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 یا جدیدتر
-pip install /path/to/mynah/python     # Python 3.8 یا جدیدتر
+npm install mynah-node      # Node.js 18 یا جدیدتر
+pip install mynah-python    # Python 3.8 یا جدیدتر
 ```
 
 اسکریپت ورودی‌اش را با `from_json(input())` می‌خواند و نتیجه‌اش را در آخرین خط به صورت JSON چاپ می‌کند.

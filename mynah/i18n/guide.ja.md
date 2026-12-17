@@ -368,8 +368,8 @@ Web サーバーなどのプログラムから Mynah スクリプトを使うに
 スクリプトはそれぞれ独立した `mynah` プロセスで動きます。パッケージが入力を渡し、出力を集め、失敗をエラーに変え、スクリプトをそれが起動したエージェントごと止めます。
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 以降
-pip install /path/to/mynah/python     # Python 3.8 以降
+npm install mynah-node      # Node.js 18 以降
+pip install mynah-python    # Python 3.8 以降
 ```
 
 スクリプトは `from_json(input())` で入力を読み、最後の行に結果を JSON で出力します。

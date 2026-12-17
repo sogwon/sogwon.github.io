@@ -368,8 +368,8 @@ Chcete-li použít skript Mynah z programu, například z webového serveru, pou
 Každý skript běží ve vlastním procesu `mynah`. Balíček mu předá vstup, posbírá jeho výstup, převede selhání na chyby a zastaví skript spolu s agenty, které spustil.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 nebo novější
-pip install /path/to/mynah/python     # Python 3.8 nebo novější
+npm install mynah-node      # Node.js 18 nebo novější
+pip install mynah-python    # Python 3.8 nebo novější
 ```
 
 Skript čte vstup pomocí `from_json(input())` a výsledek vypíše jako JSON na posledním řádku.

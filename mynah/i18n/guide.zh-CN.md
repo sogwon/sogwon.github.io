@@ -368,8 +368,8 @@ print(count)
 每个脚本都在自己的 `mynah` 进程中运行。包负责向它传入输入、收集输出、把失败转为错误，并把脚本连同它启动的代理一起停止。
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 或更高版本
-pip install /path/to/mynah/python     # Python 3.8 或更高版本
+npm install mynah-node      # Node.js 18 或更高版本
+pip install mynah-python    # Python 3.8 或更高版本
 ```
 
 脚本用 `from_json(input())` 读取输入，并在最后一行以 JSON 打印结果。

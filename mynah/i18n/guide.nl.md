@@ -368,8 +368,8 @@ Om een Mynah-script vanuit een programma te gebruiken, bijvoorbeeld een webserve
 Elk script draait in een eigen `mynah`-proces. Het pakket geeft het invoer, verzamelt de uitvoer, maakt van mislukkingen fouten en stopt het script samen met de agents die het heeft gestart.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 of nieuwer
-pip install /path/to/mynah/python     # Python 3.8 of nieuwer
+npm install mynah-node      # Node.js 18 of nieuwer
+pip install mynah-python    # Python 3.8 of nieuwer
 ```
 
 Het script leest zijn invoer met `from_json(input())` en print zijn resultaat als JSON op de laatste regel.

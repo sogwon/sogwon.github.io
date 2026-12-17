@@ -368,8 +368,8 @@ Aby użyć skryptu Mynah z poziomu programu, na przykład serwera WWW, użyj pak
 Każdy skrypt działa we własnym procesie `mynah`. Pakiet przekazuje mu wejście, zbiera jego wyjście, zamienia niepowodzenia na błędy i zatrzymuje skrypt razem z uruchomionymi przez niego agentami.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 lub nowszy
-pip install /path/to/mynah/python     # Python 3.8 lub nowszy
+npm install mynah-node      # Node.js 18 lub nowszy
+pip install mynah-python    # Python 3.8 lub nowszy
 ```
 
 Skrypt czyta wejście za pomocą `from_json(input())` i wypisuje wynik jako JSON w ostatnim wierszu.

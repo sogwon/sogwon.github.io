@@ -368,8 +368,8 @@ För att använda ett Mynah-skript från ett program, till exempel en webbserver
 Varje skript körs i en egen `mynah`-process. Paketet skickar indata till det, samlar in utdata, gör om misslyckanden till fel och stoppar skriptet tillsammans med de agenter det har startat.
 
 ```sh
-npm install /path/to/mynah/node       # Node.js 18 eller senare
-pip install /path/to/mynah/python     # Python 3.8 eller senare
+npm install mynah-node      # Node.js 18 eller senare
+pip install mynah-python    # Python 3.8 eller senare
 ```
 
 Skriptet läser sin indata med `from_json(input())` och skriver ut resultatet som JSON på sista raden.

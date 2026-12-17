@@ -267,8 +267,8 @@ gc()                     <span class="c"># when you want the memory back right a
 <p>Even without <code>free</code>, variables made inside a block disappear when the block ends.</p>
 <h2 id="s12">12. Running scripts from Node.js or Python</h2>
 <p>To use a Mynah script from a program, for example a web server, use the Node.js or Python package in the repository. Each script runs as its own <code>mynah</code> process. The package passes it input, collects its output, turns failures into errors, and stops the script together with the agents it started.</p>
-<pre class="code">npm install /path/to/mynah/node       <span class="c"># Node.js 18 or later</span>
-pip install /path/to/mynah/python     <span class="c"># Python 3.8 or later</span></pre>
+<pre class="code">npm install mynah-node      <span class="c"># Node.js 18 or later</span>
+pip install mynah-python    <span class="c"># Python 3.8 or later</span></pre>
 <p>The script reads its input with <code>from_json(input())</code> and prints its result as JSON on the last line.</p>
 <pre class="code"><span class="k">agent</span> claude
 
