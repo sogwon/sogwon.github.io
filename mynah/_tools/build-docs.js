@@ -29,7 +29,7 @@ Object.keys(PAGES).forEach(function (name) {
 </head>
 <body data-doc="${name}">
 <header class="top">
-<a class="brand" href="./"><span class="dot"></span>Mynah</a>
+<a class="brand" href="./"><span class="dot"></span>Mynah Language</a>
 <nav>
 <a href="./" data-i18n="nav_home">Home</a>
 <a href="guide.html"${on("guide")} data-i18n="nav_guide">Guide</a>
