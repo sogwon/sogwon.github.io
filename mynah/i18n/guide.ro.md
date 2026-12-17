@@ -364,7 +364,7 @@ Chiar și fără `free`, variabilele create în interiorul unui bloc dispar cân
 
 ## 12. Rularea scripturilor din Node.js sau Python
 
-Pentru a folosi un script Mynah dintr-un program, de exemplu un server web, folosește pachetul Node.js sau Python din depozit.
+Pentru a folosi un script Mynah dintr-un program, de exemplu un server web, folosește pachetul Node.js de pe npm sau pachetul Python de pe PyPI.
 Fiecare script rulează în propriul proces `mynah`. Pachetul îi transmite intrarea, îi colectează ieșirea, transformă eșecurile în erori și oprește scriptul împreună cu agenții pe care i-a pornit.
 
 ```sh

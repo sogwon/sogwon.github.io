@@ -364,7 +364,7 @@ I bez `free` proměnné vytvořené uvnitř bloku zaniknou, když blok skončí.
 
 ## 12. Spouštění skriptů z Node.js nebo Pythonu
 
-Chcete-li použít skript Mynah z programu, například z webového serveru, použijte balíček pro Node.js nebo Python z repozitáře.
+Chcete-li použít skript Mynah z programu, například z webového serveru, použijte balíček pro Node.js z npm nebo balíček pro Python z PyPI.
 Každý skript běží ve vlastním procesu `mynah`. Balíček mu předá vstup, posbírá jeho výstup, převede selhání na chyby a zastaví skript spolu s agenty, které spustil.
 
 ```sh

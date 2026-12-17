@@ -364,7 +364,7 @@ Ook zonder `free` verdwijnen variabelen die in een blok zijn gemaakt zodra het b
 
 ## 12. Scripts uitvoeren vanuit Node.js of Python
 
-Om een Mynah-script vanuit een programma te gebruiken, bijvoorbeeld een webserver, gebruik je het Node.js- of Python-pakket in de repository.
+Om een Mynah-script vanuit een programma te gebruiken, bijvoorbeeld een webserver, gebruik je het Node.js-pakket van npm of het Python-pakket van PyPI.
 Elk script draait in een eigen `mynah`-proces. Het pakket geeft het invoer, verzamelt de uitvoer, maakt van mislukkingen fouten en stopt het script samen met de agents die het heeft gestart.
 
 ```sh

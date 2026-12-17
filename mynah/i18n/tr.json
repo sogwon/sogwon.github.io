@@ -50,6 +50,8 @@
  "start_h2": "Başlangıç",
  "start_p": "Tek gereken bir C derleyicisi. Ajan çağrıları, kullanmak istediğiniz ajanın (Claude Code, Codex CLI veya Gemini CLI) kurulu ve oturumunun açık olduğu ortamlarda çalışır. Dili <a href=\"guide.html\">kılavuzdan</a> adım adım öğrenin, ayrıntılara <a href=\"grammar.html\">başvuru belgesinden</a> bakın.",
  "c_sample": "sahte bir ajanla çalışan örnek",
+ "c_npm": "Node.js 18 veya üstü",
+ "c_pip": "Python 3.8 veya üstü",
  "foot_license": "MIT Lisansı",
  "foot_tag": "Bayt kodu yorumlayıcısı · C ile yazıldı",
  "nav_home": "Ana sayfa",

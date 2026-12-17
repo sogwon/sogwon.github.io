@@ -364,7 +364,7 @@ print(count)
 
 ## 12. 從 Node.js 或 Python 執行腳本
 
-要在程式中（例如 Web 伺服器）使用 Mynah 腳本，請使用儲存庫中的 Node.js 或 Python 套件。
+要在程式中（例如 Web 伺服器）使用 Mynah 腳本，請使用 npm 上的 Node.js 套件或 PyPI 上的 Python 套件。
 每個腳本都在自己的 `mynah` 行程中執行。套件負責傳入輸入、收集輸出、把失敗轉為錯誤，並把腳本連同它啟動的代理一起停止。
 
 ```sh

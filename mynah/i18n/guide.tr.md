@@ -364,7 +364,7 @@ print(count)
 
 ## 12. Betikleri Node.js veya Python'dan çalıştırmak
 
-Bir Mynah betiğini bir programdan, örneğin bir web sunucusundan kullanmak için depodaki Node.js veya Python paketini kullanın.
+Bir Mynah betiğini bir programdan, örneğin bir web sunucusundan kullanmak için npm'deki Node.js paketini veya PyPI'daki Python paketini kullanın.
 Her betik kendi `mynah` sürecinde çalışır. Paket ona girdiyi verir, çıktısını toplar, başarısızlıkları hataya çevirir ve betiği başlattığı ajanlarla birlikte durdurur.
 
 ```sh

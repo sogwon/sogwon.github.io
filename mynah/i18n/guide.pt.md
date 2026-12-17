@@ -364,7 +364,7 @@ Mesmo sem `free`, as variáveis criadas dentro de um bloco desaparecem quando o 
 
 ## 12. Executar scripts a partir de Node.js ou Python
 
-Para usar um script Mynah a partir de um programa, por exemplo um servidor web, use o pacote de Node.js ou Python do repositório.
+Para usar um script Mynah a partir de um programa, por exemplo um servidor web, use o pacote de Node.js do npm ou o pacote de Python do PyPI.
 Cada script roda em seu próprio processo `mynah`. O pacote passa a entrada, coleta a saída, transforma falhas em erros e interrompe o script junto com os agentes que ele iniciou.
 
 ```sh

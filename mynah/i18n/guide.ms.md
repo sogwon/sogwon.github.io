@@ -364,7 +364,7 @@ Walaupun tanpa `free`, pemboleh ubah yang dicipta di dalam blok hilang apabila b
 
 ## 12. Menjalankan skrip dari Node.js atau Python
 
-Untuk menggunakan skrip Mynah daripada sebuah program, contohnya pelayan web, gunakan pakej Node.js atau Python dalam repositori.
+Untuk menggunakan skrip Mynah daripada sebuah program, contohnya pelayan web, gunakan pakej Node.js daripada npm atau pakej Python daripada PyPI.
 Setiap skrip berjalan dalam proses `mynah` tersendiri. Pakej itu menghantar input kepadanya, mengumpul outputnya, menukar kegagalan menjadi ralat, dan menghentikan skrip bersama ejen yang dimulakannya.
 
 ```sh

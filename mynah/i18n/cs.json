@@ -50,6 +50,8 @@
  "start_h2": "Začínáme",
  "start_p": "Stačí vám kompilátor jazyka C. Volání agentů fungují tam, kde je požadovaný agent (Claude Code, Codex CLI nebo Gemini CLI) nainstalovaný a přihlášený. Jazyk se krok za krokem naučíte v <a href=\"guide.html\">průvodci</a> a podrobnosti najdete v <a href=\"grammar.html\">přehledu gramatiky</a>.",
  "c_sample": "ukázka, která běží s mock agentem",
+ "c_npm": "Node.js 18 nebo novější",
+ "c_pip": "Python 3.8 nebo novější",
  "foot_license": "Licence MIT",
  "foot_tag": "Interpret bajtkódu · napsáno v C",
  "nav_home": "Úvod",

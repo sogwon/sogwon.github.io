@@ -50,6 +50,8 @@
  "start_h2": "시작하기",
  "start_p": "C 컴파일러만 있으면 됩니다. 에이전트 기능은 Claude Code, Codex CLI, Gemini CLI 중 쓰려는 것이 설치되고 로그인된 환경에서 동작합니다. 문법은 <a href=\"guide.html\">가이드</a>에서 차례로 배우고, <a href=\"grammar.html\">문법 정리</a>에서 찾아봅니다.",
  "c_sample": "가짜 에이전트로 돌아가는 샘플",
+ "c_npm": "Node.js 18 이상",
+ "c_pip": "Python 3.8 이상",
  "foot_license": "MIT 라이선스",
  "foot_tag": "바이트코드 인터프리터 · C 구현",
  "id_sum": "합",

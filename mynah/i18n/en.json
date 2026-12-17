@@ -50,6 +50,8 @@
  "start_h2": "Get started",
  "start_p": "All you need is a C compiler. Agent calls work where the agent you want to use (Claude Code, Codex CLI, or Gemini CLI) is installed and signed in. Learn the language step by step in the <a href=\"guide.html\">guide</a> and look things up in the <a href=\"grammar.html\">reference</a>.",
  "c_sample": "a sample that runs with a mock agent",
+ "c_npm": "Node.js 18 or later",
+ "c_pip": "Python 3.8 or later",
  "foot_license": "MIT License",
  "foot_tag": "Bytecode interpreter · written in C",
  "id_sum": "sum",

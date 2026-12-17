@@ -50,6 +50,8 @@
  "start_h2": "Magsimula",
  "start_p": "C compiler lang ang kailangan mo. Gumagana ang mga agent call kung naka-install at naka-sign in ang agent na gusto mong gamitin (Claude Code, Codex CLI, o Gemini CLI). Pag-aralan ang language nang paisa-isang hakbang sa <a href=\"guide.html\">gabay</a> at maghanap ng detalye sa <a href=\"grammar.html\">grammar reference</a>.",
  "c_sample": "sample na tumatakbo gamit ang mock agent",
+ "c_npm": "Node.js 18 o mas bago",
+ "c_pip": "Python 3.8 o mas bago",
  "foot_license": "Lisensyang MIT",
  "foot_tag": "Bytecode interpreter · isinulat sa C",
  "nav_home": "Home",

@@ -364,7 +364,7 @@ print(count)
 
 ## 12. Köra skript från Node.js eller Python
 
-För att använda ett Mynah-skript från ett program, till exempel en webbserver, använder du Node.js- eller Python-paketet i repot.
+För att använda ett Mynah-skript från ett program, till exempel en webbserver, använder du Node.js-paketet från npm eller Python-paketet från PyPI.
 Varje skript körs i en egen `mynah`-process. Paketet skickar indata till det, samlar in utdata, gör om misslyckanden till fel och stoppar skriptet tillsammans med de agenter det har startat.
 
 ```sh

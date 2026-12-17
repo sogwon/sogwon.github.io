@@ -50,6 +50,8 @@
  "start_h2": "Aan de slag",
  "start_p": "Je hebt alleen een C-compiler nodig. Agentaanroepen werken waar de agent die je wilt gebruiken (Claude Code, Codex CLI of Gemini CLI) is geïnstalleerd en aangemeld. Leer de taal stap voor stap in de <a href=\"guide.html\">handleiding</a> en zoek details op in de <a href=\"grammar.html\">naslag</a>.",
  "c_sample": "een voorbeeld dat draait met een mock-agent",
+ "c_npm": "Node.js 18 of nieuwer",
+ "c_pip": "Python 3.8 of nieuwer",
  "foot_license": "MIT-licentie",
  "foot_tag": "Bytecode-interpreter · geschreven in C",
  "nav_home": "Home",

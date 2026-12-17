@@ -50,6 +50,8 @@
  "start_h2": "Loslegen",
  "start_p": "Du brauchst nur einen C-Compiler. Agentenaufrufe funktionieren überall dort, wo der gewünschte Agent (Claude Code, Codex CLI oder Gemini CLI) installiert und angemeldet ist. Lerne die Sprache Schritt für Schritt in der <a href=\"guide.html\">Anleitung</a> und schlag Einzelheiten in der <a href=\"grammar.html\">Referenz</a> nach.",
  "c_sample": "ein Beispiel, das mit einem Mock-Agenten läuft",
+ "c_npm": "Node.js 18 oder neuer",
+ "c_pip": "Python 3.8 oder neuer",
  "foot_license": "MIT-Lizenz",
  "foot_tag": "Bytecode-Interpreter · in C geschrieben",
  "nav_home": "Start",

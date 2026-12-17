@@ -364,7 +364,7 @@ A blokkon belül létrehozott változók `free` nélkül is megszűnnek, amikor 
 
 ## 12. Szkriptek futtatása Node.js-ből vagy Pythonból
 
-Ha egy Mynah-szkriptet programból, például webszerverről szeretnél használni, használd a tárolóban lévő Node.js- vagy Python-csomagot.
+Ha egy Mynah-szkriptet programból, például webszerverről szeretnél használni, használd az npm-en lévő Node.js-csomagot vagy a PyPI-on lévő Python-csomagot.
 Minden szkript a saját `mynah` folyamatában fut. A csomag átadja neki a bemenetet, összegyűjti a kimenetét, a sikertelenségeket hibákká alakítja, és leállítja a szkriptet az általa indított ágensekkel együtt.
 
 ```sh

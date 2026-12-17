@@ -364,7 +364,7 @@ Dù không dùng `free`, các biến tạo bên trong một khối cũng biến 
 
 ## 12. Chạy script từ Node.js hoặc Python
 
-Để dùng một script Mynah từ một chương trình, chẳng hạn một máy chủ web, hãy dùng gói Node.js hoặc Python trong kho mã.
+Để dùng một script Mynah từ một chương trình, chẳng hạn một máy chủ web, hãy dùng gói Node.js trên npm hoặc gói Python trên PyPI.
 Mỗi script chạy trong một tiến trình `mynah` riêng. Gói này truyền đầu vào cho nó, thu thập đầu ra, biến các lần thất bại thành lỗi, và dừng script cùng với các tác nhân mà nó đã khởi chạy.
 
 ```sh

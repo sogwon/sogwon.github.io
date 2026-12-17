@@ -50,6 +50,8 @@
  "start_h2": "תחילת העבודה",
  "start_p": "כל מה שצריך הוא מהדר C. קריאות לסוכנים פועלות בכל סביבה שבה הסוכן שבו רוצים להשתמש (Claude Code, Codex CLI או Gemini CLI) מותקן ומחובר לחשבון. לומדים את השפה צעד אחר צעד ב<a href=\"guide.html\">מדריך</a>, ומחפשים פרטים ב<a href=\"grammar.html\">רפרנס</a>.",
  "c_sample": "דוגמה שרצה עם סוכן מדומה",
+ "c_npm": "Node.js 18 ומעלה",
+ "c_pip": "Python 3.8 ומעלה",
  "foot_license": "רישיון MIT",
  "foot_tag": "מפרש bytecode · כתוב ב-C",
  "nav_home": "דף הבית",

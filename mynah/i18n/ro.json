@@ -50,6 +50,8 @@
  "start_h2": "Primii pași",
  "start_p": "Aveți nevoie doar de un compilator C. Apelurile către agenți funcționează acolo unde agentul dorit (Claude Code, Codex CLI sau Gemini CLI) este instalat și autentificat. Învățați limbajul pas cu pas din <a href=\"guide.html\">ghid</a> și căutați detalii în <a href=\"grammar.html\">referință</a>.",
  "c_sample": "un exemplu care rulează cu un agent simulat",
+ "c_npm": "Node.js 18 sau mai nou",
+ "c_pip": "Python 3.8 sau mai nou",
  "foot_license": "Licență MIT",
  "foot_tag": "Interpretor de bytecode · scris în C",
  "nav_home": "Acasă",

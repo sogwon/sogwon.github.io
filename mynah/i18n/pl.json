@@ -50,6 +50,8 @@
  "start_h2": "Pierwsze kroki",
  "start_p": "Wystarczy kompilator C. Wywołania agentów działają tam, gdzie wybrany agent (Claude Code, Codex CLI lub Gemini CLI) jest zainstalowany i zalogowany. Języka nauczysz się krok po kroku z <a href=\"guide.html\">przewodnika</a>, a szczegóły znajdziesz w <a href=\"grammar.html\">opisie gramatyki</a>.",
  "c_sample": "przykład, który działa z atrapą agenta",
+ "c_npm": "Node.js 18 lub nowszy",
+ "c_pip": "Python 3.8 lub nowszy",
  "foot_license": "Licencja MIT",
  "foot_tag": "Interpreter kodu bajtowego · napisany w C",
  "nav_home": "Start",

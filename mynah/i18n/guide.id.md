@@ -364,7 +364,7 @@ Tanpa `free` pun, variabel yang dibuat di dalam blok hilang saat blok berakhir.
 
 ## 12. Menjalankan skrip dari Node.js atau Python
 
-Untuk memakai skrip Mynah dari sebuah program, misalnya server web, gunakan paket Node.js atau Python di repositori.
+Untuk memakai skrip Mynah dari sebuah program, misalnya server web, gunakan paket Node.js dari npm atau paket Python dari PyPI.
 Setiap skrip berjalan dalam proses `mynah`-nya sendiri. Paket ini memberinya input, mengumpulkan output-nya, mengubah kegagalan menjadi error, dan menghentikan skrip bersama agen yang dijalankannya.
 
 ```sh

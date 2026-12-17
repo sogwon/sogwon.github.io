@@ -50,6 +50,8 @@
  "start_h2": "はじめる",
  "start_p": "必要なのは C コンパイラだけです。エージェント機能は、Claude Code、Codex CLI、Gemini CLI のうち使いたいものがインストールされ、ログイン済みの環境で動作します。文法は<a href=\"guide.html\">ガイド</a>で順を追って学び、<a href=\"grammar.html\">文法リファレンス</a>で調べられます。",
  "c_sample": "モックのエージェントで動くサンプル",
+ "c_npm": "Node.js 18 以降",
+ "c_pip": "Python 3.8 以降",
  "foot_license": "MIT ライセンス",
  "foot_tag": "バイトコードインタープリタ · C 実装",
  "nav_home": "ホーム",

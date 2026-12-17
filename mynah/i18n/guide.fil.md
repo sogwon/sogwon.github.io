@@ -364,7 +364,7 @@ Kahit walang `free`, nawawala ang mga variable na ginawa sa loob ng isang block 
 
 ## 12. Pagpapatakbo ng mga script mula sa Node.js o Python
 
-Para gamitin ang isang Mynah script mula sa isang programa, halimbawa sa isang web server, gamitin ang Node.js o Python package sa repository.
+Para gamitin ang isang Mynah script mula sa isang programa, halimbawa sa isang web server, gamitin ang Node.js package mula sa npm o ang Python package mula sa PyPI.
 Tumatakbo ang bawat script sa sarili nitong `mynah` process. Ipinapasa ng package ang input, kinokolekta ang output, ginagawang error ang mga pagkabigo, at pinahihinto ang script kasama ang mga agent na sinimulan nito.
 
 ```sh

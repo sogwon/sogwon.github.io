@@ -364,7 +364,7 @@ Auch ohne `free` verschwinden Variablen, die in einem Block angelegt wurden, wen
 
 ## 12. Skripte aus Node.js oder Python ausführen
 
-Um ein Mynah-Skript aus einem Programm heraus zu nutzen, etwa aus einem Webserver, verwende das Node.js- oder Python-Paket im Repository.
+Um ein Mynah-Skript aus einem Programm heraus zu nutzen, etwa aus einem Webserver, verwende das Node.js-Paket von npm oder das Python-Paket von PyPI.
 Jedes Skript läuft in einem eigenen `mynah`-Prozess. Das Paket übergibt ihm die Eingabe, sammelt seine Ausgabe, macht aus Fehlschlägen Fehler und beendet das Skript zusammen mit den Agenten, die es gestartet hat.
 
 ```sh

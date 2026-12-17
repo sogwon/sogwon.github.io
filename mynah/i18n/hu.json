@@ -50,6 +50,8 @@
  "start_h2": "Első lépések",
  "start_p": "Csak egy C fordítóra van szükség. Az ágenshívások ott működnek, ahol a használni kívánt ágens (Claude Code, Codex CLI vagy Gemini CLI) telepítve van, és be van jelentkezve. A nyelvet lépésről lépésre az <a href=\"guide.html\">útmutatóból</a> tanulhatod meg, a részleteknek pedig a <a href=\"grammar.html\">referenciában</a> nézhetsz utána.",
  "c_sample": "példa, amely utánzat ágenssel fut",
+ "c_npm": "Node.js 18 vagy újabb",
+ "c_pip": "Python 3.8 vagy újabb",
  "foot_license": "MIT-licenc",
  "foot_tag": "Bájtkód-értelmező · C nyelven írva",
  "nav_home": "Kezdőlap",

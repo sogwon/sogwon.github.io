@@ -364,7 +364,7 @@ Nawet bez `free` zmienne utworzone wewnątrz bloku znikają, gdy blok się końc
 
 ## 12. Uruchamianie skryptów z Node.js lub Pythona
 
-Aby użyć skryptu Mynah z poziomu programu, na przykład serwera WWW, użyj pakietu Node.js lub Python z repozytorium.
+Aby użyć skryptu Mynah z poziomu programu, na przykład serwera WWW, użyj pakietu Node.js z npm lub pakietu Python z PyPI.
 Każdy skrypt działa we własnym procesie `mynah`. Pakiet przekazuje mu wejście, zbiera jego wyjście, zamienia niepowodzenia na błędy i zatrzymuje skrypt razem z uruchomionymi przez niego agentami.
 
 ```sh

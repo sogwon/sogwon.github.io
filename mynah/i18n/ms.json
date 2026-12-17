@@ -50,6 +50,8 @@
  "start_h2": "Mulakan",
  "start_p": "Anda hanya memerlukan pengkompil C. Panggilan ejen berfungsi apabila ejen yang ingin anda gunakan (Claude Code, Codex CLI atau Gemini CLI) telah dipasang dan dilog masuk. Pelajari bahasa ini langkah demi langkah dalam <a href=\"guide.html\">panduan</a> dan cari maklumat dalam <a href=\"grammar.html\">rujukan tatabahasa</a>.",
  "c_sample": "sampel yang berjalan dengan ejen olok-olok",
+ "c_npm": "Node.js 18 atau lebih baharu",
+ "c_pip": "Python 3.8 atau lebih baharu",
  "foot_license": "Lesen MIT",
  "foot_tag": "Pentafsir bytecode · ditulis dalam C",
  "nav_home": "Laman utama",
