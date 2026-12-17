@@ -1,5 +1,5 @@
 {
- "title": "Mynah dili — Kod satırları arasında yapay zekâ ajanlarını çağırın",
+ "title": "Mynah",
  "desc": "Mynah, yapay zekâ ajanı çağrılarını dilin kendisine yerleştiren yorumlanan bir dildir. Ajanları agent ile bildirir, ask ve bir istem bloğuyla çağırırsınız; sonuç, belirttiğiniz türde bir değer olarak döner.",
  "og_desc": "Kod satırları arasında yapay zekâ ajanlarını çağıran bir dil",
  "lang_label": "Dil",

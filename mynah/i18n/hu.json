@@ -1,5 +1,5 @@
 {
- "title": "Mynah nyelv — Hívj AI-ágenseket a kódsorok között",
+ "title": "Mynah",
  "desc": "A Mynah interpretált nyelv, amelyben az AI-ágensek hívásai magába a nyelvbe vannak beépítve. Az ágenseket az agent kulcsszóval deklarálod, az ask kulcsszóval és egy promptblokkal hívod meg őket, az eredmény pedig a megadott típusú értékként érkezik vissza.",
  "og_desc": "Nyelv, amely a kódsorok között AI-ágenseket hív",
  "lang_label": "Nyelv",

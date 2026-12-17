@@ -1,5 +1,5 @@
 {
- "title": "Linguagem Mynah — Chame agentes de IA entre linhas de código",
+ "title": "Mynah",
  "desc": "Mynah é uma linguagem interpretada com chamadas a agentes de IA incorporadas à própria linguagem. Você declara os agentes com agent, chama-os com ask e um bloco de prompt, e o resultado volta como um valor do tipo que você especificou.",
  "og_desc": "Uma linguagem que chama agentes de IA entre linhas de código",
  "lang_label": "Idioma",

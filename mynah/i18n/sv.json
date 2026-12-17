@@ -1,5 +1,5 @@
 {
- "title": "Språket Mynah – Anropa AI-agenter mellan kodraderna",
+ "title": "Mynah",
  "desc": "Mynah är ett tolkat språk där anrop till AI-agenter är inbyggda i själva språket. Du deklarerar agenter med agent, anropar dem med ask och ett promptblock, och resultatet kommer tillbaka som ett värde av den typ du angav.",
  "og_desc": "Ett språk som anropar AI-agenter mellan kodraderna",
  "lang_label": "Språk",

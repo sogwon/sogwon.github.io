@@ -235,7 +235,7 @@
       $("doc-title").textContent = doc.title;
       $("doc-toc").innerHTML = doc.toc;
       $("doc-main").innerHTML = doc.body;
-      document.title = doc.title + " — " + (ui && ui.brand || "Mynah Language");   /* 언어 이름: i18n/<언어>.json 의 brand */
+      document.title = doc.title;
       desc = og = doc.desc;
     } else if (!ui) {
       document.title = english.title;

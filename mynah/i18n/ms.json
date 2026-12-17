@@ -1,5 +1,5 @@
 {
- "title": "Bahasa Mynah — Panggil ejen AI di antara baris kod",
+ "title": "Mynah",
  "desc": "Mynah ialah bahasa tertafsir dengan panggilan ejen AI terbina dalam bahasa itu sendiri. Anda mengisytiharkan ejen dengan agent, memanggilnya dengan ask dan blok gesaan, dan hasilnya dikembalikan sebagai nilai daripada jenis yang anda tetapkan.",
  "og_desc": "Bahasa yang memanggil ejen AI di antara baris kod",
  "lang_label": "Bahasa",

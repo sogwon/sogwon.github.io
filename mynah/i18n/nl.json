@@ -1,5 +1,5 @@
 {
- "title": "Mynah-taal — Roep AI-agents aan tussen regels code",
+ "title": "Mynah",
  "desc": "Mynah is een geïnterpreteerde taal waarin aanroepen van AI-agents in de taal zelf zijn ingebouwd. Je declareert agents met agent, roept ze aan met ask en een promptblok, en het resultaat komt terug als waarde van het type dat je hebt opgegeven.",
  "og_desc": "Een taal die AI-agents aanroept tussen regels code",
  "lang_label": "Taal",

@@ -1,5 +1,5 @@
 {
- "title": "Wikang Mynah — Tumawag ng mga AI agent sa pagitan ng mga linya ng code",
+ "title": "Mynah",
  "desc": "Ang Mynah ay isang interpreted na wika na may mga AI agent call na bahagi ng wika mismo. Idine-declare mo ang mga agent gamit ang agent, tinatawag ang mga ito gamit ang ask at isang prompt block, at bumabalik ang resulta bilang value ng type na tinukoy mo.",
  "og_desc": "Isang language na tumatawag ng mga AI agent sa pagitan ng mga linya ng code",
  "lang_label": "Wika",

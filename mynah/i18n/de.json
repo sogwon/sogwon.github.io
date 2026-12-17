@@ -1,5 +1,5 @@
 {
- "title": "Mynah-Sprache — KI-Agenten aufrufen zwischen zwei Codezeilen",
+ "title": "Mynah",
  "desc": "Mynah ist eine interpretierte Sprache, in die Aufrufe von KI-Agenten direkt eingebaut sind. Du deklarierst Agenten mit agent, rufst sie mit ask und einem Prompt-Block auf, und das Ergebnis kommt als Wert des angegebenen Typs zurück.",
  "og_desc": "Eine Sprache, die KI-Agenten zwischen zwei Codezeilen aufruft",
  "lang_label": "Sprache",

@@ -1,5 +1,5 @@
 {
- "title": "Język Mynah — Wywołuj agentów AI między wierszami kodu",
+ "title": "Mynah",
  "desc": "Mynah to język interpretowany, w który wbudowano wywołania agentów AI. Agentów deklarujesz za pomocą agent, wywołujesz ich za pomocą ask i bloku promptu, a wynik wraca jako wartość podanego typu.",
  "og_desc": "Język, który wywołuje agentów AI między wierszami kodu",
  "lang_label": "Język",

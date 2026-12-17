@@ -1,5 +1,5 @@
 {
- "title": "Limbajul Mynah — Apelați agenți AI între liniile de cod",
+ "title": "Mynah",
  "desc": "Mynah este un limbaj interpretat care are apelurile către agenți AI incluse chiar în limbaj. Declarați agenții cu agent, îi apelați cu ask și un bloc de prompt, iar rezultatul se întoarce ca valoare de tipul pe care l-ați indicat.",
  "og_desc": "Un limbaj care apelează agenți AI între liniile de cod",
  "lang_label": "Limbă",

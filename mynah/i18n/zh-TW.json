@@ -1,5 +1,5 @@
 {
- "title": "Mynah 語言 — 在程式碼行間呼叫 AI 代理的語言",
+ "title": "Mynah",
  "desc": "Mynah 是一門把 AI 代理呼叫納入語言本身的直譯式語言。用 agent 宣告代理，用 ask 和提示詞區塊呼叫它們，結果會以你指定型別的值傳回。",
  "og_desc": "在程式碼行間呼叫 AI 代理的語言",
  "lang_label": "語言",

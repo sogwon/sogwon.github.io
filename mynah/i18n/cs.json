@@ -1,5 +1,5 @@
 {
- "title": "Jazyk Mynah — Volejte AI agenty mezi řádky kódu",
+ "title": "Mynah",
  "desc": "Mynah je interpretovaný jazyk, který má volání AI agentů zabudované přímo v sobě. Agenty deklarujete pomocí agent, voláte je pomocí ask a bloku promptu a výsledek se vrátí jako hodnota zadaného typu.",
  "og_desc": "Jazyk, který volá AI agenty mezi řádky kódu",
  "lang_label": "Jazyk",

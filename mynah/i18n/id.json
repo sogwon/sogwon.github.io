@@ -1,5 +1,5 @@
 {
- "title": "Bahasa Mynah — Panggil agen AI di antara baris kode",
+ "title": "Mynah",
  "desc": "Mynah adalah bahasa terinterpretasi yang memasukkan pemanggilan agen AI ke dalam bahasanya sendiri. Deklarasikan agen dengan agent, panggil dengan ask dan blok prompt, lalu hasilnya kembali sebagai nilai dengan tipe yang Anda tentukan.",
  "og_desc": "Bahasa yang memanggil agen AI di antara baris kode",
  "lang_label": "Bahasa",
