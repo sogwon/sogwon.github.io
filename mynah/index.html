@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="title">Mynah Language — Call AI agents between lines of code</title>
+<meta name="description" content="Mynah is an interpreted language with AI-agent calls built into the language itself. You declare agents with agent, call them with ask and a prompt block, and the result comes back as a value of the type you specified.">
+<meta property="og:title" content="Mynah Language — Call AI agents between lines of code">
+<meta property="og:description" content="A language that calls AI agents between lines of code">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F6F4EE;word-break:keep-all;overflow-wrap:break-word}
+html:lang(ja) body,html:lang(zh) body,html:lang(th) body{word-break:normal}
+html.i18n-wait body{visibility:hidden}
+a{color:#1B1B18}a:hover{color:#6B5A00}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font-variant-ligatures:none}
+code{font-family:'JetBrains Mono',monospace;font-size:0.9em}
+.k{color:#F2B705}.c{color:#9C9888}
+.ltr{direction:ltr;text-align:left}
+[data-t],bdi{unicode-bidi:isolate}
+html[dir=rtl] .code-title{text-align:right}
+#lang{font:inherit;font-size:14px;color:#1B1B18;background:transparent;border:1.5px solid #1B1B18;border-radius:8px;padding:6px 8px;max-width:11em;cursor:pointer}
+#lang:focus-visible{outline:2px solid #F2B705;outline-offset:2px}
+</style>
+<script src="i18n.js"></script>
+</head>
+<body>
+<div style="font-family: 'IBM Plex Sans KR', system-ui, sans-serif; color: #1B1B18; background: #F6F4EE; min-height: 100vh">
+
+<header style="max-width: 1180px; margin: 0 auto; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 22px">
+<span style="width: 14px; height: 14px; border-radius: 50%; background: #F2B705; box-shadow: 0 0 0 4px #1B1B18"></span>Mynah
+</div>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px">
+<a href="#llm" style="text-decoration: none" data-i18n="nav_agents">Agents</a>
+<a href="#types" style="text-decoration: none" data-i18n="nav_types">Types</a>
+<a href="#perf" style="text-decoration: none" data-i18n="nav_perf">Performance</a>
+<a href="#start" style="text-decoration: none" data-i18n="nav_start">Get started</a>
+<a href="guide.html" style="text-decoration: none" data-i18n="nav_guide">Guide</a>
+<a href="grammar.html" style="text-decoration: none" data-i18n="nav_grammar">Reference</a>
+<a href="https://github.com/sogwon/mynah" style="text-decoration: none; font-weight: 700">GitHub</a>
+<select id="lang" aria-label="Language"></select>
+</nav>
+</header>
+
+<section style="max-width: 1180px; margin: 0 auto; padding: 56px 32px 88px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 1 1 440px; min-width: 0">
+<p class="ltr code-title" style="margin: 0 0 20px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: 0.04em; color: #5C5A52">LLM INTERPRETER · v1.2</p>
+<h1 style="margin: 0; font-size: clamp(38px, 5vw, 60px); line-height: 1.12; font-weight: 700; letter-spacing: -0.02em" data-i18n="hero_h1">Call AI agents<br>between lines of code</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.7; color: #3D3B35; max-width: 520px" data-i18n="hero_p">Mynah is an interpreted language with AI-agent calls built into the language itself. You declare the agents you want to use with <code>agent</code> at the top of the file, then call them from ordinary code with <code>ask</code> and a prompt block (<code>/* */</code>). The result comes straight back as a value of the type you specified (number, string, list, or map), ready to use.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px">
+<a href="guide.html" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; background: #1B1B18; color: #F6F4EE; text-decoration: none; font-weight: 700" data-i18n="cta_guide">Read the guide</a>
+<a href="https://github.com/sogwon/mynah" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 10px; border: 2px solid #1B1B18; box-sizing: border-box; color: #1B1B18; text-decoration: none; font-weight: 700" data-i18n="cta_github">View on GitHub</a>
+</div>
+</div>
+<div class="ltr" style="flex: 1 1 460px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<div style="display: flex; gap: 8px; margin-bottom: 18px" aria-hidden="true"><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #4A4842"></span></div>
+<pre><span class="k">agent</span> claude
+
+<span class="c"># <span data-t="c_typed">name the type you want and get a real value back</span></span>
+<span class="k">let</span> <span data-t="id_sum">sum</span> = <span class="k">ask</span>() -&gt; int <span class="c">/* <span data-t="p_sum">What is the sum of the multiples of 3 from 1 to 100?</span> */</span>
+<span class="k">print</span>(<span data-t="id_sum">sum</span> + 1)
+
+<span class="c"># <span data-t="c_prompt">put values in the prompt; the answer is one of the choices</span></span>
+<span class="k">let</span> <span data-t="id_review">review</span> = "<span data-t="s_review">Shipping was slow, but the quality is great</span>"
+<span class="k">let</span> <span data-t="id_mood">mood</span> = <span class="k">ask</span>() -&gt; ["<span data-t="s_pos">positive</span>", "<span data-t="s_neg">negative</span>", "<span data-t="s_neu">neutral</span>"] <span class="c">/*
+  <span data-t="p_mood">What is the sentiment of this review?</span> ${<span data-t="id_review">review</span>}
+*/</span>
+
+<span class="k">if</span> <span data-t="id_mood">mood</span> == "<span data-t="s_pos">positive</span>" {
+  <span class="k">print</span>("<span data-t="s_good">A good review</span>")
+}</pre>
+</div>
+</section>
+
+<section id="llm" style="background: #ECE8DC; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="llm_h2">Ask an agent, get the type you asked for</h2>
+<p style="margin: 16px 0 48px; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px" data-i18n="llm_p">Agents are called by running command-line programs installed on your computer (Claude Code, Codex CLI, Gemini CLI, and so on). Mynah does not handle API keys; each program takes care of its own login.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card1_title">agent name = kind {options}</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card1_p">Declare the agents you use <strong>at the top of the file</strong>. The first one declared is the default agent.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card2_title">ask(name) -&gt; type /* prompt */</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card2_p">What is inside <code>/* */</code> is not a comment but the text sent to the agent. It can span multiple lines. <code>${expr}</code> inside the text is replaced by its value. Lists and maps go in as JSON.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card3_title">[{time: string, place: string}]</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card3_p">The agent's answer arrives not as prose but as a value such as a number, a list, or a map, ready to use in calculations and conditions.</p>
+</div>
+<div style="background: #F6F4EE; border-radius: 14px; padding: 28px">
+<p class="ltr code-title" style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600" data-t="card4_title">async ask(name) -&gt; type /* prompt */</p>
+<p style="margin: 14px 0 0; font-size: 16px; line-height: 1.7; color: #3D3B35" data-i18n="card4_p">One agent call can take a while. If you write <code>async</code> in front of <code>ask</code>, the agent starts and your script moves on to the next line without waiting. Start several, then wait for all of them with <code>await</code>.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="types" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start">
+<div style="flex: 1 1 380px; min-width: 0">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="types_h2">Types only when you want them</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35" data-i18n="types_p">If you write types on the parameters and the result, they are checked at run time. Places you do not annotate are not checked.</p>
+<p class="ltr code-title" style="margin: 20px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.9; color: #5C5A52">int · number · string · bool · any · list · map<br>[T] · {<span data-t="w_key">key</span>: T} · ["a", "b"] · T?</p>
+</div>
+<div class="ltr" style="flex: 1 1 480px; min-width: 0; background: #1B1B18; border-radius: 16px; padding: 28px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.75">
+<pre><span class="k">let</span> <span data-t="id_age">age</span>: int = 29
+<span class="k">let</span> <span data-t="id_status">status</span>: ["<span data-t="s_wait">waiting</span>", "<span data-t="s_doing">doing</span>", "<span data-t="s_done">done</span>"] = "<span data-t="s_wait">waiting</span>"
+
+<span class="k">fn</span> <span data-t="id_summarize">summarize</span>(<span data-t="id_text">text</span>: string)
+  -&gt; {<span data-t="id_title">title</span>: string, <span data-t="id_points">points</span>: [string]} {
+  <span class="k">return</span> <span class="k">ask</span>() -&gt; {<span data-t="id_title">title</span>: string, <span data-t="id_points">points</span>: [string]} <span class="c">/*
+    <span data-t="p_summary">Summarize the key points in three lines or fewer.</span>
+    ${<span data-t="id_text">text</span>}
+  */</span>
+}
+
+<span class="k">let</span> r = <span data-t="id_summarize">summarize</span>(<span data-t="id_article">article</span>)
+<span class="k">print</span>(r["<span data-t="id_title">title</span>"], len(r["<span data-t="id_points">points</span>"]))</pre>
+</div>
+</section>
+
+<section id="perf" style="background: #1B1B18; color: #EDEAE0; padding: 88px 32px">
+<div style="max-width: 1180px; margin: 0 auto">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="perf_h2">Small and fast</h2>
+<p style="margin: 16px 0 40px; font-size: 18px; line-height: 1.7; color: #C9C5B8; max-width: 680px" data-i18n="perf_p">One C file, about 4,900 lines. It has a bytecode compiler, a computed-goto VM, and a mark-sweep GC, and it builds without external libraries.</p>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 16px">
+<thead><tr style="text-align: start; color: #C9C5B8; font-size: 14px"><th style="padding: 12px 0; font-weight: 500; text-align: start" data-i18n="th_bench">Benchmark</th><th style="padding: 12px 0; font-weight: 500; text-align: start">Mynah</th><th style="padding: 12px 0; font-weight: 500; text-align: start">Python 3.13</th></tr></thead>
+<tbody style="font-family: 'JetBrains Mono', monospace">
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif">fib(32)</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.10" data-unit="{n} s">0.10 s</td><td style="padding: 14px 0" data-sec="0.20" data-unit="{n} s">0.20 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_for">for loop, 30 million iterations</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.78" data-unit="{n} s">0.78 s</td><td style="padding: 14px 0" data-sec="1.69" data-unit="{n} s">1.69 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_while">while loop, 20 million iterations</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.58" data-unit="{n} s">0.58 s</td><td style="padding: 14px 0" data-sec="0.82" data-unit="{n} s">0.82 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_list">list of 3 million</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.15" data-unit="{n} s">0.15 s</td><td style="padding: 14px 0" data-sec="0.37" data-unit="{n} s">0.37 s</td></tr>
+<tr style="border-top: 1px solid #3A3832"><td style="padding: 14px 0; font-family: 'IBM Plex Sans KR', system-ui, sans-serif" data-i18n="b_map">map of 500,000</td><td style="padding: 14px 0; color: #F2B705; font-weight: 600" data-sec="0.08" data-unit="{n} s">0.08 s</td><td style="padding: 14px 0" data-sec="0.13" data-unit="{n} s">0.13 s</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="start" style="max-width: 1180px; margin: 0 auto; padding: 88px 32px">
+<h2 style="margin: 0; font-size: 38px; line-height: 1.25; letter-spacing: -0.01em" data-i18n="start_h2">Get started</h2>
+<p style="margin: 16px 0 0; font-size: 18px; line-height: 1.7; color: #3D3B35; max-width: 680px" data-i18n="start_p">All you need is a C compiler. Agent calls work where the agent you want to use (Claude Code, Codex CLI, or Gemini CLI) is installed and signed in. Learn the language step by step in the <a href="guide.html">guide</a> and look things up in the <a href="grammar.html">reference</a>.</p>
+<div class="ltr" style="margin-top: 32px; background: #1B1B18; border-radius: 16px; padding: 24px 30px; color: #EDEAE0; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.9">
+<pre><span class="c">$</span> git clone https://github.com/sogwon/mynah
+<span class="c">$</span> cc -O2 -o mynah mynah.c -lm
+<span class="c">$</span> ./mynah examples/demo.myn
+<span class="c">$</span> ./mynah examples/sample.myn term1   <span class="c"># <span data-t="c_sample">a sample that runs with a mock agent</span></span></pre>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #D8D3C4; padding: 32px">
+<div style="max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px; color: #5C5A52">
+<span>Mynah 1.3 · <a href="https://github.com/sogwon/mynah/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span>
+<span data-i18n="foot_tag">Bytecode interpreter · written in C</span>
+</div>
+</footer>
+
+</div>
+</body>
+</html>
