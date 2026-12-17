@@ -1,0 +1,5 @@
+[user]
+	name = sogwon
+	email = you@example.com
+[credential "helperselector"]
+	selected = manager

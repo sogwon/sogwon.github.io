@@ -1,0 +1,59 @@
+[
+  {
+    "key": "ctrl+shift+v",
+    "command": "runCommands",
+    "when": "editorLangId == html",
+    "args": {
+      "commands": [
+        "livePreview.start.preview.atFile",
+        "workbench.action.moveEditorToPreviousGroup"
+      ]
+    }
+  },
+  {
+    "key": "ctrl+k v",
+    "command": "runCommands",
+    "when": "editorLangId == html",
+    "args": {
+      "commands": [
+        "livePreview.start.internalPreview.atFile",
+        "workbench.action.moveEditorToPreviousGroup"
+      ]
+    }
+  },
+  {
+    "key": "ctrl+alt+j",
+    "command": "claude-vscode.focus",
+    "when": "!config.claudeCode.useTerminal && editorTextFocus"
+  },
+  {
+    "key": "ctrl+alt+j",
+    "command": "claude-vscode.blur",
+    "when": "!config.claudeCode.useTerminal && !editorTextFocus"
+  },
+  {
+    "key": "ctrl+alt+n",
+    "command": "claude-vscode.editor.open",
+    "when": "!config.claudeCode.useTerminal"
+  },
+  {
+    "key": "ctrl+escape",
+    "command": "-claude-vscode.focus",
+    "when": "!config.claudeCode.useTerminal && editorTextFocus"
+  },
+  {
+    "key": "ctrl+escape",
+    "command": "-claude-vscode.blur",
+    "when": "!config.claudeCode.useTerminal && !editorTextFocus"
+  },
+  {
+    "key": "ctrl+escape",
+    "command": "-claude-vscode.terminal.open.keyboard",
+    "when": "config.claudeCode.useTerminal"
+  },
+  {
+    "key": "ctrl+shift+escape",
+    "command": "-claude-vscode.editor.open",
+    "when": "!config.claudeCode.useTerminal"
+  }
+]

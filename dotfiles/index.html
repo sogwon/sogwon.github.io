@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dotfiles · sogwon</title>
+<meta name="description" content="Shell, PowerShell, Git, VS Code settings.">
+<link rel="icon" type="image/png" href="/images/EmbeddedImage.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+  --paper: #F7F6F3; --surface: #FFFFFF; --ink: #121417; --mute: #5A5F66; --line: #DEDBD4;
+  --display: "Space Grotesk", "Noto Sans KR", system-ui, sans-serif;
+  --body: "Noto Sans KR", system-ui, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --paper: #101214; --surface: #1A1D21; --ink: #ECEAE4; --mute: #A2A7AE; --line: #2C3036; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--paper); color: var(--ink); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.page { max-width: 860px; margin: 0 auto; padding: 80px 24px 72px; display: flex; flex-direction: column; gap: 40px; }
+h1 { margin: 0; font: 700 clamp(40px, 10vw, 60px)/1 var(--display); letter-spacing: -0.035em; }
+.lead { margin: 12px 0 0; color: var(--mute); }
+h2 { margin: 0 0 12px; font: 700 22px/1.2 var(--display); letter-spacing: -0.01em; }
+section { display: flex; flex-direction: column; gap: 16px; }
+.file { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.file header { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.file .name { font: 500 14px/1.3 var(--mono); }
+.file .where { flex: 1; min-width: 0; font-size: 13px; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file button, .file a.raw {
+  font: 500 13px/1 var(--body); color: var(--ink); background: none; text-decoration: none;
+  border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; cursor: pointer;
+}
+.file button:hover, .file a.raw:hover { border-color: var(--mute); }
+pre { margin: 0; padding: 14px; overflow-x: auto; font: 400 13px/1.6 var(--mono); tab-size: 4; }
+.cmd { display: flex; align-items: center; gap: 12px; }
+.cmd pre { flex: 1; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.note { margin: 0; font-size: 14px; color: var(--mute); }
+code { font-family: var(--mono); font-size: 0.92em; }
+</style>
+</head>
+<body>
+<main class="page">
+  <div>
+    <h1>Dotfiles</h1>
+    <p class="lead">Windows에서 쓰는 셸, Git, VS Code 설정.</p>
+  </div>
+
+  <section>
+    <h2>한 번에 설치</h2>
+    <div class="file">
+      <header><span class="where">PowerShell에서 실행 · 바꾸는 파일은 먼저 <code>.bak-날짜</code>로 백업</span><button data-copy="irm https://sogwon.github.io/dotfiles/install.ps1 | iex">복사</button></header>
+      <pre>irm https://sogwon.github.io/dotfiles/install.ps1 | iex</pre>
+    </div>
+    <p class="note">VS Code 설정 3개, PowerShell 프로필, 확장 프로그램을 설치합니다. Git 이메일은 직접 설정하세요.</p>
+  </section>
+
+  <section>
+    <h2>Shell</h2>
+    <div class="file" data-src="shell/Microsoft.PowerShell_profile.ps1" data-where="~\Documents\WindowsPowerShell\"></div>
+    <div class="file" data-src="shell/profile" data-where="~/.profile"></div>
+    <div class="file" data-src="shell/zshrc" data-where="~/.zshrc"></div>
+  </section>
+
+  <section>
+    <h2>Git</h2>
+    <div class="file" data-src="git/gitconfig" data-where="~/.gitconfig"></div>
+  </section>
+
+  <section>
+    <h2>VS Code</h2>
+    <div class="file" data-src="vscode/settings.json" data-where="%APPDATA%\Code\User\"></div>
+    <div class="file" data-src="vscode/keybindings.json" data-where="%APPDATA%\Code\User\"></div>
+    <div class="file" data-src="vscode/mcp.json" data-where="%APPDATA%\Code\User\"></div>
+    <div class="file" data-src="vscode/extensions.txt" data-where="code --install-extension &lt;id&gt;"></div>
+  </section>
+</main>
+<script>
+function copyButton(getText) {
+  const b = document.createElement('button');
+  b.textContent = '복사';
+  b.onclick = async () => {
+    await navigator.clipboard.writeText(getText());
+    b.textContent = '복사됨';
+    setTimeout(() => (b.textContent = '복사'), 1200);
+  };
+  return b;
+}
+document.querySelectorAll('button[data-copy]').forEach(b => b.replaceWith(copyButton(() => b.dataset.copy)));
+document.querySelectorAll('.file[data-src]').forEach(async el => {
+  const src = el.dataset.src;
+  const header = document.createElement('header');
+  const name = Object.assign(document.createElement('span'), { className: 'name', textContent: src.split('/').pop() });
+  const where = Object.assign(document.createElement('span'), { className: 'where', textContent: el.dataset.where });
+  const raw = Object.assign(document.createElement('a'), { className: 'raw', href: src, textContent: '원본', download: '' });
+  const pre = document.createElement('pre');
+  header.append(name, where, copyButton(() => pre.textContent), raw);
+  el.append(header, pre);
+  try {
+    const r = await fetch(src);
+    pre.textContent = r.ok ? await r.text() : `불러오지 못함 (${r.status})`;
+  } catch (e) {
+    pre.textContent = '불러오지 못함';
+  }
+});
+</script>
+</body>
+</html>

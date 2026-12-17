@@ -1,0 +1,58 @@
+{
+    "python.defaultInterpreterPath": "C:\\Users\\user\\AppData\\Local\\Microsoft\\WindowsApps\\python3.7.exe",
+    "editor.wordWrap": "on",
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "claudeCode.preferredLocation": "panel",
+    "editor.minimap.enabled": false,
+    "editor.renderControlCharacters": false,
+    "editor.accessibilitySupport": "off",
+    "security.workspace.trust.untrustedFiles": "open",
+    "workbench.colorCustomizations": {
+        "editorLink.activeForeground": "#800080"
+    },
+
+    // Cursor에서 가져온 설정 (2026-11-27)
+    "explorer.sortOrder": "modified",
+    "explorer.sortOrderReverse": false,
+    "window.autoDetectColorScheme": true,
+    "window.zoomLevel": 0,
+    "editor.fontVariations": true,
+    "editor.fontLigatures": false,
+    "editor.fontSize": 15,
+    "editor.lineHeight": 2,
+    "editor.fontFamily": "Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif",
+    "markdown.preview.fontFamily": "Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif",
+    "chat.fontFamily": "Pretendard, 'Noto Sans CJK KR', 'Noto Sans KR', sans-serif",
+    "chat.fontSize": 15,
+    "markdown.preview.fontSize": 15,
+    "markdown.preview.lineHeight": 2,
+    "files.autoSave": "afterDelay",
+    "workbench.editor.enablePreview": true,
+    "terminal.integrated.env.windows": {
+        "PYTHONIOENCODING": "utf-8",
+        "LANG": "ko_KR.UTF-8"
+    },
+    "terminal.integrated.profiles.windows": {
+        "PowerShell": {
+            "source": "PowerShell",
+            "args": [
+                "-NoExit",
+                "-Command",
+                "chcp 65001 > $null; [Console]::InputEncoding = [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new(); $OutputEncoding = [Console]::OutputEncoding"
+            ]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "claudeCode.focusView": true,
+    "claudeCode.hideOnboarding": true,
+
+    // 편집기 탭 너비 고정: 긴 탭 제목을 잘라서 보여 준다 (단위: 픽셀)
+    "workbench.editor.tabSizing": "fixed",
+    "workbench.editor.tabSizingFixedMaxWidth": 120,
+
+    // Claude Code 탭이 있는 편집기 그룹을 자동으로 잠근다: 탐색기에서 파일을 클릭하면 Claude 그룹이 아니라 다른(왼쪽) 편집기 그룹에 열린다
+    "workbench.editor.autoLockGroups": {
+        "mainThreadWebview-claudeVSCodePanel": true
+    },
+    "claudeCode.newLook": true
+}
