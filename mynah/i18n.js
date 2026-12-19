@@ -237,12 +237,13 @@
       $("doc-main").innerHTML = doc.body;
       document.title = doc.title;
       desc = og = doc.desc;
-    } else if (!ui) {
-      document.title = english.title;
+    } else {
+      document.title = (ui && ui.title || "Mynah") + " — " + og;
     }
     meta("description").content = desc;
     meta("og:description").content = og;
     meta("og:title").content = document.title;
+    seo(lang, og);
     root.lang = lang;
     root.dir = RTL[lang] ? "rtl" : "ltr";
     $("lang").value = lang;
@@ -252,6 +253,23 @@
       var target = $(location.hash.slice(1));
       if (target) target.scrollIntoView();
     }
+  }
+
+  /* 검색 엔진용 태그를 지금 언어의 주소에 맞춘다 (영어는 ?lang= 없는 주소) */
+  var LOCALE = { en: "en_US", ko: "ko_KR", ja: "ja_JP", "zh-CN": "zh_CN", "zh-TW": "zh_TW", es: "es_ES", fr: "fr_FR",
+    de: "de_DE", pt: "pt_BR", it: "it_IT", nl: "nl_NL", sv: "sv_SE", pl: "pl_PL", cs: "cs_CZ", ro: "ro_RO", hu: "hu_HU",
+    el: "el_GR", tr: "tr_TR", ru: "ru_RU", uk: "uk_UA", ar: "ar_AR", he: "he_IL", fa: "fa_IR", hi: "hi_IN", bn: "bn_IN",
+    id: "id_ID", ms: "ms_MY", fil: "tl_PH", vi: "vi_VN", th: "th_TH" };
+  function seo(lang, og) {
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (!canon) return;
+    var base = canon.href.split("?")[0], u = lang === "en" ? base : base + "?lang=" + lang;
+    canon.href = u;
+    var set = function (name, v) { var m = meta(name); if (m) m.content = v; };
+    set("og:url", u);
+    set("og:locale", LOCALE[lang] || "en_US");
+    set("twitter:title", document.title);
+    set("twitter:description", og);
   }
 
   function get(url, json) {
