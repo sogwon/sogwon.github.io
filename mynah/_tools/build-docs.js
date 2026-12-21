@@ -1,8 +1,11 @@
 /* guide.html 과 grammar.html 을 i18n/guide.en.md, i18n/grammar.en.md 에서 만든다.
+ * 함께 index.html 의 SEO 태그(<!-- seo --> 사이)와 sitemap.xml 도 다시 만든다 (_tools/seo.js).
  * 영어 본문을 고친 뒤:  node _tools/build-docs.js
  * 다른 언어의 본문(i18n/*.<언어>.md)은 브라우저가 받아서 바로 바꾸므로 다시 만들 필요가 없다. */
 var fs = require("fs"), path = require("path");
 var i18n = require("../i18n.js");
+var seo = require("./seo.js");
+var LANGS = Object.keys(i18n.LANGS);
 var here = path.join(__dirname, "..");   /* 사이트의 mynah 폴더 */
 function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
@@ -21,6 +24,7 @@ Object.keys(PAGES).forEach(function (name) {
 <meta property="og:title" content="${esc(doc.title)}">
 <meta property="og:description" content="${esc(doc.desc)}">
 <meta property="og:type" content="article">
+${seo.head({ file: name + ".html", ogTitle: doc.title, ogDesc: doc.desc, schema: seo.docSchema(name + ".html", doc.title, doc.desc) }, LANGS)}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23F2B705' stroke='%231B1B18' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -57,3 +61,20 @@ ${doc.body}</main>
   fs.writeFileSync(path.join(here, name + ".html"), html);
   console.log(name + ".html", html.length);
 });
+
+/* index.html: <!-- seo --> ... <!-- /seo --> 사이를 바꾼다 */
+var en = JSON.parse(fs.readFileSync(path.join(here, "i18n", "en.json"), "utf8"));
+var indexPath = path.join(here, "index.html");
+var index = fs.readFileSync(indexPath, "utf8");
+var block = seo.head({ file: "", ogTitle: "Mynah", ogDesc: en.og_desc, schema: seo.homeSchema(en.desc) }, LANGS);
+var replaced = index.replace(/<!-- seo -->[\s\S]*?<!-- \/seo -->/, function () { return block; });
+if (replaced === index && index.indexOf("<!-- seo -->") < 0) throw new Error("index.html 에 <!-- seo --> 표시가 없다");
+fs.writeFileSync(indexPath, replaced);
+console.log("index.html (seo)");
+
+/* sitemap.xml */
+var today = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(path.join(here, "sitemap.xml"), seo.sitemap([
+  { file: "", priority: "1.0" }, { file: "guide.html", priority: "0.8" }, { file: "grammar.html", priority: "0.8" }
+], LANGS, today));
+console.log("sitemap.xml");
