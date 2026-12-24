@@ -330,6 +330,17 @@ let name = input("Name: ")           # прочитати один рядок т
 let age = int(input("Age: "))        # перетворити, щоб використовувати як число
 log("received", name, age)           # записати лише у файл журналу, не на екран
 sleep(0.5)                           # пауза на 0.5 секунди
+print(date())                        # "2026-12-21 14:05:09", місцеві дата й час
+print(date("%Y/%m/%d"))              # "2026/12/21" (формат strftime)
+let started = time()                 # секунди від 1970 року, з дробовою частиною
+print("took", time() - started, "s") # на відміну від clock(), враховує й час очікування
+let due = parse_date("2026-12-31")   # секунди або nil, якщо це не дата
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 понеділок ... 7 неділя
+let dice = rand(1, 6)                # ціле число від 1 до 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # випадковий порядок, у самому списку
+print(team.pick())                   # один випадковий елемент
 ```
 
 Коли введення закінчується, `input()` повертає `nil`. Щоб прочитати текст, переданий через конвеєр (`cat notes.txt | ./mynah count.myn`), читайте до цього моменту:

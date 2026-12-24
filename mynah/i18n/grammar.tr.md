@@ -8,6 +8,7 @@ Bu belge, Mynah dilinin eksiksiz dil bilgisidir. Dile yeniyseniz [kılavuzla](gu
 - Yorum, `#` işaretinden satır sonuna kadar sürer.
 - Tanımlayıcılar yalnızca İngilizce harflerle değil, herhangi bir dilde yazılabilir.
 - Çağrılar her zaman parantez alır: `f(x)`, `print(a, b)`, `ask()`.
+- Parantezler, bloklar, tür belirtimleri ve `${expr}` içindeki dizeler en fazla 256 düzey iç içe geçebilir; daha derini derleme hatasıdır.
 
 ## 2. Ayrılmış sözcükler
 
@@ -136,7 +137,7 @@ Bir tür adını fonksiyon gibi çağırmak, değeri o türe dönüştürür.
 
 ## 11. Liste ve eşlem metotları
 
-Yalnızca `target.name(args)` biçiminde çağrılırlar. Hepsi hedefi yerinde değiştirir.
+Yalnızca `target.name(args)` biçiminde çağrılırlar. `pick` dışındakilerin hepsi hedefi yerinde değiştirir.
 
 | Çağrı | Ne yapar | Döndürdüğü |
 |---|---|---|
@@ -152,10 +153,12 @@ Yalnızca `target.name(args)` biçiminde çağrılırlar. Hepsi hedefi yerinde d
 | `m.sort_by_value()` | Değere göre sıralar (listedeki `sort()` ile aynıdır) | `m` |
 | `xs.shift()` | Baştan çıkarır (yalnızca listeler) | Çıkarılan değer (boşsa `nil`) |
 | `xs.pop()` | Sondan çıkarır (yalnızca listeler) | Çıkarılan değer (boşsa `nil`) |
+| `xs.shuffle()` | Öğeleri rastgele sıraya koyar (yalnızca listeler) | `xs` |
+| `xs.pick()` | Rastgele bir öğe. Liste değişmez (yalnızca listeler) | Öğe (boşsa `nil`) |
 
 - Aynı ad, listelerde ve eşlemlerde aynı işi yapar: `push` ekler, `remove` çıkarır, `sort` sıralar.
 - Bir eşleme tek bir anahtar:değer çifti koymanın tek yolu `m["key"] = value` yazmaktır. `m.set` veya `m.add` yoktur.
-- `shift` ve `pop` dışındakilerin hepsi hedefi döndürür, bu yüzden çağrılar zincirlenebilir: `m.push({"a": 1}).remove("b")`.
+- `shift`, `pop` ve `pick` dışındakilerin hepsi hedefi döndürür, bu yüzden çağrılar zincirlenebilir: `m.push({"a": 1}).remove("b")`.
 - `push` veya `remove` metoduna bir liste verildiğinde her zaman içindeki öğeler tek tek işlenir. Listenin kendisini tek bir öğe olarak ele almak için onu bir kez daha sarın: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove`; olmayan değerleri, olmayan anahtarları ve anahtar olamayan değerleri (`nil` vb.) atlar. Metot argümanında anahtar bir değerdir, bu yüzden onu dize olarak yazın: `m.remove("name")`.
 - Sıralama düzeni şöyledir: mantıksal değerler < sayılar < dizeler < geri kalan her şey; eşit değerler özgün sıralarını korur. `nil`, listeler, eşlemler ve fonksiyonlar özgün sıralarıyla sonda toplanır.
@@ -168,7 +171,7 @@ Yalnızca `target.name(args)` biçiminde çağrılırlar. Hepsi hedefi yerinde d
 |---|---|
 | `push` | Hedef ne liste ne de eşlemdir; bir eşleme eşlem olmayan bir değer verilmiştir |
 | `remove` `sort` `sort_by_value` | Hedef ne liste ne de eşlemdir |
-| `shift` `pop` | Hedef bir liste değildir |
+| `shift` `pop` `shuffle` `pick` | Hedef bir liste değildir |
 
 Bilinmeyen bir metot adı, yanlış sayıda argüman ve parantezsiz `xs.shift` derleme hatasıdır.
 
@@ -187,7 +190,16 @@ Bilinmeyen bir metot adı, yanlış sayıda argüman ve parantezsiz `xs.shift` d
 | `await(value, ...)` | Listelerin ve eşlemlerin içindekiler de dâhil, değerler arasındaki beklemedeki her `async ask` çağrısını bekler. `nil` döndürür |
 | `to_json(value)`, `from_json(string)` | JSON'a dönüştürür, JSON okur |
 | `gc()` | GC'yi hemen çalıştırır |
+| `time()` | 1970-01-01 UTC'den bu yana geçen saniye olarak şu anki zaman, ondalık kısmıyla. `sleep` ve `ask` sırasında da ilerler; bir şeyin ne kadar sürdüğünü ölçmek için bunu kullanın |
+| `date()`, `date(format)`, `date(format, time)` | Şu anki veya verilen zamandaki (`time()` gibi, saniye) yerel tarih ve saat, dize olarak: `"2026-12-21 14:05:09"`. Biçim, strftime dönüşümlerini kullanır: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` kullanılamaz) |
+| `datetime()`, `datetime(time)` | Yerel tarih ve saati bir eşleme ayırır: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` 1 (pazartesi) ile 7 (pazar) arasındadır; `yearday` 1 Ocak'ta 1'dir |
+| `timestamp(map)` | `datetime` işleminin tersi: eşlemi saniyeye çevirir. `year` zorunludur; `month` ve `day` için varsayılan 1, diğerleri için 0'dır. Aralığı aşan değerler sonraki birime aktarılır: `"month": 13` ertesi yılın ocak ayıdır. `weekday` ve `yearday` yok sayılır; başka her anahtar hatadır |
+| `parse_date(string)` | `"2026-12-22"`, `"2026-12-22 14:05"` veya `"2026-12-22 14:05:09"` biçimini (boşluk yerine `T` de olur) yerel saat olarak okur ve saniyeyi döndürür. Metin başka bir biçimdeyse veya var olmayan bir günü gösteriyorsa `nil` |
+| `rand()`, `rand(a, b)` | 0 ile 1 arasında (1 hariç) rastgele bir sayı; `a` ile `b` arasında, ikisi de dâhil, rastgele bir tam sayı. Parola veya anahtar için uygun değildir |
+| `seed(n)` | Çalıştırma tekrarlanabilsin diye rastgele diziyi bir tam sayıyla sabitler. Aynı tohum her işletim sisteminde aynı sayıları verir. Belirlenmezse her çalıştırma farklıdır |
 | `clock()` `sqrt(x)` `floor(x)` | Programın kullandığı CPU süresi (saniye), karekök, aşağı yuvarlama |
+
+Zamanlar sayıdır: 1970-01-01 UTC'den bu yana geçen saniyeler. Bir zamanı kaydırmak için saniye ekleyin (`time() + 86400` bir gün sonrasıdır); yaz saati değişiminde saatin gösterdiği zamanı korumak için bir eşlem üzerinden gidin: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. 1970 ile 3000 arasındaki zamanlar çalışır; diğerleri çalışma zamanı hatasıdır (`parse_date` ise `nil` döndürür).
 
 ### Günlük dosyası
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Her çalıştırma `# script-file-name` ve `(yyyy-mm-dd hh:mm:ss start)` ile başlar, `(yyyy-mm-dd hh:mm:ss end)` ile biter; aralarında boş satırlar bulunur. Bitiş satırı, çalışma bir hatayla sonlansa bile yazılır.
 - Günlük dosyasını başlatırken `--log path` ile belirlersiniz. Belirlemezseniz betik adındaki `.myn` yerine `.log` konarak elde edilen ad kullanılır (`a.myn` → `a.log`).
 - Dosya her çalıştırmada temizlenmez; yeni çıktı sona eklenir.
+- Yeni bir günlük dosyasını yalnızca sahibi okuyabilir, çünkü içinde istemler ve yanıtlar vardır. Varsayılan günlük, sembolik bağlantı üzerinden açılmaz (aksi hâlde betiğin yanına yerleştirilen bir bağlantı çıktıyı başka bir dosyaya yönlendirebilirdi); `--log` ile verilen yol bağlantı olsa bile izlenir, bu yüzden `--log /dev/stderr` çalışır.
 - Günlük dosyası açılamazsa Mynah bunu bir kez bildirir ve günlük tutmadan çalışmayı sürdürür (bu durumda `log()` fonksiyonunu doğrudan çağırmak çalışma zamanı hatasıdır).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' seçenekleri bitirir: sonraki argüman '-' ile başlasa bile betiktir
 ```
 
 ## 13. Ajanlar
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Ajanlar diğer bütün deyimlerden önce bildirilir. Her çeşit, shell üzerinden geçmeden bir komut satırı programı çalıştırarak işler; bu yüzden istem, hangi karakterleri içerirse içersin güvenlidir.
 - Windows'ta npm ile kurulan bir program (bir `.cmd` dosyası) komut istemi olmadan doğrudan başlatılır. Diğer toplu iş dosyalarını komut istemi çalıştırır; istem, içindeki hiçbir karakter komut gibi davranmayacak şekilde tırnak içine alınır. Satır sonu içeren bir istem böyle bir dosyaya geçirilemez.
-- Seçenekler değişmez değer olarak yazılır (bir dize, `true`/`false` veya dizelerden oluşan bir liste). Ortak: `cmd` (çalıştırılabilir dosya; `cli` için zorunludur), `args` (ek komut satırı argümanları), `model`, `system` (sistem istemi), `dir` (çalışma dizini). Yalnızca `claude`: `tools` (izin verilen araçlar), `permission`, `bare`. `cli` için `model` seçeneği yoktur.
+- Seçenekler değişmez değer olarak yazılır (bir dize, `true`/`false` veya dizelerden oluşan bir liste). Ortak: `cmd` (çalıştırılabilir dosya; `cli` için zorunludur), `args` (ek komut satırı argümanları), `model`, `system` (sistem istemi), `dir` (çalışma dizini). Yalnızca `claude`: `tools` (izin verilen araçlar), `permission`. `cli` için `model` seçeneği yoktur.
 - Standart çıktıdan yanıt veren çeşitlerde `-> type`, istemin sonuna bir JSON Schema yönergesi ekler ve JSON, dönen metinden ayıklanır. `system` ise istemin başına eklenir.
 - `ask(name)` içinde adı boş bırakırsanız varsayılan ajan kullanılır. Parantezler atlanamaz.
 - `-> type` yazılmazsa yanıt dize olarak döner. Dönen değer türe göre denetlenir.

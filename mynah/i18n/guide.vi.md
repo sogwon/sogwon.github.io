@@ -330,6 +330,17 @@ let name = input("Name: ")           # đọc một dòng dưới dạng chuỗi
 let age = int(input("Age: "))        # chuyển đổi để dùng như một số
 log("received", name, age)           # chỉ ghi vào tệp log, không hiện ra màn hình
 sleep(0.5)                           # tạm dừng 0.5 giây
+print(date())                        # "2026-12-21 14:05:09", ngày giờ địa phương
+print(date("%Y/%m/%d"))              # "2026/12/21" (định dạng strftime)
+let started = time()                 # số giây kể từ năm 1970, có phần thập phân
+print("took", time() - started, "s") # khác với clock(), tính cả thời gian chờ
+let due = parse_date("2026-12-31")   # số giây, hoặc nil nếu không phải ngày
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 thứ Hai ... 7 Chủ nhật
+let dice = rand(1, 6)                # một số nguyên từ 1 đến 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # thứ tự ngẫu nhiên, ngay trên danh sách
+print(team.pick())                   # một phần tử ngẫu nhiên
 ```
 
 Khi hết dữ liệu nhập, `input()` trả về `nil`. Để đọc văn bản được truyền qua ống (`cat notes.txt | ./mynah count.myn`), hãy đọc cho đến lúc đó:

@@ -330,6 +330,17 @@ let name = input("Name: ")           # magbasa ng isang linya bilang string
 let age = int(input("Age: "))        # i-convert para magamit bilang numero
 log("received", name, age)           # isulat sa log file lang, hindi sa screen
 sleep(0.5)                           # huminto nang 0.5 segundo
+print(date())                        # "2026-12-21 14:05:09", ang lokal na petsa at oras
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime format)
+let started = time()                 # segundo mula 1970, may fraction
+print("took", time() - started, "s") # di tulad ng clock(), kasama sa bilang ang paghihintay
+let due = parse_date("2026-12-31")   # segundo, o nil kung hindi ito petsa
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 Lunes ... 7 Linggo
+let dice = rand(1, 6)                # integer mula 1 hanggang 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # random na ayos, sa mismong list
+print(team.pick())                   # isang random na element
 ```
 
 Kapag naubos na ang input, ibinabalik ng `input()` ang `nil`. Para basahin ang tekstong ipinasa sa pipe (`cat notes.txt | ./mynah count.myn`), magbasa hanggang doon:

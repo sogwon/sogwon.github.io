@@ -8,6 +8,7 @@ Questa è la grammatica completa del linguaggio Mynah. Se sei alle prime armi, c
 - Un commento va da `#` fino alla fine della riga.
 - Gli identificatori si possono scrivere in qualsiasi lingua, non solo con le lettere dell'alfabeto inglese.
 - Le chiamate richiedono sempre le parentesi: `f(x)`, `print(a, b)`, `ask()`.
+- Parentesi, blocchi, annotazioni di tipo e stringhe dentro `${expr}` si possono annidare fino a 256 livelli; un annidamento più profondo è un errore di compilazione.
 
 ## 2. Parole riservate
 
@@ -136,7 +137,7 @@ Chiamare il nome di un tipo come se fosse una funzione converte un valore in que
 
 ## 11. Metodi di liste e mappe
 
-Si chiamano solo nella forma `target.name(args)`. Tutti modificano direttamente il destinatario, senza crearne una copia.
+Si chiamano solo nella forma `target.name(args)`. Tutti tranne `pick` modificano direttamente il destinatario, senza crearne una copia.
 
 | Chiamata | Che cosa fa | Restituisce |
 |---|---|---|
@@ -152,10 +153,12 @@ Si chiamano solo nella forma `target.name(args)`. Tutti modificano direttamente 
 | `m.sort_by_value()` | Ordina per valore (come `sort()` su una lista) | `m` |
 | `xs.shift()` | Toglie dall'inizio (solo liste) | Il valore tolto (`nil` se è vuota) |
 | `xs.pop()` | Toglie dalla fine (solo liste) | Il valore tolto (`nil` se è vuota) |
+| `xs.shuffle()` | Mette gli elementi in ordine casuale (solo liste) | `xs` |
+| `xs.pick()` | Un elemento a caso. La lista non cambia (solo liste) | L'elemento (`nil` se è vuota) |
 
 - Lo stesso nome fa lo stesso lavoro su liste e mappe: `push` aggiunge, `remove` toglie, `sort` ordina.
 - L'unico modo per inserire una singola coppia chiave:valore in una mappa è `m["key"] = value`. Non esistono `m.set` né `m.add`.
-- Tutti tranne `shift` e `pop` restituiscono il destinatario, quindi le chiamate si possono concatenare: `m.push({"a": 1}).remove("b")`.
+- Tutti tranne `shift`, `pop` e `pick` restituiscono il destinatario, quindi le chiamate si possono concatenare: `m.push({"a": 1}).remove("b")`.
 - Quando `push` o `remove` ricevono una lista, ne trattano sempre gli elementi uno alla volta. Per trattare la lista stessa come un unico elemento, racchiudila ancora una volta: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` ignora semplicemente i valori che non esistono, le chiavi che non esistono e i valori che non possono fare da chiave (`nil` e così via). Nell'argomento di un metodo una chiave è un valore, quindi scrivila come stringa: `m.remove("name")`.
 - L'ordinamento è booleani < numeri < stringhe < tutto il resto, e i valori uguali mantengono l'ordine originale. `nil`, liste, mappe e funzioni si raccolgono in fondo nel loro ordine originale.
@@ -168,7 +171,7 @@ Casi che sono un errore di esecuzione:
 |---|---|
 | `push` | Il destinatario non è né una lista né una mappa; a una mappa è stato passato un valore che non è una mappa |
 | `remove` `sort` `sort_by_value` | Il destinatario non è né una lista né una mappa |
-| `shift` `pop` | Il destinatario non è una lista |
+| `shift` `pop` `shuffle` `pick` | Il destinatario non è una lista |
 
 Un nome di metodo sconosciuto, un numero sbagliato di argomenti e `xs.shift` senza parentesi sono errori di compilazione.
 
@@ -187,7 +190,16 @@ Un nome di metodo sconosciuto, un numero sbagliato di argomenti e `xs.shift` sen
 | `await(value, ...)` | Aspetta tutti gli `async ask` in sospeso tra i valori, compresi quelli dentro liste e mappe. Restituisce `nil` |
 | `to_json(value)`, `from_json(string)` | Converte in JSON, legge JSON |
 | `gc()` | Esegue subito il GC |
+| `time()` | L'ora attuale in secondi dal 1970-01-01 UTC, con decimali. Continua a scorrere durante `sleep` e `ask`, quindi serve a misurare quanto tempo ha richiesto qualcosa |
+| `date()`, `date(format)`, `date(format, time)` | Data e ora locali come stringa, adesso o in quel momento (in secondi, come quelli di `time()`): `"2026-12-21 14:05:09"`. Il formato usa le conversioni di strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` non è consentito) |
+| `datetime()`, `datetime(time)` | Data e ora locali suddivise in una mappa: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` va da 1 (lunedì) a 7 (domenica); `yearday` è 1 il 1º gennaio |
+| `timestamp(map)` | L'inverso di `datetime`: da una mappa ai secondi. `year` è obbligatorio; `month` e `day` valgono 1 se omessi, il resto 0. I valori fuori intervallo vengono riportati: `"month": 13` è gennaio dell'anno successivo. `weekday` e `yearday` vengono ignorati; qualsiasi altra chiave è un errore |
+| `parse_date(string)` | Legge `"2026-12-22"`, `"2026-12-22 14:05"` o `"2026-12-22 14:05:09"` (va bene anche `T` al posto dello spazio) come ora locale e restituisce i secondi. `nil` se il testo ha un'altra forma o indica un giorno che non esiste |
+| `rand()`, `rand(a, b)` | Un numero casuale da 0 a 1 (1 escluso); un intero casuale da `a` a `b`, entrambi inclusi. Non adatto a password o chiavi |
+| `seed(n)` | Fissa la sequenza casuale con un intero, così un'esecuzione si può ripetere. Lo stesso seme dà gli stessi numeri su ogni sistema operativo. Senza, ogni esecuzione è diversa |
 | `clock()` `sqrt(x)` `floor(x)` | Tempo di CPU usato dal programma (secondi), radice quadrata, arrotondamento per difetto |
+
+Gli orari sono numeri: secondi dal 1970-01-01 UTC. Aggiungi secondi per spostare un orario (`time() + 86400` è un giorno dopo); per mantenere la stessa ora dell'orologio attraverso un cambio di ora legale, passa per una mappa: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Funzionano gli orari dal 1970 al 3000; gli altri sono un errore di esecuzione (`parse_date` restituisce `nil`).
 
 ### File di log
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Ogni esecuzione inizia con `# script-file-name` e `(yyyy-mm-dd hh:mm:ss start)` e finisce con `(yyyy-mm-dd hh:mm:ss end)`, con righe vuote in mezzo. La riga di fine viene scritta anche quando l'esecuzione termina con un errore.
 - Il file di log si imposta con `--log path` all'avvio. Se non lo fai, è il nome dello script con `.myn` sostituito da `.log` (`a.myn` → `a.log`).
 - Il file non viene svuotato a ogni esecuzione; il nuovo output viene aggiunto in fondo.
+- Un nuovo file di log è leggibile solo dal proprietario, perché contiene prompt e risposte. Il log predefinito non viene aperto attraverso un collegamento simbolico (altrimenti un collegamento piazzato accanto allo script potrebbe deviare l'output in un altro file); un percorso indicato con `--log` viene seguito anche se è un collegamento, quindi `--log /dev/stderr` funziona.
 - Se il file di log non può essere aperto, Mynah lo segnala una volta e continua l'esecuzione senza registrare (chiamare direttamente `log()` è allora un errore di esecuzione).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' chiude le opzioni: l'argomento successivo è lo script anche se inizia con '-'
 ```
 
 ## 13. Agenti
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Gli agenti si dichiarano prima di qualsiasi altra istruzione. Ogni genere funziona eseguendo un programma a riga di comando, senza passare da una shell, quindi un prompt è sicuro qualunque carattere contenga.
 - Su Windows, un programma installato con npm (un file `.cmd`) viene avviato direttamente, senza il prompt dei comandi. Ogni altro file batch viene eseguito dal prompt dei comandi, con il prompt racchiuso tra virgolette in modo che nessun carattere agisca come comando; un prompt con interruzioni di riga non può essere passato a un file di questo tipo.
-- Le opzioni si scrivono come letterali (una stringa, `true`/`false` o una lista di stringhe). Comuni: `cmd` (l'eseguibile; obbligatorio per `cli`), `args` (argomenti aggiuntivi della riga di comando), `model`, `system` (prompt di sistema), `dir` (cartella di lavoro). Solo per `claude`: `tools` (strumenti consentiti), `permission`, `bare`. `cli` non ha l'opzione `model`.
+- Le opzioni si scrivono come letterali (una stringa, `true`/`false` o una lista di stringhe). Comuni: `cmd` (l'eseguibile; obbligatorio per `cli`), `args` (argomenti aggiuntivi della riga di comando), `model`, `system` (prompt di sistema), `dir` (cartella di lavoro). Solo per `claude`: `tools` (strumenti consentiti), `permission`. `cli` non ha l'opzione `model`.
 - Per i generi che rispondono sull'output standard, `-> type` aggiunge alla fine del prompt un'istruzione con il JSON Schema, e il JSON viene estratto dal testo restituito. `system` viene anteposto al prompt.
 - Se lasci vuoto il nome in `ask(name)`, viene usato l'agente predefinito. Le parentesi non si possono omettere.
 - Se ometti `-> type`, la risposta torna come stringa. Il valore restituito viene controllato rispetto al tipo.

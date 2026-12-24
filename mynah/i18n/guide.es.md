@@ -330,6 +330,17 @@ let name = input("Name: ")           # lee una línea como cadena
 let age = int(input("Age: "))        # conviértelo para usarlo como número
 log("received", name, age)           # escribe solo en el archivo de registro, no en pantalla
 sleep(0.5)                           # pausa de 0.5 segundos
+print(date())                        # "2026-12-21 14:05:09", la fecha y hora locales
+print(date("%Y/%m/%d"))              # "2026/12/21" (formato strftime)
+let started = time()                 # segundos desde 1970, con decimales
+print("took", time() - started, "s") # a diferencia de clock(), cuenta también el tiempo de espera
+let due = parse_date("2026-12-31")   # segundos, o nil si no es una fecha
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 lunes ... 7 domingo
+let dice = rand(1, 6)                # un entero de 1 a 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # orden aleatorio, en la propia lista
+print(team.pick())                   # un elemento al azar
 ```
 
 Cuando se acaba la entrada, `input()` devuelve `nil`. Para leer texto recibido por una tubería (`cat notes.txt | ./mynah count.myn`), lee hasta ese momento:

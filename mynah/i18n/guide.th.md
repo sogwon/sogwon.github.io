@@ -330,6 +330,17 @@ let name = input("Name: ")           # อ่านหนึ่งบรรท�
 let age = int(input("Age: "))        # แปลงเพื่อใช้เป็นตัวเลข
 log("received", name, age)           # เขียนลงไฟล์ล็อกเท่านั้น ไม่แสดงบนหน้าจอ
 sleep(0.5)                           # หยุดพัก 0.5 วินาที
+print(date())                        # "2026-12-21 14:05:09", วันที่และเวลาท้องถิ่น
+print(date("%Y/%m/%d"))              # "2026/12/21" (รูปแบบ strftime)
+let started = time()                 # วินาทีนับจากปี 1970 มีเศษทศนิยม
+print("took", time() - started, "s") # ต่างจาก clock() ตรงที่นับเวลารอด้วย
+let due = parse_date("2026-12-31")   # วินาที หรือ nil หากไม่ใช่วันที่
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 วันจันทร์ ... 7 วันอาทิตย์
+let dice = rand(1, 6)                # จำนวนเต็มตั้งแต่ 1 ถึง 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # ลำดับสุ่ม ในลิสต์เดิม
+print(team.pick())                   # สมาชิกหนึ่งตัวแบบสุ่ม
 ```
 
 เมื่ออินพุตหมด `input()` จะคืนค่า `nil` หากต้องการอ่านข้อความที่ส่งผ่านไปป์ (`cat notes.txt | ./mynah count.myn`) ให้อ่านไปจนถึงตอนนั้น:

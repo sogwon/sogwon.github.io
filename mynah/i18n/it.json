@@ -40,7 +40,7 @@
  "s_done": "fatto",
  "p_summary": "Riassumi i punti chiave in tre righe al massimo.",
  "perf_h2": "Piccolo e veloce",
- "perf_p": "Un solo file C di circa 4.900 righe. Include un compilatore bytecode, una VM con computed goto e un GC mark-sweep, e si compila senza librerie esterne.",
+ "perf_p": "Un solo file C di circa 5.300 righe. Include un compilatore bytecode, una VM con computed goto e un GC mark-sweep, e si compila senza librerie esterne.",
  "th_bench": "Benchmark",
  "b_for": "ciclo for, 30 milioni di iterazioni",
  "b_while": "ciclo while, 20 milioni di iterazioni",

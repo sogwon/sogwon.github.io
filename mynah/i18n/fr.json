@@ -40,7 +40,7 @@
  "s_done": "terminé",
  "p_summary": "Résume les points essentiels en trois lignes maximum.",
  "perf_h2": "Petit et rapide",
- "perf_p": "Un seul fichier C d’environ 4 900 lignes. Il comprend un compilateur de bytecode, une VM à computed goto et un GC mark-sweep, et se compile sans bibliothèque externe.",
+ "perf_p": "Un seul fichier C d’environ 5 300 lignes. Il comprend un compilateur de bytecode, une VM à computed goto et un GC mark-sweep, et se compile sans bibliothèque externe.",
  "th_bench": "Benchmark",
  "b_for": "boucle for, 30 millions d’itérations",
  "b_while": "boucle while, 20 millions d’itérations",

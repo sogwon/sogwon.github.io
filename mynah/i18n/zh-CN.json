@@ -40,7 +40,7 @@
  "s_done": "已完成",
  "p_summary": "请用不超过三行概括要点。",
  "perf_h2": "小巧，快速",
- "perf_p": "一个 C 文件，约 4900 行。内置字节码编译器、computed goto VM 和标记-清除 GC，构建时不依赖任何外部库。",
+ "perf_p": "一个 C 文件，约 5300 行。内置字节码编译器、computed goto VM 和标记-清除 GC，构建时不依赖任何外部库。",
  "th_bench": "基准测试",
  "b_for": "for 循环 3000 万次",
  "b_while": "while 循环 2000 万次",

@@ -8,6 +8,7 @@ Esta é a gramática completa da linguagem Mynah. Se você está começando, com
 - Um comentário vai de `#` até o fim da linha.
 - Os identificadores podem ser escritos em qualquer idioma, não só com as letras do alfabeto inglês.
 - As chamadas sempre levam parênteses: `f(x)`, `print(a, b)`, `ask()`.
+- Parênteses e colchetes, blocos, anotações de tipo e strings dentro de `${expr}` podem ser aninhados até 256 níveis; um aninhamento mais profundo é um erro de compilação.
 
 ## 2. Palavras reservadas
 
@@ -136,7 +137,7 @@ Chamar o nome de um tipo como se fosse uma função converte um valor para esse 
 
 ## 11. Métodos de lista e de mapa
 
-Eles só são chamados na forma `target.name(args)`. Todos alteram o próprio alvo, sem criar uma cópia.
+Eles só são chamados na forma `target.name(args)`. Todos, exceto `pick`, alteram o próprio alvo, sem criar uma cópia.
 
 | Chamada | O que faz | Retorna |
 |---|---|---|
@@ -152,10 +153,12 @@ Eles só são chamados na forma `target.name(args)`. Todos alteram o próprio al
 | `m.sort_by_value()` | Ordena por valor (igual a `sort()` em uma lista) | `m` |
 | `xs.shift()` | Remove do início (só listas) | O valor removido (`nil` se estiver vazia) |
 | `xs.pop()` | Remove do fim (só listas) | O valor removido (`nil` se estiver vazia) |
+| `xs.shuffle()` | Coloca os elementos em ordem aleatória (só listas) | `xs` |
+| `xs.pick()` | Um elemento aleatório. A lista não muda (só listas) | O elemento (`nil` se estiver vazia) |
 
 - O mesmo nome faz o mesmo trabalho em listas e mapas: `push` adiciona, `remove` remove, `sort` ordena.
 - A única maneira de colocar um único par chave:valor em um mapa é `m["key"] = value`. Não existe `m.set` nem `m.add`.
-- Todos, exceto `shift` e `pop`, retornam o alvo, então as chamadas podem ser encadeadas: `m.push({"a": 1}).remove("b")`.
+- Todos, exceto `shift`, `pop` e `pick`, retornam o alvo, então as chamadas podem ser encadeadas: `m.push({"a": 1}).remove("b")`.
 - Quando `push` ou `remove` recebe uma lista, sempre trata os elementos dela um a um. Para tratar a própria lista como um único elemento, envolva-a mais uma vez: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` simplesmente ignora valores que não existem, chaves que não existem e valores que não podem ser chaves (`nil` etc.). Em um argumento de método, uma chave é um valor, então escreva-a como string: `m.remove("name")`.
 - A ordem de classificação é booleanos < números < strings < todo o resto, e valores iguais mantêm a ordem original. `nil`, listas, mapas e funções ficam no final, na ordem original.
@@ -168,7 +171,7 @@ Casos que são erro em tempo de execução:
 |---|---|
 | `push` | O alvo não é nem uma lista nem um mapa; um mapa recebeu um valor que não é um mapa |
 | `remove` `sort` `sort_by_value` | O alvo não é nem uma lista nem um mapa |
-| `shift` `pop` | O alvo não é uma lista |
+| `shift` `pop` `shuffle` `pick` | O alvo não é uma lista |
 
 Um nome de método desconhecido, um número errado de argumentos e `xs.shift` sem parênteses são erros de compilação.
 
@@ -187,7 +190,16 @@ Um nome de método desconhecido, um número errado de argumentos e `xs.shift` se
 | `await(value, ...)` | Espera por todos os `async ask` pendentes entre os valores, inclusive os que estão dentro de listas e mapas. Retorna `nil` |
 | `to_json(value)`, `from_json(string)` | Converte para JSON, lê JSON |
 | `gc()` | Executa o GC imediatamente |
+| `time()` | A hora atual em segundos desde 1970-01-01 UTC, com casas decimais. Continua avançando durante `sleep` e `ask`, então use-a para medir quanto tempo algo levou |
+| `date()`, `date(format)`, `date(format, time)` | Data e hora locais como string, de agora ou daquele momento (em segundos, como em `time()`): `"2026-12-21 14:05:09"`. O formato usa as conversões de strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` não é permitido) |
+| `datetime()`, `datetime(time)` | Data e hora locais separadas em um mapa: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` vai de 1 (segunda-feira) a 7 (domingo); `yearday` é 1 em 1º de janeiro |
+| `timestamp(map)` | O inverso de `datetime`: de um mapa para segundos. `year` é obrigatório; `month` e `day` têm 1 como padrão, e o resto, 0. Valores fora do intervalo passam para a unidade seguinte: `"month": 13` é janeiro do ano seguinte. `weekday` e `yearday` são ignorados; qualquer outra chave é um erro |
+| `parse_date(string)` | Lê `"2026-12-22"`, `"2026-12-22 14:05"` ou `"2026-12-22 14:05:09"` (`T` no lugar do espaço também funciona) como hora local e retorna os segundos. `nil` se o texto tiver outra forma ou indicar um dia que não existe |
+| `rand()`, `rand(a, b)` | Um número aleatório de 0 até 1 (sem incluir o 1); um inteiro aleatório de `a` a `b`, ambos incluídos. Não serve para senhas nem chaves |
+| `seed(n)` | Fixa a sequência aleatória com um inteiro, para que uma execução possa ser repetida. A mesma semente dá os mesmos números em qualquer sistema operacional. Sem ela, cada execução é diferente |
 | `clock()` `sqrt(x)` `floor(x)` | Tempo de CPU usado pelo programa (segundos), raiz quadrada, arredondamento para baixo |
+
+Os horários são números: segundos desde 1970-01-01 UTC. Some segundos para mover um horário (`time() + 86400` é um dia depois); para manter a mesma hora do relógio ao atravessar uma mudança de horário de verão, passe por um mapa: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Horários de 1970 a 3000 funcionam; os demais são um erro em tempo de execução (`parse_date` retorna `nil`).
 
 ### Arquivo de log
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Cada execução começa com `# script-file-name` e `(yyyy-mm-dd hh:mm:ss start)` e termina com `(yyyy-mm-dd hh:mm:ss end)`, com linhas em branco entre elas. A linha de fim é gravada mesmo quando a execução termina com erro.
 - Você define o arquivo de log com `--log path` na inicialização. Se não definir, ele é o nome do script com `.myn` trocado por `.log` (`a.myn` → `a.log`).
 - O arquivo não é esvaziado a cada execução; a nova saída é acrescentada ao final.
+- Um arquivo de log novo só pode ser lido pelo dono, já que contém prompts e respostas. O log padrão não é aberto por meio de um link simbólico (senão, um link plantado ao lado do script poderia desviar a saída para outro arquivo); um caminho dado com `--log` é seguido mesmo que seja um link, então `--log /dev/stderr` funciona.
 - Se o arquivo de log não puder ser aberto, o Mynah avisa uma vez e continua executando sem registrar (chamar `log()` diretamente é, nesse caso, um erro em tempo de execução).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' encerra as opções: o próximo argumento é o script mesmo que comece com '-'
 ```
 
 ## 13. Agentes
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Os agentes são declarados antes de qualquer outra instrução. Todas as classes funcionam executando um programa de linha de comando, sem passar por um shell, então um prompt é seguro, não importa quais caracteres contenha.
 - No Windows, um programa instalado com npm (um arquivo `.cmd`) é iniciado diretamente, sem o prompt de comando. Qualquer outro arquivo em lote é executado pelo prompt de comando, com o prompt entre aspas para que nenhum caractere nele aja como comando; um prompt com quebras de linha não pode ser passado a um arquivo desses.
-- As opções são escritas como literais (uma string, `true`/`false` ou uma lista de strings). Comuns: `cmd` (o executável; obrigatório para `cli`), `args` (argumentos extras de linha de comando), `model`, `system` (prompt de sistema), `dir` (pasta de trabalho). Só para `claude`: `tools` (ferramentas permitidas), `permission`, `bare`. `cli` não tem a opção `model`.
+- As opções são escritas como literais (uma string, `true`/`false` ou uma lista de strings). Comuns: `cmd` (o executável; obrigatório para `cli`), `args` (argumentos extras de linha de comando), `model`, `system` (prompt de sistema), `dir` (pasta de trabalho). Só para `claude`: `tools` (ferramentas permitidas), `permission`. `cli` não tem a opção `model`.
 - Nas classes que respondem pela saída padrão, `-> type` acrescenta ao fim do prompt uma instrução com o JSON Schema, e o JSON é extraído do texto devolvido. `system` é colocado antes do prompt.
 - Se você deixar vazio o nome em `ask(name)`, o agente padrão é usado. Os parênteses não podem ser omitidos.
 - Se você omitir `-> type`, a resposta volta como string. O valor retornado é verificado em relação ao tipo.

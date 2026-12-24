@@ -330,6 +330,17 @@ let name = input("Name: ")           # egy sor beolvasása sztringként
 let age = int(input("Age: "))        # átalakítás, hogy számként használható legyen
 log("received", name, age)           # csak a naplófájlba ír, a képernyőre nem
 sleep(0.5)                           # szünet 0.5 másodpercig
+print(date())                        # "2026-12-21 14:05:09", a helyi dátum és idő
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime-formátum)
+let started = time()                 # 1970 óta eltelt másodpercek, törtrésszel
+print("took", time() - started, "s") # a clock()-kal ellentétben a várakozást is számolja
+let due = parse_date("2026-12-31")   # másodperc, vagy nil, ha nem dátum
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 hétfő ... 7 vasárnap
+let dice = rand(1, 6)                # egész szám 1-től 6-ig
+let team = ["A", "B", "C"]
+team.shuffle()                       # véletlen sorrend, helyben
+print(team.pick())                   # egy véletlenszerű elem
 ```
 
 Amikor a bemenet elfogy, az `input()` `nil`-t ad vissza. Csővezetéken átadott szöveg (`cat notes.txt | ./mynah count.myn`) beolvasásához addig olvass:

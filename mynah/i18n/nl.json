@@ -40,7 +40,7 @@
  "s_done": "klaar",
  "p_summary": "Vat de belangrijkste punten samen in hooguit drie regels.",
  "perf_h2": "Klein en snel",
- "perf_p": "Eén C-bestand van ongeveer 4.900 regels. Het bevat een bytecodecompiler, een VM met computed goto en een mark-sweep-GC, en het bouwt zonder externe bibliotheken.",
+ "perf_p": "Eén C-bestand van ongeveer 5.300 regels. Het bevat een bytecodecompiler, een VM met computed goto en een mark-sweep-GC, en het bouwt zonder externe bibliotheken.",
  "th_bench": "Benchmark",
  "b_for": "for-lus, 30 miljoen iteraties",
  "b_while": "while-lus, 20 miljoen iteraties",

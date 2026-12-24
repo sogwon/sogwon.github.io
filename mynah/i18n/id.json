@@ -40,7 +40,7 @@
  "s_done": "selesai",
  "p_summary": "Ringkas poin-poin utamanya dalam maksimal tiga baris.",
  "perf_h2": "Kecil dan cepat",
- "perf_p": "Satu file C, sekitar 4.900 baris. Dilengkapi kompiler bytecode, VM computed goto, dan GC mark-sweep, serta dapat di-build tanpa pustaka eksternal.",
+ "perf_p": "Satu file C, sekitar 5.300 baris. Dilengkapi kompiler bytecode, VM computed goto, dan GC mark-sweep, serta dapat di-build tanpa pustaka eksternal.",
  "th_bench": "Benchmark",
  "b_for": "perulangan for, 30 juta iterasi",
  "b_while": "perulangan while, 20 juta iterasi",

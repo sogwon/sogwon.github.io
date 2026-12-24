@@ -40,7 +40,7 @@
  "s_done": "gata",
  "p_summary": "Rezumă ideile principale în cel mult trei rânduri.",
  "perf_h2": "Mic și rapid",
- "perf_p": "Un singur fișier C, circa 4.900 de linii. Are un compilator de bytecode, o VM cu computed goto și un GC de tip mark-sweep și se compilează fără biblioteci externe.",
+ "perf_p": "Un singur fișier C, circa 5.300 de linii. Are un compilator de bytecode, o VM cu computed goto și un GC de tip mark-sweep și se compilează fără biblioteci externe.",
  "th_bench": "Benchmark",
  "b_for": "buclă for, 30 de milioane de iterații",
  "b_while": "buclă while, 20 de milioane de iterații",

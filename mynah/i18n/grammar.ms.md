@@ -8,6 +8,7 @@ Ini ialah tatabahasa lengkap bahasa Mynah. Jika anda baru bermula, mulakan denga
 - Komen bermula dari `#` hingga hujung baris.
 - Pengecam boleh ditulis dalam apa-apa bahasa, bukan hanya dengan huruf Inggeris.
 - Panggilan sentiasa memerlukan tanda kurung: `f(x)`, `print(a, b)`, `ask()`.
+- Tanda kurung, blok, anotasi jenis dan rentetan di dalam `${expr}` boleh disarangkan sehingga 256 aras; sarangan yang lebih dalam ialah ralat kompil.
 
 ## 2. Kata simpanan
 
@@ -136,7 +137,7 @@ Memanggil nama jenis seperti fungsi menukar nilai kepada jenis itu.
 
 ## 11. Kaedah senarai dan peta
 
-Kaedah dipanggil dalam bentuk `target.name(args)` sahaja. Semuanya mengubah sasaran secara langsung.
+Kaedah dipanggil dalam bentuk `target.name(args)` sahaja. Semuanya kecuali `pick` mengubah sasaran secara langsung.
 
 | Panggilan | Fungsinya | Mengembalikan |
 |---|---|---|
@@ -152,10 +153,12 @@ Kaedah dipanggil dalam bentuk `target.name(args)` sahaja. Semuanya mengubah sasa
 | `m.sort_by_value()` | Isih mengikut nilai (sama seperti `sort()` pada senarai) | `m` |
 | `xs.shift()` | Buang dari depan (senarai sahaja) | Nilai yang dibuang (`nil` jika kosong) |
 | `xs.pop()` | Buang dari hujung (senarai sahaja) | Nilai yang dibuang (`nil` jika kosong) |
+| `xs.shuffle()` | Susun elemen dalam tertib rawak (senarai sahaja) | `xs` |
+| `xs.pick()` | Satu elemen rawak. Senarai tidak berubah (senarai sahaja) | Elemen itu (`nil` jika kosong) |
 
 - Nama yang sama melakukan kerja yang sama pada senarai dan peta: `push` menambah, `remove` membuang, `sort` mengisih.
 - Satu-satunya cara untuk memasukkan satu pasangan kunci:nilai ke dalam peta ialah `m["key"] = value`. Tiada `m.set` atau `m.add`.
-- Semua kecuali `shift` dan `pop` mengembalikan sasaran, jadi panggilan boleh dirantaikan: `m.push({"a": 1}).remove("b")`.
+- Semua kecuali `shift`, `pop` dan `pick` mengembalikan sasaran, jadi panggilan boleh dirantaikan: `m.push({"a": 1}).remove("b")`.
 - Apabila `push` atau `remove` diberi senarai, kaedah itu sentiasa mengendalikan unsur di dalamnya satu demi satu. Untuk menganggap senarai itu sendiri sebagai satu unsur, balut sekali lagi: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` hanya melangkau nilai yang tiada, kunci yang tiada dan nilai yang tidak boleh menjadi kunci (`nil` dan sebagainya). Dalam argumen kaedah, kunci ialah nilai, jadi tulis sebagai rentetan: `m.remove("name")`.
 - Urutan isihan ialah boolean < nombor < rentetan < yang lain, dan nilai yang sama mengekalkan urutan asalnya. `nil`, senarai, peta dan fungsi berkumpul di hujung mengikut urutan asalnya.
@@ -168,7 +171,7 @@ Kes yang menjadi ralat masa larian:
 |---|---|
 | `push` | Sasaran bukan senarai dan bukan peta; peta diberi nilai yang bukan peta |
 | `remove` `sort` `sort_by_value` | Sasaran bukan senarai dan bukan peta |
-| `shift` `pop` | Sasaran bukan senarai |
+| `shift` `pop` `shuffle` `pick` | Sasaran bukan senarai |
 
 Nama kaedah yang tidak dikenali, bilangan argumen yang salah dan `xs.shift` tanpa tanda kurung ialah ralat kompil.
 
@@ -187,7 +190,16 @@ Nama kaedah yang tidak dikenali, bilangan argumen yang salah dan `xs.shift` tanp
 | `await(value, ...)` | Tunggu setiap `async ask` yang tertunda antara nilai-nilai itu, termasuk yang di dalam senarai dan peta. Mengembalikan `nil` |
 | `to_json(value)`, `from_json(string)` | Tukar kepada JSON, baca JSON |
 | `gc()` | Jalankan GC serta-merta |
+| `time()` | Masa semasa dalam saat sejak 1970-01-01 UTC, dengan pecahan. Terus berjalan semasa `sleep` dan `ask`, jadi gunakannya untuk mengukur tempoh sesuatu |
+| `date()`, `date(format)`, `date(format, time)` | Tarikh dan masa tempatan sebagai rentetan, sekarang atau pada masa itu (dalam saat, seperti daripada `time()`): `"2026-12-21 14:05:09"`. Formatnya menggunakan penukaran strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` tidak dibenarkan) |
+| `datetime()`, `datetime(time)` | Tarikh dan masa tempatan yang dipecahkan kepada peta: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` ialah 1 (Isnin) hingga 7 (Ahad); `yearday` ialah 1 pada 1 Januari |
+| `timestamp(map)` | Songsangan `datetime`: daripada peta kepada saat. `year` wajib; `month` dan `day` lalainya 1, yang lain 0. Nilai yang melebihi julat dibawa ke unit seterusnya: `"month": 13` ialah Januari tahun berikutnya. `weekday` dan `yearday` diabaikan; mana-mana kunci lain ialah ralat |
+| `parse_date(string)` | Baca `"2026-12-22"`, `"2026-12-22 14:05"` atau `"2026-12-22 14:05:09"` (`T` sebagai ganti ruang juga boleh) sebagai masa tempatan dan kembalikan saatnya. `nil` jika teks dalam bentuk lain atau menamakan hari yang tidak wujud |
+| `rand()`, `rand(a, b)` | Nombor rawak dari 0 hingga 1 (tidak termasuk 1); integer rawak dari `a` hingga `b`, termasuk kedua-duanya. Bukan untuk kata laluan atau kunci |
+| `seed(n)` | Tetapkan jujukan rawak dengan integer supaya larian boleh diulang. Benih yang sama memberikan nombor yang sama pada setiap OS. Tanpanya, setiap larian berbeza |
 | `clock()` `sqrt(x)` `floor(x)` | Masa CPU yang digunakan oleh atur cara (saat), punca kuasa dua, bundar ke bawah |
+
+Masa ialah nombor: saat sejak 1970-01-01 UTC. Tambah saat untuk mengalihkan masa (`time() + 86400` ialah sehari kemudian); untuk mengekalkan waktu jam yang sama apabila waktu musim panas berubah, gunakan peta: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Masa dari tahun 1970 hingga 3000 boleh digunakan; yang lain ialah ralat masa larian (`parse_date` mengembalikan `nil`).
 
 ### Fail log
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Setiap larian bermula dengan `# script-file-name` dan `(yyyy-mm-dd hh:mm:ss start)` dan berakhir dengan `(yyyy-mm-dd hh:mm:ss end)`, dengan baris kosong di antaranya. Baris tamat ditulis walaupun larian berakhir dengan ralat.
 - Anda menetapkan fail log dengan `--log path` semasa pelancaran. Jika tidak, fail itu ialah nama skrip dengan `.myn` digantikan dengan `.log` (`a.myn` → `a.log`).
 - Fail tidak dikosongkan pada setiap larian; output baharu ditambah di hujung.
+- Fail log baharu hanya boleh dibaca oleh pemiliknya kerana ia mengandungi prompt dan jawapan. Log lalai tidak dibuka melalui pautan simbolik (jika tidak, pautan yang diletakkan di sebelah skrip boleh melencongkan output ke fail lain); laluan yang diberikan dengan `--log` tetap diikuti walaupun ia pautan, jadi `--log /dev/stderr` berfungsi.
 - Jika fail log tidak dapat dibuka, Mynah melaporkannya sekali dan terus berjalan tanpa log (memanggil `log()` secara langsung ketika itu ialah ralat masa larian).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' menamatkan pilihan: argumen seterusnya ialah skrip walaupun bermula dengan '-'
 ```
 
 ## 13. Ejen
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Ejen diisytiharkan sebelum sebarang pernyataan lain. Setiap kategori berfungsi dengan menjalankan atur cara baris perintah, tanpa melalui shell, jadi gesaan selamat tidak kira apa-apa aksara yang terkandung di dalamnya.
 - Pada Windows, atur cara yang dipasang dengan npm (fail `.cmd`) dimulakan terus, tanpa command prompt. Fail kelompok lain dijalankan oleh command prompt, dengan gesaan diletakkan dalam tanda petikan supaya tiada aksara di dalamnya bertindak sebagai perintah; gesaan yang mengandungi pemisah baris tidak boleh dihantar kepada fail sedemikian.
-- Pilihan ditulis sebagai literal (rentetan, `true`/`false` atau senarai rentetan). Umum: `cmd` (fail boleh laku; wajib bagi `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (gesaan sistem), `dir` (folder kerja). `claude` sahaja: `tools` (alat yang dibenarkan), `permission`, `bare`. `cli` tidak mempunyai pilihan `model`.
+- Pilihan ditulis sebagai literal (rentetan, `true`/`false` atau senarai rentetan). Umum: `cmd` (fail boleh laku; wajib bagi `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (gesaan sistem), `dir` (folder kerja). `claude` sahaja: `tools` (alat yang dibenarkan), `permission`. `cli` tidak mempunyai pilihan `model`.
 - Bagi kategori yang menjawab melalui output standard, `-> type` menambahkan arahan JSON Schema di hujung gesaan, dan JSON diekstrak daripada teks yang dikembalikan. `system` diletakkan di awal gesaan.
 - Jika nama dalam `ask(name)` dibiarkan kosong, ejen lalai digunakan. Tanda kurung tidak boleh ditinggalkan.
 - Jika `-> type` ditinggalkan, jawapan dikembalikan sebagai rentetan. Nilai yang dikembalikan disemak terhadap jenis itu.

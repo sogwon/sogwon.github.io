@@ -330,6 +330,17 @@ let name = input("Name: ")           # خواندن یک خط به‌صورت ر
 let age = int(input("Age: "))        # تبدیل برای استفاده به‌صورت عدد
 log("received", name, age)           # نوشتن فقط در فایل لاگ، نه روی صفحه
 sleep(0.5)                           # مکث به مدت 0.5 ثانیه
+print(date())                        # "2026-12-21 14:05:09", تاریخ و ساعت محلی
+print(date("%Y/%m/%d"))              # "2026/12/21" (قالب strftime)
+let started = time()                 # ثانیه‌ها از 1970، همراه با کسر
+print("took", time() - started, "s") # برخلاف clock()، زمان انتظار را هم می‌شمارد
+let due = parse_date("2026-12-31")   # برحسب ثانیه، یا nil اگر تاریخ نباشد
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 دوشنبه ... 7 یکشنبه
+let dice = rand(1, 6)                # عددی صحیح از 1 تا 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # ترتیب تصادفی، درجا
+print(team.pick())                   # یک عنصر تصادفی
 ```
 
 وقتی ورودی تمام شود، `input()` مقدار `nil` را برمی‌گرداند. برای خواندن متنی که با لوله فرستاده شده (`cat notes.txt | ./mynah count.myn`)، تا آن لحظه بخوانید:

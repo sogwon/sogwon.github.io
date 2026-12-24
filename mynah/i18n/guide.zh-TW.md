@@ -330,6 +330,17 @@ let name = input("Name: ")           # 讀取一行，作為字串
 let age = int(input("Age: "))        # 要當成數字使用，需先轉換
 log("received", name, age)           # 只寫入日誌檔，不顯示在螢幕上
 sleep(0.5)                           # 暫停 0.5 秒
+print(date())                        # "2026-12-21 14:05:09", 本地日期和時間
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime 格式)
+let started = time()                 # 自 1970 年起的秒數，帶小數
+print("took", time() - started, "s") # 與 clock() 不同，等待的時間也計算在內
+let due = parse_date("2026-12-31")   # 秒數；如果不是日期則為 nil
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 星期一 ... 7 星期日
+let dice = rand(1, 6)                # 1 到 6 的整數
+let team = ["A", "B", "C"]
+team.shuffle()                       # 就地隨機打亂
+print(team.pick())                   # 隨機取一個元素
 ```
 
 輸入結束時，`input()` 會傳回 `nil`。要讀取透過管線傳入的文字（`cat notes.txt | ./mynah count.myn`），就一直讀到那時：

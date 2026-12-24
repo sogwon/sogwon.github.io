@@ -40,7 +40,7 @@
  "s_done": "erledigt",
  "p_summary": "Fasse die wichtigsten Punkte in höchstens drei Zeilen zusammen.",
  "perf_h2": "Klein und schnell",
- "perf_p": "Eine einzige C-Datei mit rund 4.900 Zeilen. Sie enthält einen Bytecode-Compiler, eine VM mit computed goto und einen Mark-Sweep-GC und lässt sich ohne externe Bibliotheken bauen.",
+ "perf_p": "Eine einzige C-Datei mit rund 5.300 Zeilen. Sie enthält einen Bytecode-Compiler, eine VM mit computed goto und einen Mark-Sweep-GC und lässt sich ohne externe Bibliotheken bauen.",
  "th_bench": "Benchmark",
  "b_for": "for-Schleife, 30 Millionen Durchläufe",
  "b_while": "while-Schleife, 20 Millionen Durchläufe",

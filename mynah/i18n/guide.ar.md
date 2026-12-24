@@ -330,6 +330,17 @@ let name = input("Name: ")           # قراءة سطر واحد كسلسلة �
 let age = int(input("Age: "))        # تحويله لاستخدامه رقمًا
 log("received", name, age)           # الكتابة في ملف السجل فقط، لا على الشاشة
 sleep(0.5)                           # توقف مؤقت مدة 0.5 ثانية
+print(date())                        # "2026-12-21 14:05:09", التاريخ والوقت المحليان
+print(date("%Y/%m/%d"))              # "2026/12/21" (صيغة strftime)
+let started = time()                 # الثواني منذ 1970، مع الكسور
+print("took", time() - started, "s") # بخلاف clock()، يحسب وقت الانتظار أيضًا
+let due = parse_date("2026-12-31")   # بالثواني، أو nil إن لم يكن تاريخًا
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 الاثنين ... 7 الأحد
+let dice = rand(1, 6)                # عدد صحيح من 1 إلى 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # ترتيب عشوائي، في القائمة نفسها
+print(team.pick())                   # عنصر واحد عشوائي
 ```
 
 عندما ينتهي الإدخال، تعيد `input()` القيمة `nil`. لقراءة نص ممرَّر عبر أنبوب (`cat notes.txt | ./mynah count.myn`)، اقرأ حتى ذلك الحين:

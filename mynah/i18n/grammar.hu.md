@@ -8,6 +8,7 @@ Ez a Mynah nyelv teljes nyelvtana. Ha még új vagy, kezdd az [útmutatóval](gu
 - A megjegyzés a `#` jeltől a sor végéig tart.
 - Az azonosítók bármilyen nyelven írhatók, nem csak angol betűkkel.
 - A hívásokhoz mindig zárójel kell: `f(x)`, `print(a, b)`, `ask()`.
+- A zárójelek, a blokkok, a típusjelölések és a `${expr}` belsejében lévő sztringek legfeljebb 256 szint mélységig ágyazhatók egymásba; a mélyebb egymásba ágyazás fordítási hiba.
 
 ## 2. Foglalt szavak
 
@@ -136,7 +137,7 @@ Ha egy típus nevét függvényként hívod meg, az értéket arra a típusra al
 
 ## 11. A listák és a leképezések metódusai
 
-Csak `target.name(args)` alakban hívhatók. Mindegyik helyben módosítja a célt.
+Csak `target.name(args)` alakban hívhatók. A `pick` kivételével mindegyik helyben módosítja a célt.
 
 | Hívás | Mit csinál | Visszatérési érték |
 |---|---|---|
@@ -152,10 +153,12 @@ Csak `target.name(args)` alakban hívhatók. Mindegyik helyben módosítja a cé
 | `m.sort_by_value()` | Rendezés érték szerint (ugyanaz, mint listán a `sort()`) | `m` |
 | `xs.shift()` | Eltávolítás az elejéről (csak listán) | Az eltávolított érték (`nil`, ha üres) |
 | `xs.pop()` | Eltávolítás a végéről (csak listán) | Az eltávolított érték (`nil`, ha üres) |
+| `xs.shuffle()` | Véletlenszerű sorrendbe rakja az elemeket (csak listán) | `xs` |
+| `xs.pick()` | Egy véletlenszerű elem. A lista nem változik (csak listán) | Az elem (`nil`, ha üres) |
 
 - Ugyanaz a név ugyanazt végzi listán és leképezésen: a `push` hozzáad, a `remove` eltávolít, a `sort` rendez.
 - Egyetlen kulcs:érték párt csak így lehet leképezésbe tenni: `m["key"] = value`. Nincs `m.set` és `m.add`.
-- A `shift` és a `pop` kivételével mindegyik a célt adja vissza, így a hívások láncolhatók: `m.push({"a": 1}).remove("b")`.
+- A `shift`, a `pop` és a `pick` kivételével mindegyik a célt adja vissza, így a hívások láncolhatók: `m.push({"a": 1}).remove("b")`.
 - Ha a `push` vagy a `remove` listát kap, mindig a benne lévő elemeket kezeli egyenként. Ha magát a listát akarod egyetlen elemként kezelni, csomagold be még egyszer: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - A `remove` egyszerűen kihagyja a hiányzó értékeket, a hiányzó kulcsokat és a kulcsként nem használható értékeket (`nil` stb.). Metódus argumentumában a kulcs érték, ezért sztringként írd: `m.remove("name")`.
 - A rendezési sorrend: logikai értékek < számok < sztringek < minden más; az egyenlő értékek megtartják eredeti sorrendjüket. A `nil`, a listák, a leképezések és a függvények a végére kerülnek, eredeti sorrendjükben.
@@ -168,7 +171,7 @@ Futásidejű hibát okozó esetek:
 |---|---|
 | `push` | A cél se nem lista, se nem leképezés; egy leképezés olyan értéket kapott, amely nem leképezés |
 | `remove` `sort` `sort_by_value` | A cél se nem lista, se nem leképezés |
-| `shift` `pop` | A cél nem lista |
+| `shift` `pop` `shuffle` `pick` | A cél nem lista |
 
 Az ismeretlen metódusnév, a hibás argumentumszám és a zárójel nélküli `xs.shift` fordítási hiba.
 
@@ -187,7 +190,16 @@ Az ismeretlen metódusnév, a hibás argumentumszám és a zárójel nélküli `
 | `await(value, ...)` | Megvárja az értékek között lévő összes függőben lévő `async ask` hívást, a listákban és a leképezésekben lévőket is. `nil` értéket ad vissza |
 | `to_json(value)`, `from_json(string)` | Átalakítás JSON-ná, JSON beolvasása |
 | `gc()` | Azonnal lefuttatja a GC-t |
+| `time()` | Az aktuális idő az 1970-01-01 UTC óta eltelt másodpercekben, törtrésszel. A `sleep` és az `ask` alatt is telik, ezért ezzel mérhető, meddig tartott valami |
+| `date()`, `date(format)`, `date(format, time)` | A helyi dátum és idő sztringként, most vagy a megadott időpontban (másodpercben, ahogy a `time()` adja): `"2026-12-21 14:05:09"`. A formátum strftime-jelöléseket használ: `date("%Y/%m/%d")` → `"2026/12/21"` (a `%Z` nem megengedett) |
+| `datetime()`, `datetime(time)` | A helyi dátum és idő leképezésre bontva: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. A `weekday` értéke 1 (hétfő) és 7 (vasárnap) között van; a `yearday` január 1-jén 1 |
+| `timestamp(map)` | A `datetime` fordítottja: leképezésből másodperc. A `year` kötelező; a `month` és a `day` alapértéke 1, a többié 0. A tartományon túli értékek továbbgördülnek: a `"month": 13` a következő év januárja. A `weekday` és a `yearday` figyelmen kívül marad; minden más kulcs hiba |
+| `parse_date(string)` | Helyi időként olvassa be a következő alakokat: `"2026-12-22"`, `"2026-12-22 14:05"` vagy `"2026-12-22 14:05:09"` (a szóköz helyett `T` is állhat), és a másodperceket adja vissza. `nil`, ha a szöveg más alakú, vagy nem létező napot jelöl |
+| `rand()`, `rand(a, b)` | Véletlen szám 0-tól 1-ig (az 1 nélkül); véletlen egész szám `a` és `b` között, mindkettőt beleértve. Jelszavakhoz vagy kulcsokhoz nem való |
+| `seed(n)` | Egy egész számmal rögzíti a véletlen sorozatot, hogy a futás megismételhető legyen. Ugyanaz a kezdőérték minden operációs rendszeren ugyanazokat a számokat adja. Enélkül minden futás más |
 | `clock()` `sqrt(x)` `floor(x)` | A program által felhasznált CPU-idő (másodperc), négyzetgyök, lefelé kerekítés |
+
+Az időpontok számok: az 1970-01-01 UTC óta eltelt másodpercek. Másodpercek hozzáadásával az időpont eltolható (a `time() + 86400` egy nappal későbbi); ha az óraátállításon át is ugyanazt az óra szerinti időt szeretnéd megtartani, leképezésen keresztül számolj: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Az 1970 és 3000 közötti időpontok működnek; a többi futásidejű hiba (a `parse_date` ilyenkor `nil` értéket ad vissza).
 
 ### Naplófájl
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Minden futás a `# script-file-name` és a `(yyyy-mm-dd hh:mm:ss start)` sorral kezdődik, és a `(yyyy-mm-dd hh:mm:ss end)` sorral ér véget, köztük üres sorokkal. A záró sor akkor is kiíródik, ha a futás hibával ér véget.
 - A naplófájlt indításkor a `--log path` kapcsolóval adod meg. Ha nem adod meg, a szkript neve lesz az, amelyben a `.myn` helyén `.log` áll (`a.myn` → `a.log`).
 - A fájl nem ürül ki minden futáskor; az új kimenet a végéhez fűződik.
+- Az új naplófájlt csak a tulajdonosa olvashatja, mert promptokat és válaszokat tartalmaz. Az alapértelmezett naplót a Mynah nem nyitja meg szimbolikus linken keresztül (különben egy, a szkript mellé elhelyezett link másik fájlba terelhetné a kimenetet); a `--log` után megadott útvonalat akkor is követi, ha az link, így a `--log /dev/stderr` működik.
 - Ha a naplófájl nem nyitható meg, a Mynah ezt egyszer jelzi, és naplózás nélkül fut tovább (a `log()` közvetlen hívása ilyenkor futásidejű hiba).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # a '--' lezárja a kapcsolókat: a következő argumentum a szkript, akkor is, ha '-' jellel kezdődik
 ```
 
 ## 13. Ágensek
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Az ágenseket minden más utasítás előtt kell deklarálni. Mindegyik fajta egy parancssori programot futtat, shell közbeiktatása nélkül, ezért a prompt biztonságos, bármilyen karaktereket tartalmaz is.
 - Windowson az npm-mel telepített program (egy `.cmd` fájl) közvetlenül indul, a parancssor közbeiktatása nélkül. Minden más kötegfájlt a parancssor futtat, a prompt pedig idézőjelek közé kerül, hogy egyetlen karaktere se működjön parancsként; sortörést tartalmazó prompt nem adható át ilyen fájlnak.
-- A beállításokat literálként kell megadni (sztring, `true`/`false` vagy sztringek listája). Közös: `cmd` (a futtatható program; `cli` esetén kötelező), `args` (további parancssori argumentumok), `model`, `system` (rendszerprompt), `dir` (munkamappa). Csak `claude` esetén: `tools` (engedélyezett eszközök), `permission`, `bare`. A `cli` fajtának nincs `model` beállítása.
+- A beállításokat literálként kell megadni (sztring, `true`/`false` vagy sztringek listája). Közös: `cmd` (a futtatható program; `cli` esetén kötelező), `args` (további parancssori argumentumok), `model`, `system` (rendszerprompt), `dir` (munkamappa). Csak `claude` esetén: `tools` (engedélyezett eszközök), `permission`. A `cli` fajtának nincs `model` beállítása.
 - A szabványos kimeneten válaszoló fajtáknál a `-> type` egy JSON Schema utasítást fűz a prompt végéhez, a JSON-t pedig a rendszer a visszakapott szövegből nyeri ki. A `system` a prompt elejére kerül.
 - Ha az `ask(name)` hívásban a nevet üresen hagyod, az alapértelmezett ágens kapja a kérdést. A zárójel nem hagyható el.
 - Ha elhagyod a `-> type` részt, a válasz sztringként érkezik. A visszaadott értéket a rendszer a típus alapján ellenőrzi.

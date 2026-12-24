@@ -330,6 +330,17 @@ let name = input("Name: ")           # एक लाइन स्ट्रिं
 let age = int(input("Age: "))        # नंबर की तरह इस्तेमाल करने के लिए कन्वर्ट करें
 log("received", name, age)           # सिर्फ़ लॉग फ़ाइल में लिखें, स्क्रीन पर नहीं
 sleep(0.5)                           # 0.5 सेकंड रुकें
+print(date())                        # "2026-12-21 14:05:09", लोकल तारीख और समय
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime फ़ॉर्मेट)
+let started = time()                 # 1970 से बीते सेकंड, दशमलव के साथ
+print("took", time() - started, "s") # clock() के उलट, इंतज़ार का समय भी गिनता है
+let due = parse_date("2026-12-31")   # सेकंड, या तारीख न हो तो nil
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 सोमवार ... 7 रविवार
+let dice = rand(1, 6)                # 1 से 6 तक का पूर्णांक
+let team = ["A", "B", "C"]
+team.shuffle()                       # उसी लिस्ट में रैंडम क्रम
+print(team.pick())                   # कोई एक रैंडम एलिमेंट
 ```
 
 इनपुट खत्म होने पर `input()` `nil` लौटाता है। पाइप से भेजा गया टेक्स्ट (`cat notes.txt | ./mynah count.myn`) पढ़ने के लिए, तब तक पढ़ें:

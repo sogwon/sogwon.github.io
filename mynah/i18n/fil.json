@@ -40,7 +40,7 @@
  "s_done": "tapos",
  "p_summary": "Ibuod ang mga pangunahing punto sa tatlong linya o mas kaunti.",
  "perf_h2": "Maliit at mabilis",
- "perf_p": "Isang C file, mga 4,900 linya. May bytecode compiler, computed-goto VM, at mark-sweep GC ito, at nabi-build nang walang external na library.",
+ "perf_p": "Isang C file, mga 5,300 linya. May bytecode compiler, computed-goto VM, at mark-sweep GC ito, at nabi-build nang walang external na library.",
  "th_bench": "Benchmark",
  "b_for": "for loop, 30 milyong iteration",
  "b_while": "while loop, 20 milyong iteration",

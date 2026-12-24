@@ -330,6 +330,17 @@ let name = input("Name: ")           # één regel als string lezen
 let age = int(input("Age: "))        # omzetten om het als getal te gebruiken
 log("received", name, age)           # alleen naar het logbestand schrijven, niet naar het scherm
 sleep(0.5)                           # 0.5 seconden pauzeren
+print(date())                        # "2026-12-21 14:05:09", de lokale datum en tijd
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime-opmaak)
+let started = time()                 # seconden sinds 1970, met decimalen
+print("took", time() - started, "s") # telt anders dan clock() ook de wachttijd mee
+let due = parse_date("2026-12-31")   # seconden, of nil als het geen datum is
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 maandag ... 7 zondag
+let dice = rand(1, 6)                # een geheel getal van 1 tot en met 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # willekeurige volgorde, in de lijst zelf
+print(team.pick())                   # een willekeurig element
 ```
 
 Als de invoer op is, geeft `input()` `nil` terug. Om tekst te lezen die via een pipe binnenkomt (`cat notes.txt | ./mynah count.myn`), lees je tot dan:

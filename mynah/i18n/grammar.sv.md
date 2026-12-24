@@ -8,6 +8,7 @@ Det här är den fullständiga grammatiken för språket Mynah. Är du ny, börj
 - En kommentar går från `#` till radens slut.
 - Identifierare kan skrivas på vilket språk som helst, inte bara med engelska bokstäver.
 - Anrop skrivs alltid med parenteser: `f(x)`, `print(a, b)`, `ask()`.
+- Parenteser, block, typannoteringar och strängar inuti `${expr}` kan nästlas upp till 256 nivåer djupt; djupare nästling är ett kompileringsfel.
 
 ## 2. Reserverade ord
 
@@ -136,7 +137,7 @@ Att anropa ett typnamn som en funktion konverterar ett värde till den typen.
 
 ## 11. Metoder för listor och map:ar
 
-De anropas bara på formen `target.name(args)`. Alla ändrar målet på plats.
+De anropas bara på formen `target.name(args)`. Alla utom `pick` ändrar målet på plats.
 
 | Anrop | Vad det gör | Returnerar |
 |---|---|---|
@@ -152,10 +153,12 @@ De anropas bara på formen `target.name(args)`. Alla ändrar målet på plats.
 | `m.sort_by_value()` | Sortera efter värde (samma som `sort()` på en lista) | `m` |
 | `xs.shift()` | Ta bort från början (endast listor) | Det borttagna värdet (`nil` om listan är tom) |
 | `xs.pop()` | Ta bort från slutet (endast listor) | Det borttagna värdet (`nil` om listan är tom) |
+| `xs.shuffle()` | Lägg elementen i slumpmässig ordning (endast listor) | `xs` |
+| `xs.pick()` | Ett slumpmässigt element. Listan ändras inte (endast listor) | Elementet (`nil` om listan är tom) |
 
 - Samma namn gör samma sak på listor och map:ar: `push` lägger till, `remove` tar bort, `sort` sorterar.
 - Det enda sättet att lägga in ett enskilt par nyckel:värde i en map är `m["key"] = value`. Det finns ingen `m.set` eller `m.add`.
-- Allt utom `shift` och `pop` returnerar målet, så anrop kan kedjas: `m.push({"a": 1}).remove("b")`.
+- Allt utom `shift`, `pop` och `pick` returnerar målet, så anrop kan kedjas: `m.push({"a": 1}).remove("b")`.
 - När `push` eller `remove` får en lista hanteras alltid elementen i den ett i taget. Vill du behandla själva listan som ett enda element omsluter du den en gång till: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` hoppar helt enkelt över värden som saknas, nycklar som saknas och värden som inte kan vara nycklar (`nil` och så vidare). I ett metodargument är en nyckel ett värde, så skriv den som en sträng: `m.remove("name")`.
 - Sorteringsordningen är booleska värden < tal < strängar < allt annat, och lika värden behåller sin ursprungliga ordning. `nil`, listor, map:ar och funktioner hamnar sist i sin ursprungliga ordning.
@@ -168,7 +171,7 @@ Fall som ger ett körtidsfel:
 |---|---|
 | `push` | Målet är varken en lista eller en map; en map fick ett värde som inte är en map |
 | `remove` `sort` `sort_by_value` | Målet är varken en lista eller en map |
-| `shift` `pop` | Målet är inte en lista |
+| `shift` `pop` `shuffle` `pick` | Målet är inte en lista |
 
 Ett okänt metodnamn, fel antal argument och `xs.shift` utan parenteser är kompileringsfel.
 
@@ -187,7 +190,16 @@ Ett okänt metodnamn, fel antal argument och `xs.shift` utan parenteser är komp
 | `await(value, ...)` | Vänta på varje väntande `async ask` bland värdena, även de som ligger i listor och map:ar. Returnerar `nil` |
 | `to_json(value)`, `from_json(string)` | Konvertera till JSON, läs JSON |
 | `gc()` | Kör GC direkt |
+| `time()` | Aktuell tid i sekunder sedan 1970-01-01 UTC, med decimaler. Fortsätter räkna under `sleep` och `ask`, så använd den för att mäta hur lång tid något tog |
+| `date()`, `date(format)`, `date(format, time)` | Lokalt datum och lokal tid som sträng, nu eller vid den angivna tidpunkten (sekunder, som från `time()`): `"2026-12-21 14:05:09"`. Formatet använder strftime-koder: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` är inte tillåtet) |
+| `datetime()`, `datetime(time)` | Lokalt datum och lokal tid uppdelade i en map: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` är 1 (måndag) till 7 (söndag); `yearday` är 1 den 1 januari |
+| `timestamp(map)` | Motsatsen till `datetime`: från en map till sekunder. `year` är obligatoriskt; `month` och `day` är 1 om de utelämnas, resten 0. Värden utanför sitt intervall förs vidare: `"month": 13` är januari året därpå. `weekday` och `yearday` ignoreras; alla andra nycklar är ett fel |
+| `parse_date(string)` | Läs `"2026-12-22"`, `"2026-12-22 14:05"` eller `"2026-12-22 14:05:09"` (`T` i stället för mellanslaget går också bra) som lokal tid och returnera sekunderna. `nil` om texten har en annan form eller anger en dag som inte finns |
+| `rand()`, `rand(a, b)` | Ett slumptal från 0 upp till (men inte med) 1; ett slumpmässigt heltal från `a` till `b`, båda inräknade. Inte för lösenord eller nycklar |
+| `seed(n)` | Lås slumpföljden med ett heltal, så att en körning kan upprepas. Samma frö ger samma tal på alla operativsystem. Utan det blir varje körning olika |
 | `clock()` `sqrt(x)` `floor(x)` | CPU-tid som programmet har använt (sekunder), kvadratrot, avrundning nedåt |
+
+Tider är tal: sekunder sedan 1970-01-01 UTC. Lägg till sekunder för att flytta en tid (`time() + 86400` är en dag senare); för att behålla samma klockslag över en omställning till eller från sommartid, gå via en map: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Tider från 1970 till 3000 fungerar; andra är ett körtidsfel (`parse_date` returnerar `nil`).
 
 ### Loggfil
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Varje körning börjar med `# script-file-name` och `(yyyy-mm-dd hh:mm:ss start)` och slutar med `(yyyy-mm-dd hh:mm:ss end)`, med tomma rader emellan. Slutraden skrivs även när körningen slutar med ett fel.
 - Du anger loggfilen med `--log path` vid start. Gör du inte det blir den skriptnamnet med `.myn` utbytt mot `.log` (`a.myn` → `a.log`).
 - Filen töms inte vid varje körning; ny utdata läggs till i slutet.
+- En ny loggfil kan bara läsas av sin ägare, eftersom den innehåller promptar och svar. Standardloggen öppnas inte via en symbolisk länk (en länk som någon lagt bredvid skriptet skulle annars kunna styra om utdatan till en annan fil); en sökväg som anges med `--log` följs även om den är en länk, så `--log /dev/stderr` fungerar.
 - Om loggfilen inte kan öppnas meddelar Mynah det en gång och fortsätter köra utan loggning (att anropa `log()` direkt är då ett körtidsfel).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' avslutar flaggorna: nästa argument är skriptet även om det börjar med '-'
 ```
 
 ## 13. Agenter
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Agenter deklareras före alla andra satser. Varje sort fungerar genom att köra ett kommandoradsprogram, utan att gå via ett skal, så en prompt är säker oavsett vilka tecken den innehåller.
 - På Windows startas ett program som installerats med npm (en `.cmd`-fil) direkt, utan kommandotolken. Alla andra batchfiler körs av kommandotolken, med prompten inom citattecken så att inget tecken i den fungerar som ett kommando; en prompt med radbrytningar kan inte skickas till en sådan fil.
-- Alternativ skrivs som literaler (en sträng, `true`/`false` eller en lista av strängar). Gemensamma: `cmd` (den körbara filen; krävs för `cli`), `args` (extra kommandoradsargument), `model`, `system` (systemprompt), `dir` (arbetsmapp). Endast `claude`: `tools` (tillåtna verktyg), `permission`, `bare`. `cli` har inget alternativ `model`.
+- Alternativ skrivs som literaler (en sträng, `true`/`false` eller en lista av strängar). Gemensamma: `cmd` (den körbara filen; krävs för `cli`), `args` (extra kommandoradsargument), `model`, `system` (systemprompt), `dir` (arbetsmapp). Endast `claude`: `tools` (tillåtna verktyg), `permission`. `cli` har inget alternativ `model`.
 - För de sorter som svarar på standardutdata lägger `-> type` till en JSON Schema-instruktion i slutet av prompten, och JSON-datan extraheras ur den returnerade texten. `system` läggs in före prompten.
 - Om du lämnar namnet i `ask(name)` tomt används standardagenten. Parenteserna kan inte utelämnas.
 - Om du utelämnar `-> type` kommer svaret tillbaka som en sträng. Det returnerade värdet kontrolleras mot typen.

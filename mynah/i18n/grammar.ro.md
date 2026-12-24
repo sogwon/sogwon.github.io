@@ -8,6 +8,7 @@ Aceasta este gramatica completă a limbajului Mynah. Dacă sunteți la început,
 - Un comentariu ține de la `#` până la sfârșitul liniei.
 - Identificatorii pot fi scriși în orice limbă, nu doar cu litere englezești.
 - Apelurile se scriu întotdeauna cu paranteze: `f(x)`, `print(a, b)`, `ask()`.
+- Parantezele, blocurile, adnotările de tip și șirurile din interiorul `${expr}` pot fi imbricate până la 256 de niveluri; o imbricare mai adâncă este o eroare de compilare.
 
 ## 2. Cuvinte rezervate
 
@@ -136,7 +137,7 @@ Apelarea numelui unui tip ca pe o funcție convertește o valoare la acel tip.
 
 ## 11. Metodele listelor și ale dicționarelor
 
-Se apelează doar în forma `target.name(args)`. Toate modifică ținta pe loc.
+Se apelează doar în forma `target.name(args)`. Toate, în afară de `pick`, modifică ținta pe loc.
 
 | Apel | Ce face | Returnează |
 |---|---|---|
@@ -152,10 +153,12 @@ Se apelează doar în forma `target.name(args)`. Toate modifică ținta pe loc.
 | `m.sort_by_value()` | Sortează după valoare (la fel ca `sort()` pe o listă) | `m` |
 | `xs.shift()` | Scoate de la început (doar liste) | Valoarea scoasă (`nil` dacă lista e goală) |
 | `xs.pop()` | Scoate de la sfârșit (doar liste) | Valoarea scoasă (`nil` dacă lista e goală) |
+| `xs.shuffle()` | Pune elementele într-o ordine aleatoare (doar liste) | `xs` |
+| `xs.pick()` | Un element la întâmplare. Lista nu se schimbă (doar liste) | Elementul (`nil` dacă lista e goală) |
 
 - Același nume face același lucru pe liste și pe dicționare: `push` adaugă, `remove` elimină, `sort` sortează.
 - Singurul mod de a pune o singură pereche cheie:valoare într-un dicționar este `m["key"] = value`. Nu există `m.set` sau `m.add`.
-- Toate, în afară de `shift` și `pop`, returnează ținta, deci apelurile pot fi înlănțuite: `m.push({"a": 1}).remove("b")`.
+- Toate, în afară de `shift`, `pop` și `pick`, returnează ținta, deci apelurile pot fi înlănțuite: `m.push({"a": 1}).remove("b")`.
 - Când `push` sau `remove` primește o listă, tratează întotdeauna elementele ei unul câte unul. Pentru a trata lista însăși ca pe un singur element, împachetați-o încă o dată: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` pur și simplu ignoră valorile care lipsesc, cheile care lipsesc și valorile care nu pot fi chei (`nil` și altele). Într-un argument de metodă, cheia este o valoare, deci scrieți-o ca șir: `m.remove("name")`.
 - Ordinea de sortare este valori booleene < numere < șiruri < orice altceva, iar valorile egale își păstrează ordinea inițială. `nil`, listele, dicționarele și funcțiile se adună la sfârșit, în ordinea lor inițială.
@@ -168,7 +171,7 @@ Cazuri care sunt erori la rulare:
 |---|---|
 | `push` | Ținta nu este nici listă, nici dicționar; un dicționar a primit o valoare care nu este dicționar |
 | `remove` `sort` `sort_by_value` | Ținta nu este nici listă, nici dicționar |
-| `shift` `pop` | Ținta nu este o listă |
+| `shift` `pop` `shuffle` `pick` | Ținta nu este o listă |
 
 Un nume de metodă necunoscut, un număr greșit de argumente și `xs.shift` fără paranteze sunt erori de compilare.
 
@@ -187,7 +190,16 @@ Un nume de metodă necunoscut, un număr greșit de argumente și `xs.shift` fă
 | `await(value, ...)` | Așteaptă fiecare `async ask` în așteptare dintre valori, inclusiv pe cele din interiorul listelor și al dicționarelor. Returnează `nil` |
 | `to_json(value)`, `from_json(string)` | Convertește în JSON, citește JSON |
 | `gc()` | Rulează GC imediat |
+| `time()` | Ora curentă în secunde de la 1970-01-01 UTC, cu zecimale. Continuă să avanseze în timpul `sleep` și `ask`, deci folosiți-o pentru a măsura cât a durat ceva |
+| `date()`, `date(format)`, `date(format, time)` | Data și ora locale ca șir, acum sau la momentul dat (în secunde, ca de la `time()`): `"2026-12-21 14:05:09"`. Formatul folosește conversiile strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` nu este permis) |
+| `datetime()`, `datetime(time)` | Data și ora locale împărțite într-un dicționar: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` este de la 1 (luni) la 7 (duminică); `yearday` este 1 pe 1 ianuarie |
+| `timestamp(map)` | Inversul lui `datetime`: din dicționar în secunde. `year` este obligatoriu; `month` și `day` sunt implicit 1, restul 0. Valorile din afara intervalului se reportează: `"month": 13` este ianuarie al anului următor. `weekday` și `yearday` sunt ignorate; orice altă cheie este o eroare |
+| `parse_date(string)` | Citește `"2026-12-22"`, `"2026-12-22 14:05"` sau `"2026-12-22 14:05:09"` (merge și `T` în locul spațiului) ca oră locală și returnează secundele. `nil` dacă textul are altă formă sau indică o zi care nu există |
+| `rand()`, `rand(a, b)` | Un număr aleator de la 0 până la 1 (fără 1); un număr întreg aleator de la `a` la `b`, ambele incluse. Nu este pentru parole sau chei |
+| `seed(n)` | Fixează secvența aleatoare cu un număr întreg, astfel încât o rulare să poată fi repetată. Aceeași sămânță dă aceleași numere pe orice sistem de operare. Fără ea, fiecare rulare diferă |
 | `clock()` `sqrt(x)` `floor(x)` | Timpul de procesor folosit de program (secunde), rădăcina pătrată, rotunjire în jos |
+
+Orele sunt numere: secunde de la 1970-01-01 UTC. Adunați secunde pentru a muta o oră (`time() + 86400` este cu o zi mai târziu); pentru a păstra aceeași oră de pe ceas la trecerea la ora de vară sau de iarnă, treceți printr-un dicționar: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Funcționează orele din 1970 până în 3000; celelalte sunt o eroare la rulare (`parse_date` returnează `nil`).
 
 ### Fișierul jurnal
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Fiecare rulare începe cu `# script-file-name` și `(yyyy-mm-dd hh:mm:ss start)` și se termină cu `(yyyy-mm-dd hh:mm:ss end)`, cu linii goale între ele. Linia de sfârșit este scrisă chiar și când rularea se termină cu o eroare.
 - Fișierul jurnal se stabilește la lansare cu `--log path`. Dacă nu o faceți, este numele scriptului cu `.myn` înlocuit de `.log` (`a.myn` → `a.log`).
 - Fișierul nu este golit la fiecare rulare; ieșirea nouă este adăugată la sfârșit.
+- Un fișier jurnal nou poate fi citit doar de proprietarul lui, deoarece conține prompturi și răspunsuri. Jurnalul implicit nu este deschis printr-o legătură simbolică (altfel, o legătură plasată lângă script ar putea redirecționa ieșirea în alt fișier); o cale dată cu `--log` este urmată chiar dacă este o legătură, deci `--log /dev/stderr` funcționează.
 - Dacă fișierul jurnal nu poate fi deschis, Mynah anunță acest lucru o dată și continuă să ruleze fără jurnalizare (apelarea directă a lui `log()` este atunci o eroare la rulare).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' încheie opțiunile: următorul argument este scriptul chiar dacă începe cu '-'
 ```
 
 ## 13. Agenți
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Agenții se declară înaintea oricărei alte instrucțiuni. Fiecare tip funcționează rulând un program în linie de comandă, fără a trece printr-un shell, așa că un prompt este sigur indiferent ce caractere conține.
 - Pe Windows, un program instalat cu npm (un fișier `.cmd`) este pornit direct, fără linia de comandă a sistemului. Orice alt fișier batch este rulat de linia de comandă a sistemului, cu promptul pus între ghilimele astfel încât niciun caracter din el să nu acționeze ca o comandă; un prompt cu sfârșituri de linie nu poate fi transmis unui asemenea fișier.
-- Opțiunile se scriu ca literali (un șir, `true`/`false` sau o listă de șiruri). Comune: `cmd` (executabilul; obligatorie pentru `cli`), `args` (argumente suplimentare în linia de comandă), `model`, `system` (promptul de sistem), `dir` (directorul de lucru). Doar pentru `claude`: `tools` (instrumentele permise), `permission`, `bare`. `cli` nu are opțiunea `model`.
+- Opțiunile se scriu ca literali (un șir, `true`/`false` sau o listă de șiruri). Comune: `cmd` (executabilul; obligatorie pentru `cli`), `args` (argumente suplimentare în linia de comandă), `model`, `system` (promptul de sistem), `dir` (directorul de lucru). Doar pentru `claude`: `tools` (instrumentele permise), `permission`. `cli` nu are opțiunea `model`.
 - Pentru tipurile care răspund pe ieșirea standard, `-> type` adaugă la sfârșitul promptului o instrucțiune JSON Schema, iar JSON-ul este extras din textul returnat. `system` este pus înaintea promptului.
 - Dacă lăsați gol numele din `ask(name)`, se folosește agentul implicit. Parantezele nu pot fi omise.
 - Dacă omiteți `-> type`, răspunsul vine ca șir. Valoarea returnată este verificată față de tip.

@@ -330,6 +330,17 @@ let name = input("Name: ")           # wczytuje jeden wiersz jako ciąg znaków
 let age = int(input("Age: "))        # konwersja, aby użyć tego jako liczby
 log("received", name, age)           # zapis tylko do pliku logu, nie na ekran
 sleep(0.5)                           # pauza na 0.5 sekundy
+print(date())                        # "2026-12-21 14:05:09", lokalna data i godzina
+print(date("%Y/%m/%d"))              # "2026/12/21" (format strftime)
+let started = time()                 # sekundy od 1970 roku, z częścią ułamkową
+print("took", time() - started, "s") # w odróżnieniu od clock() liczy też czas oczekiwania
+let due = parse_date("2026-12-31")   # sekundy albo nil, jeśli to nie jest data
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 poniedziałek ... 7 niedziela
+let dice = rand(1, 6)                # liczba całkowita od 1 do 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # losowa kolejność, w miejscu
+print(team.pick())                   # jeden losowy element
 ```
 
 Gdy wejście się skończy, `input()` zwraca `nil`. Aby wczytać tekst przekazany potokiem (`cat notes.txt | ./mynah count.myn`), czytaj do tego momentu:

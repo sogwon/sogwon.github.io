@@ -330,6 +330,17 @@ let name = input("Name: ")           # baca satu baris sebagai string
 let age = int(input("Age: "))        # konversi agar bisa dipakai sebagai angka
 log("received", name, age)           # tulis hanya ke file log, tidak ke layar
 sleep(0.5)                           # jeda selama 0.5 detik
+print(date())                        # "2026-12-21 14:05:09", tanggal dan waktu lokal
+print(date("%Y/%m/%d"))              # "2026/12/21" (format strftime)
+let started = time()                 # detik sejak 1970, dengan pecahan
+print("took", time() - started, "s") # berbeda dari clock(), waktu menunggu ikut dihitung
+let due = parse_date("2026-12-31")   # detik, atau nil jika bukan tanggal
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 Senin ... 7 Minggu
+let dice = rand(1, 6)                # bilangan bulat dari 1 sampai 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # urutan acak, langsung pada list-nya
+print(team.pick())                   # satu elemen acak
 ```
 
 Saat input habis, `input()` mengembalikan `nil`. Untuk membaca teks yang dikirim lewat pipe (`cat notes.txt | ./mynah count.myn`), baca sampai saat itu:

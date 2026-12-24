@@ -8,6 +8,7 @@ Voici la grammaire complète du langage Mynah. Si vous débutez, commencez par l
 - Un commentaire va de `#` jusqu'à la fin de la ligne.
 - Les identifiants peuvent être écrits dans n'importe quelle langue, pas seulement avec les lettres de l'alphabet anglais.
 - Les appels prennent toujours des parenthèses : `f(x)`, `print(a, b)`, `ask()`.
+- Les parenthèses et crochets, les blocs, les annotations de type et les chaînes à l'intérieur de `${expr}` peuvent être imbriqués jusqu'à 256 niveaux ; au-delà, c'est une erreur de compilation.
 
 ## 2. Mots réservés
 
@@ -136,7 +137,7 @@ Appeler un nom de type comme une fonction convertit une valeur dans ce type.
 
 ## 11. Méthodes des listes et des dictionnaires
 
-Elles ne s'appellent que sous la forme `target.name(args)`. Toutes modifient directement la cible, sans en créer de copie.
+Elles ne s'appellent que sous la forme `target.name(args)`. Toutes sauf `pick` modifient directement la cible, sans en créer de copie.
 
 | Appel | Ce que fait la méthode | Renvoie |
 |---|---|---|
@@ -152,10 +153,12 @@ Elles ne s'appellent que sous la forme `target.name(args)`. Toutes modifient dir
 | `m.sort_by_value()` | Trie par valeur (comme `sort()` sur une liste) | `m` |
 | `xs.shift()` | Retire au début (listes uniquement) | La valeur retirée (`nil` si la liste est vide) |
 | `xs.pop()` | Retire à la fin (listes uniquement) | La valeur retirée (`nil` si la liste est vide) |
+| `xs.shuffle()` | Met les éléments dans un ordre aléatoire (listes uniquement) | `xs` |
+| `xs.pick()` | Un élément au hasard. La liste ne change pas (listes uniquement) | L'élément (`nil` si la liste est vide) |
 
 - Le même nom fait le même travail sur les listes et les dictionnaires : `push` ajoute, `remove` retire, `sort` trie.
 - La seule façon de placer une seule paire clé:valeur dans un dictionnaire est `m["key"] = value`. Il n'y a ni `m.set` ni `m.add`.
-- Toutes sauf `shift` et `pop` renvoient la cible, les appels peuvent donc s'enchaîner : `m.push({"a": 1}).remove("b")`.
+- Toutes sauf `shift`, `pop` et `pick` renvoient la cible, les appels peuvent donc s'enchaîner : `m.push({"a": 1}).remove("b")`.
 - Quand `push` ou `remove` reçoit une liste, la méthode traite toujours ses éléments un par un. Pour traiter la liste elle-même comme un seul élément, entourez-la une fois de plus : `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` ignore simplement les valeurs absentes, les clés absentes et les valeurs qui ne peuvent pas servir de clés (`nil`, etc.). Dans un argument de méthode, une clé est une valeur ; écrivez-la donc comme une chaîne : `m.remove("name")`.
 - L'ordre de tri est booléens < nombres < chaînes < tout le reste, et les valeurs égales conservent leur ordre d'origine. `nil`, les listes, les dictionnaires et les fonctions se regroupent à la fin dans leur ordre d'origine.
@@ -168,7 +171,7 @@ Cas qui provoquent une erreur d'exécution :
 |---|---|
 | `push` | La cible n'est ni une liste ni un dictionnaire ; un dictionnaire a reçu une valeur qui n'est pas un dictionnaire |
 | `remove` `sort` `sort_by_value` | La cible n'est ni une liste ni un dictionnaire |
-| `shift` `pop` | La cible n'est pas une liste |
+| `shift` `pop` `shuffle` `pick` | La cible n'est pas une liste |
 
 Un nom de méthode inconnu, un nombre d'arguments incorrect et `xs.shift` sans parenthèses sont des erreurs de compilation.
 
@@ -187,7 +190,16 @@ Un nom de méthode inconnu, un nombre d'arguments incorrect et `xs.shift` sans p
 | `await(value, ...)` | Attend tous les `async ask` en attente parmi les valeurs, y compris ceux qui se trouvent dans des listes et des dictionnaires. Renvoie `nil` |
 | `to_json(value)`, `from_json(string)` | Convertit en JSON, lit du JSON |
 | `gc()` | Lance le GC tout de suite |
+| `time()` | L'heure actuelle en secondes depuis le 1970-01-01 UTC, avec décimales. Continue d'avancer pendant `sleep` et `ask` : à utiliser pour mesurer une durée |
+| `date()`, `date(format)`, `date(format, time)` | Date et heure locales sous forme de chaîne, maintenant ou à l'instant donné (en secondes, comme avec `time()`) : `"2026-12-21 14:05:09"`. Le format utilise les conversions de strftime : `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` n'est pas autorisé) |
+| `datetime()`, `datetime(time)` | Date et heure locales réparties dans un dictionnaire : `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` va de 1 (lundi) à 7 (dimanche) ; `yearday` vaut 1 le 1er janvier |
+| `timestamp(map)` | L'inverse de `datetime` : d'un dictionnaire vers des secondes. `year` est obligatoire ; `month` et `day` valent 1 par défaut, le reste 0. Les valeurs hors limites sont reportées : `"month": 13` est janvier de l'année suivante. `weekday` et `yearday` sont ignorés ; toute autre clé est une erreur |
+| `parse_date(string)` | Lit `"2026-12-22"`, `"2026-12-22 14:05"` ou `"2026-12-22 14:05:09"` (`T` à la place de l'espace convient aussi) comme heure locale et renvoie les secondes. `nil` si le texte a une autre forme ou désigne un jour qui n'existe pas |
+| `rand()`, `rand(a, b)` | Un nombre aléatoire de 0 à 1 (1 non compris) ; un entier aléatoire de `a` à `b`, tous deux compris. Ne convient pas aux mots de passe ni aux clés |
+| `seed(n)` | Fixe la suite aléatoire avec un entier, pour pouvoir reproduire une exécution. La même graine donne les mêmes nombres sur tous les systèmes. Sans elle, chaque exécution est différente |
 | `clock()` `sqrt(x)` `floor(x)` | Temps CPU utilisé par le programme (secondes), racine carrée, arrondi à l'entier inférieur |
+
+Les heures sont des nombres : des secondes depuis le 1970-01-01 UTC. Ajoutez des secondes pour déplacer une heure (`time() + 86400` est un jour plus tard) ; pour garder la même heure d'horloge lors d'un passage à l'heure d'été ou d'hiver, passez par un dictionnaire : `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Les heures de 1970 à 3000 fonctionnent ; les autres sont une erreur d'exécution (`parse_date` renvoie `nil`).
 
 ### Fichier journal
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Chaque exécution commence par `# script-file-name` et `(yyyy-mm-dd hh:mm:ss start)` et se termine par `(yyyy-mm-dd hh:mm:ss end)`, avec des lignes vides entre les deux. La ligne de fin est écrite même quand l'exécution se termine par une erreur.
 - Le fichier journal se définit avec `--log path` au lancement. Sinon, c'est le nom du script dans lequel `.myn` est remplacé par `.log` (`a.myn` → `a.log`).
 - Le fichier n'est pas vidé à chaque exécution ; la nouvelle sortie est ajoutée à la fin.
+- Un nouveau fichier journal n'est lisible que par son propriétaire, car il contient des prompts et des réponses. Le journal par défaut n'est pas ouvert à travers un lien symbolique (un lien placé à côté du script pourrait sinon détourner la sortie vers un autre fichier) ; un chemin donné avec `--log` est suivi même si c'est un lien, donc `--log /dev/stderr` fonctionne.
 - Si le fichier journal ne peut pas être ouvert, Mynah le signale une fois et poursuit l'exécution sans journaliser (appeler `log()` directement est alors une erreur d'exécution).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' termine les options : l'argument suivant est le script même s'il commence par '-'
 ```
 
 ## 13. Agents
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Les agents se déclarent avant toute autre instruction. Chaque genre fonctionne en exécutant un programme en ligne de commande, sans passer par un shell ; un prompt est donc sûr quels que soient les caractères qu'il contient.
 - Sous Windows, un programme installé avec npm (un fichier `.cmd`) est lancé directement, sans l'invite de commandes. Tout autre fichier batch est exécuté par l'invite de commandes, le prompt étant mis entre guillemets pour qu'aucun de ses caractères n'agisse comme une commande ; un prompt contenant des sauts de ligne ne peut pas être passé à un tel fichier.
-- Les options s'écrivent sous forme de littéraux (une chaîne, `true`/`false` ou une liste de chaînes). Communes : `cmd` (l'exécutable ; obligatoire pour `cli`), `args` (arguments supplémentaires de la ligne de commande), `model`, `system` (prompt système), `dir` (dossier de travail). Pour `claude` uniquement : `tools` (outils autorisés), `permission`, `bare`. `cli` n'a pas d'option `model`.
+- Les options s'écrivent sous forme de littéraux (une chaîne, `true`/`false` ou une liste de chaînes). Communes : `cmd` (l'exécutable ; obligatoire pour `cli`), `args` (arguments supplémentaires de la ligne de commande), `model`, `system` (prompt système), `dir` (dossier de travail). Pour `claude` uniquement : `tools` (outils autorisés), `permission`. `cli` n'a pas d'option `model`.
 - Pour les genres qui répondent sur la sortie standard, `-> type` ajoute à la fin du prompt une consigne contenant le JSON Schema, et le JSON est extrait du texte renvoyé. `system` est placé avant le prompt.
 - Si vous laissez vide le nom dans `ask(name)`, l'agent par défaut est utilisé. Les parenthèses ne peuvent pas être omises.
 - Si vous omettez `-> type`, la réponse revient sous forme de chaîne. La valeur renvoyée est vérifiée par rapport au type.

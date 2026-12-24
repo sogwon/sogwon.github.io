@@ -330,6 +330,17 @@ let name = input("Name: ")           # baca satu baris sebagai rentetan
 let age = int(input("Age: "))        # tukar untuk digunakan sebagai nombor
 log("received", name, age)           # tulis ke fail log sahaja, bukan ke skrin
 sleep(0.5)                           # jeda selama 0.5 saat
+print(date())                        # "2026-12-21 14:05:09", tarikh dan masa tempatan
+print(date("%Y/%m/%d"))              # "2026/12/21" (format strftime)
+let started = time()                 # saat sejak 1970, dengan pecahan
+print("took", time() - started, "s") # tidak seperti clock(), masa menunggu turut dikira
+let due = parse_date("2026-12-31")   # saat, atau nil jika bukan tarikh
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 Isnin ... 7 Ahad
+let dice = rand(1, 6)                # integer dari 1 hingga 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # tertib rawak, terus pada senarai
+print(team.pick())                   # satu elemen rawak
 ```
 
 Apabila input habis, `input()` memulangkan `nil`. Untuk membaca teks yang dihantar melalui paip (`cat notes.txt | ./mynah count.myn`), baca sehingga itu:

@@ -8,6 +8,7 @@ Dit is de volledige grammatica van de taal Mynah. Ben je nieuw, begin dan met de
 - Commentaar loopt van `#` tot het einde van de regel.
 - Identifiers mogen in elke taal worden geschreven, niet alleen met Engelse letters.
 - Aanroepen krijgen altijd haakjes: `f(x)`, `print(a, b)`, `ask()`.
+- Haakjes, blokken, typeannotaties en strings binnen `${expr}` kunnen tot 256 niveaus diep worden genest; diepere nesting is een compileerfout.
 
 ## 2. Gereserveerde woorden
 
@@ -136,7 +137,7 @@ Een typenaam aanroepen als een functie zet een waarde om naar dat type.
 
 ## 11. Methoden van lijsten en maps
 
-Je roept ze alleen aan in de vorm `target.name(args)`. Ze wijzigen allemaal het doel zelf.
+Je roept ze alleen aan in de vorm `target.name(args)`. Ze wijzigen allemaal, behalve `pick`, het doel zelf.
 
 | Aanroep | Wat het doet | Geeft terug |
 |---|---|---|
@@ -152,10 +153,12 @@ Je roept ze alleen aan in de vorm `target.name(args)`. Ze wijzigen allemaal het 
 | `m.sort_by_value()` | Sorteren op waarde (hetzelfde als `sort()` op een lijst) | `m` |
 | `xs.shift()` | Van het begin verwijderen (alleen lijsten) | De verwijderde waarde (`nil` als de lijst leeg is) |
 | `xs.pop()` | Van het einde verwijderen (alleen lijsten) | De verwijderde waarde (`nil` als de lijst leeg is) |
+| `xs.shuffle()` | De elementen in willekeurige volgorde zetten (alleen lijsten) | `xs` |
+| `xs.pick()` | Een willekeurig element. De lijst verandert niet (alleen lijsten) | Het element (`nil` als de lijst leeg is) |
 
 - Dezelfde naam doet hetzelfde bij lijsten en maps: `push` voegt toe, `remove` verwijdert, `sort` sorteert.
 - De enige manier om één paar sleutel:waarde in een map te zetten is `m["key"] = value`. `m.set` of `m.add` bestaat niet.
-- Alles behalve `shift` en `pop` geeft het doel terug, dus je kunt aanroepen aan elkaar rijgen: `m.push({"a": 1}).remove("b")`.
+- Alles behalve `shift`, `pop` en `pick` geeft het doel terug, dus je kunt aanroepen aan elkaar rijgen: `m.push({"a": 1}).remove("b")`.
 - Als `push` of `remove` een lijst krijgt, worden altijd de elementen daarin een voor een verwerkt. Om de lijst zelf als één element te behandelen, zet je er nog een paar haken omheen: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` slaat ontbrekende waarden, ontbrekende sleutels en waarden die geen sleutel kunnen zijn (`nil` enzovoort) gewoon over. In een methodeargument is een sleutel een waarde, dus schrijf hem als string: `m.remove("name")`.
 - De sorteervolgorde is booleaanse waarden < getallen < strings < al het andere, en gelijke waarden behouden hun oorspronkelijke volgorde. `nil`, lijsten, maps en functies komen aan het einde, in hun oorspronkelijke volgorde.
@@ -168,7 +171,7 @@ Gevallen die een runtimefout geven:
 |---|---|
 | `push` | Het doel is geen lijst en geen map; een map kreeg een waarde die geen map is |
 | `remove` `sort` `sort_by_value` | Het doel is geen lijst en geen map |
-| `shift` `pop` | Het doel is geen lijst |
+| `shift` `pop` `shuffle` `pick` | Het doel is geen lijst |
 
 Een onbekende methodenaam, een verkeerd aantal argumenten en `xs.shift` zonder haakjes zijn compileerfouten.
 
@@ -187,7 +190,16 @@ Een onbekende methodenaam, een verkeerd aantal argumenten en `xs.shift` zonder h
 | `await(value, ...)` | Wachten op elke openstaande `async ask` tussen de waarden, ook die binnen lijsten en maps. Geeft `nil` terug |
 | `to_json(value)`, `from_json(string)` | Omzetten naar JSON, JSON lezen |
 | `gc()` | De GC meteen uitvoeren |
+| `time()` | De huidige tijd in seconden sinds 1970-01-01 UTC, met decimalen. Loopt door tijdens `sleep` en `ask`, dus gebruik dit om te meten hoelang iets duurde |
+| `date()`, `date(format)`, `date(format, time)` | Lokale datum en tijd als string, nu of op dat moment (seconden, zoals van `time()`): `"2026-12-21 14:05:09"`. De opmaak gebruikt strftime-conversies: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` is niet toegestaan) |
+| `datetime()`, `datetime(time)` | Lokale datum en tijd opgesplitst in een map: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` loopt van 1 (maandag) tot 7 (zondag); `yearday` is 1 op 1 januari |
+| `timestamp(map)` | Het omgekeerde van `datetime`: van een map naar seconden. `year` is verplicht; `month` en `day` zijn standaard 1, de rest 0. Waarden buiten het bereik schuiven door: `"month": 13` is januari van het volgende jaar. `weekday` en `yearday` worden genegeerd; elke andere sleutel is een fout |
+| `parse_date(string)` | `"2026-12-22"`, `"2026-12-22 14:05"` of `"2026-12-22 14:05:09"` (`T` in plaats van de spatie mag ook) lezen als lokale tijd en de seconden teruggeven. `nil` als de tekst een andere vorm heeft of een dag noemt die niet bestaat |
+| `rand()`, `rand(a, b)` | Een willekeurig getal van 0 tot 1 (1 niet inbegrepen); een willekeurig geheel getal van `a` tot en met `b`. Niet voor wachtwoorden of sleutels |
+| `seed(n)` | De willekeurige reeks vastzetten met een geheel getal, zodat een uitvoering kan worden herhaald. Dezelfde seed geeft op elk besturingssysteem dezelfde getallen. Zonder seed is elke uitvoering anders |
 | `clock()` `sqrt(x)` `floor(x)` | CPU-tijd die het programma heeft gebruikt (seconden), vierkantswortel, naar beneden afronden |
+
+Tijden zijn getallen: seconden sinds 1970-01-01 UTC. Tel er seconden bij op om een tijd te verschuiven (`time() + 86400` is een dag later); om bij een overgang van zomer- of wintertijd dezelfde kloktijd te houden, ga je via een map: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Tijden van 1970 tot 3000 werken; andere zijn een runtimefout (`parse_date` geeft `nil` terug).
 
 ### Logbestand
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Elke uitvoering begint met `# script-file-name` en `(yyyy-mm-dd hh:mm:ss start)` en eindigt met `(yyyy-mm-dd hh:mm:ss end)`, met lege regels ertussen. De eindregel wordt ook geschreven als de uitvoering met een fout eindigt.
 - Het logbestand stel je bij het starten in met `--log path`. Doe je dat niet, dan is het de scriptnaam waarin `.myn` is vervangen door `.log` (`a.myn` → `a.log`).
 - Het bestand wordt niet bij elke uitvoering geleegd; nieuwe uitvoer wordt aan het einde toegevoegd.
+- Een nieuw logbestand is alleen leesbaar voor de eigenaar, omdat er prompts en antwoorden in staan. Het standaardlogbestand wordt niet via een symbolische link geopend (een link die naast het script is geplaatst, zou de uitvoer anders naar een ander bestand kunnen omleiden); een pad dat met `--log` is opgegeven, wordt ook gevolgd als het een link is, dus `--log /dev/stderr` werkt.
 - Als het logbestand niet kan worden geopend, meldt Mynah dat één keer en draait het verder zonder logging (`log()` rechtstreeks aanroepen is dan een runtimefout).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' beëindigt de opties: het volgende argument is het script, ook als het met '-' begint
 ```
 
 ## 13. Agents
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Agents worden vóór elk ander statement gedeclareerd. Elke soort werkt door een opdrachtregelprogramma uit te voeren, zonder tussenkomst van een shell, dus een prompt is veilig, welke tekens die ook bevat.
 - Op Windows wordt een met npm geïnstalleerd programma (een `.cmd`-bestand) rechtstreeks gestart, zonder de opdrachtprompt. Elk ander batchbestand wordt door de opdrachtprompt uitgevoerd, met de prompt tussen aanhalingstekens zodat geen enkel teken erin als opdracht werkt; een prompt met regeleinden kan niet aan zo'n bestand worden doorgegeven.
-- Opties schrijf je als literalen (een string, `true`/`false` of een lijst van strings). Algemeen: `cmd` (het uitvoerbare bestand; verplicht voor `cli`), `args` (extra opdrachtregelargumenten), `model`, `system` (systeemprompt), `dir` (werkmap). Alleen voor `claude`: `tools` (toegestane tools), `permission`, `bare`. `cli` heeft geen optie `model`.
+- Opties schrijf je als literalen (een string, `true`/`false` of een lijst van strings). Algemeen: `cmd` (het uitvoerbare bestand; verplicht voor `cli`), `args` (extra opdrachtregelargumenten), `model`, `system` (systeemprompt), `dir` (werkmap). Alleen voor `claude`: `tools` (toegestane tools), `permission`. `cli` heeft geen optie `model`.
 - Bij de soorten die via de standaarduitvoer antwoorden, voegt `-> type` een JSON Schema-instructie toe aan het einde van de prompt, en de JSON wordt uit de teruggegeven tekst gehaald. `system` wordt vóór de prompt geplaatst.
 - Als je de naam in `ask(name)` leeg laat, wordt de standaardagent gebruikt. De haakjes kun je niet weglaten.
 - Als je `-> type` weglaat, komt het antwoord terug als string. De teruggegeven waarde wordt tegen het type gecontroleerd.

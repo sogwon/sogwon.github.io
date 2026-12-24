@@ -8,6 +8,7 @@ Ini tata bahasa lengkap bahasa Mynah. Jika Anda baru, mulailah dari [panduan](gu
 - Komentar berlaku dari `#` sampai akhir baris.
 - Identifier boleh ditulis dalam bahasa apa pun, tidak hanya dengan huruf bahasa Inggris.
 - Pemanggilan selalu memakai tanda kurung: `f(x)`, `print(a, b)`, `ask()`.
+- Tanda kurung, blok, anotasi tipe, dan string di dalam `${expr}` bisa disarangkan hingga 256 tingkat; lebih dalam dari itu adalah error kompilasi.
 
 ## 2. Kata tercadang
 
@@ -136,7 +137,7 @@ Memanggil nama tipe seperti fungsi mengonversi nilai ke tipe itu.
 
 ## 11. Metode list dan map
 
-Metode hanya dipanggil dengan bentuk `target.name(args)`. Semuanya mengubah target secara langsung.
+Metode hanya dipanggil dengan bentuk `target.name(args)`. Semuanya, kecuali `pick`, mengubah target secara langsung.
 
 | Pemanggilan | Kegunaan | Mengembalikan |
 |---|---|---|
@@ -152,10 +153,12 @@ Metode hanya dipanggil dengan bentuk `target.name(args)`. Semuanya mengubah targ
 | `m.sort_by_value()` | Mengurutkan berdasarkan nilai (sama seperti `sort()` pada list) | `m` |
 | `xs.shift()` | Mengambil dari depan (khusus list) | Nilai yang diambil (`nil` jika kosong) |
 | `xs.pop()` | Mengambil dari akhir (khusus list) | Nilai yang diambil (`nil` jika kosong) |
+| `xs.shuffle()` | Mengacak urutan elemen (khusus list) | `xs` |
+| `xs.pick()` | Satu elemen acak. List tidak berubah (khusus list) | Elemen itu (`nil` jika kosong) |
 
 - Nama yang sama melakukan hal yang sama pada list dan map: `push` menambah, `remove` menghapus, `sort` mengurutkan.
 - Satu-satunya cara memasukkan satu pasangan kunci:nilai ke map adalah `m["key"] = value`. Tidak ada `m.set` atau `m.add`.
-- Semua metode selain `shift` dan `pop` mengembalikan targetnya, jadi pemanggilan bisa dirangkai: `m.push({"a": 1}).remove("b")`.
+- Semua metode selain `shift`, `pop`, dan `pick` mengembalikan targetnya, jadi pemanggilan bisa dirangkai: `m.push({"a": 1}).remove("b")`.
 - Jika `push` atau `remove` diberi list, elemen di dalamnya selalu diproses satu per satu. Untuk memperlakukan list itu sendiri sebagai satu elemen, bungkus sekali lagi: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` melewati begitu saja nilai yang tidak ada, kunci yang tidak ada, dan nilai yang tidak bisa menjadi kunci (`nil` dan sebagainya). Dalam argumen metode, kunci adalah nilai, jadi tulis sebagai string: `m.remove("name")`.
 - Urutan pengurutannya adalah boolean < angka < string < lainnya, dan nilai yang sama mempertahankan urutan aslinya. `nil`, list, map, dan fungsi berkumpul di akhir dalam urutan aslinya.
@@ -168,7 +171,7 @@ Kasus yang merupakan error runtime:
 |---|---|
 | `push` | Targetnya bukan list maupun map; map diberi nilai yang bukan map |
 | `remove` `sort` `sort_by_value` | Targetnya bukan list maupun map |
-| `shift` `pop` | Targetnya bukan list |
+| `shift` `pop` `shuffle` `pick` | Targetnya bukan list |
 
 Nama metode yang tidak dikenal, jumlah argumen yang salah, dan `xs.shift` tanpa tanda kurung adalah error kompilasi.
 
@@ -187,7 +190,16 @@ Nama metode yang tidak dikenal, jumlah argumen yang salah, dan `xs.shift` tanpa 
 | `await(value, ...)` | Menunggu setiap `async ask` yang tertunda di antara nilai-nilai itu, termasuk yang ada di dalam list dan map. Mengembalikan `nil` |
 | `to_json(value)`, `from_json(string)` | Mengonversi ke JSON, membaca JSON |
 | `gc()` | Langsung menjalankan GC |
+| `time()` | Waktu saat ini dalam detik sejak 1970-01-01 UTC, dengan pecahan. Tetap berjalan selama `sleep` dan `ask`, jadi gunakan ini untuk mengukur lamanya sesuatu |
+| `date()`, `date(format)`, `date(format, time)` | Tanggal dan waktu lokal sebagai string, saat ini atau pada waktu tersebut (dalam detik, seperti dari `time()`): `"2026-12-21 14:05:09"`. Formatnya memakai konversi strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (`%Z` tidak diperbolehkan) |
+| `datetime()`, `datetime(time)` | Tanggal dan waktu lokal yang dipecah menjadi map: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` bernilai 1 (Senin) sampai 7 (Minggu); `yearday` bernilai 1 pada 1 Januari |
+| `timestamp(map)` | Kebalikan dari `datetime`: dari map ke detik. `year` wajib; `month` dan `day` secara default 1, sisanya 0. Nilai di luar rentang diteruskan ke satuan berikutnya: `"month": 13` adalah Januari tahun berikutnya. `weekday` dan `yearday` diabaikan; kunci lain apa pun adalah error |
+| `parse_date(string)` | Membaca `"2026-12-22"`, `"2026-12-22 14:05"`, atau `"2026-12-22 14:05:09"` (`T` sebagai pengganti spasi juga bisa) sebagai waktu lokal dan mengembalikan detiknya. `nil` jika teksnya berbentuk lain atau menyebut hari yang tidak ada |
+| `rand()`, `rand(a, b)` | Angka acak dari 0 sampai 1 (tidak termasuk 1); bilangan bulat acak dari `a` sampai `b`, keduanya termasuk. Bukan untuk kata sandi atau kunci |
+| `seed(n)` | Menetapkan urutan acak dengan sebuah bilangan bulat, agar suatu eksekusi bisa diulang. Seed yang sama memberi angka yang sama di setiap OS. Tanpa ini, setiap eksekusi berbeda |
 | `clock()` `sqrt(x)` `floor(x)` | Waktu CPU yang dipakai program (detik), akar kuadrat, pembulatan ke bawah |
+
+Waktu adalah angka: detik sejak 1970-01-01 UTC. Tambahkan detik untuk menggeser waktu (`time() + 86400` adalah satu hari kemudian); untuk mempertahankan jam yang sama saat melewati pergantian waktu musim panas, gunakan map: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Waktu dari tahun 1970 sampai 3000 bisa dipakai; selain itu adalah error runtime (`parse_date` mengembalikan `nil`).
 
 ### File log
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Setiap kali dijalankan, log diawali `# script-file-name` dan `(yyyy-mm-dd hh:mm:ss start)` lalu diakhiri `(yyyy-mm-dd hh:mm:ss end)`, dengan baris kosong di antaranya. Baris end tetap ditulis meskipun program berakhir dengan error.
 - File log ditentukan dengan `--log path` saat menjalankan. Jika tidak, namanya adalah nama skrip dengan `.myn` diganti `.log` (`a.myn` → `a.log`).
 - File tidak dikosongkan setiap kali dijalankan; output baru ditambahkan di akhir.
+- File log baru hanya bisa dibaca pemiliknya, karena berisi prompt dan jawaban. Log default tidak dibuka melalui symbolic link (jika dibuka, link yang ditanam di sebelah skrip bisa mengalihkan output ke file lain); path yang diberikan dengan `--log` tetap diikuti meskipun berupa link, jadi `--log /dev/stderr` bisa dipakai.
 - Jika file log tidak bisa dibuka, Mynah melaporkannya sekali lalu tetap berjalan tanpa log (memanggil `log()` secara langsung saat itu adalah error runtime).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' mengakhiri opsi: argumen berikutnya adalah skrip meskipun diawali '-'
 ```
 
 ## 13. Agen
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Agen dideklarasikan sebelum pernyataan lain apa pun. Setiap jenis bekerja dengan menjalankan program baris perintah, tanpa melalui shell, sehingga prompt aman apa pun karakter yang dikandungnya.
 - Di Windows, program yang dipasang dengan npm (file `.cmd`) dijalankan langsung, tanpa command prompt. File batch lainnya dijalankan oleh command prompt, dengan prompt diapit tanda kutip sehingga tidak ada karakter di dalamnya yang bertindak sebagai perintah; prompt yang mengandung baris baru tidak dapat diteruskan ke file seperti itu.
-- Opsi ditulis sebagai literal (string, `true`/`false`, atau list string). Umum: `cmd` (file yang dieksekusi; wajib untuk `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (prompt sistem), `dir` (direktori kerja). Khusus `claude`: `tools` (tool yang diizinkan), `permission`, `bare`. `cli` tidak punya opsi `model`.
+- Opsi ditulis sebagai literal (string, `true`/`false`, atau list string). Umum: `cmd` (file yang dieksekusi; wajib untuk `cli`), `args` (argumen baris perintah tambahan), `model`, `system` (prompt sistem), `dir` (direktori kerja). Khusus `claude`: `tools` (tool yang diizinkan), `permission`. `cli` tidak punya opsi `model`.
 - Untuk jenis yang menjawab lewat output standar, `-> type` menambahkan instruksi JSON Schema di akhir prompt, dan JSON-nya diekstrak dari teks yang dikembalikan. `system` ditambahkan di awal prompt.
 - Jika nama pada `ask(name)` dikosongkan, agen default yang dipakai. Tanda kurungnya tidak boleh dihilangkan.
 - Jika `-> type` dihilangkan, jawaban kembali sebagai string. Nilai yang dikembalikan diperiksa terhadap tipenya.

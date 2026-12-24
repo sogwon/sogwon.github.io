@@ -330,6 +330,17 @@ let name = input("Name: ")           # přečte jeden řádek jako řetězec
 let age = int(input("Age: "))        # převod, aby šla použít jako číslo
 log("received", name, age)           # zapíše jen do souboru logu, ne na obrazovku
 sleep(0.5)                           # pauza 0.5 sekundy
+print(date())                        # "2026-12-21 14:05:09", místní datum a čas
+print(date("%Y/%m/%d"))              # "2026/12/21" (formát strftime)
+let started = time()                 # sekundy od roku 1970, včetně desetinné části
+print("took", time() - started, "s") # na rozdíl od clock() počítá i dobu čekání
+let due = parse_date("2026-12-31")   # sekundy, nebo nil, když to není datum
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 pondělí ... 7 neděle
+let dice = rand(1, 6)                # celé číslo od 1 do 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # náhodné pořadí, přímo na místě
+print(team.pick())                   # jeden náhodný prvek
 ```
 
 Když vstup dojde, `input()` vrátí `nil`. Text předaný rourou (`cat notes.txt | ./mynah count.myn`) čtěte až do té chvíle:

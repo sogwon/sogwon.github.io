@@ -330,6 +330,17 @@ let name = input("Name: ")           # citește o linie ca șir
 let age = int(input("Age: "))        # conversie, pentru a o folosi ca număr
 log("received", name, age)           # scrie doar în fișierul jurnal, nu pe ecran
 sleep(0.5)                           # pauză de 0.5 secunde
+print(date())                        # "2026-12-21 14:05:09", data și ora locale
+print(date("%Y/%m/%d"))              # "2026/12/21" (format strftime)
+let started = time()                 # secunde din 1970, cu zecimale
+print("took", time() - started, "s") # spre deosebire de clock(), include și timpul de așteptare
+let due = parse_date("2026-12-31")   # secunde, sau nil dacă nu este o dată
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 luni ... 7 duminică
+let dice = rand(1, 6)                # un număr întreg de la 1 la 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # ordine aleatoare, pe loc
+print(team.pick())                   # un element la întâmplare
 ```
 
 Când intrarea se termină, `input()` returnează `nil`. Pentru a citi un text primit printr-un pipe (`cat notes.txt | ./mynah count.myn`), citește până atunci:

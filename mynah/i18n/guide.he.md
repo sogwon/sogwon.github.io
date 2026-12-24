@@ -330,6 +330,17 @@ let name = input("Name: ")           # קריאת שורה אחת כמחרוזת
 let age = int(input("Age: "))        # המרה כדי להשתמש בו כמספר
 log("received", name, age)           # כתיבה לקובץ הלוג בלבד, לא למסך
 sleep(0.5)                           # השהיה של 0.5 שניות
+print(date())                        # "2026-12-21 14:05:09", התאריך והשעה המקומיים
+print(date("%Y/%m/%d"))              # "2026/12/21" (תבנית strftime)
+let started = time()                 # שניות מאז 1970, כולל שברים
+print("took", time() - started, "s") # בניגוד ל-clock(), סופר גם את זמן ההמתנה
+let due = parse_date("2026-12-31")   # שניות, או nil אם זה לא תאריך
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 יום שני ... 7 יום ראשון
+let dice = rand(1, 6)                # מספר שלם מ-1 עד 6
+let team = ["A", "B", "C"]
+team.shuffle()                       # סדר אקראי, במקום
+print(team.pick())                   # איבר אקראי אחד
 ```
 
 כשהקלט נגמר, `input()` מחזירה `nil`. כדי לקרוא טקסט שמועבר בצינור (`cat notes.txt | ./mynah count.myn`), קראו עד אז:

@@ -8,6 +8,7 @@
 - Chú thích kéo dài từ `#` đến hết dòng.
 - Định danh có thể viết bằng bất kỳ ngôn ngữ nào, không chỉ bằng chữ cái tiếng Anh.
 - Lời gọi luôn có dấu ngoặc đơn: `f(x)`, `print(a, b)`, `ask()`.
+- Dấu ngoặc, khối lệnh, chú thích kiểu và chuỗi bên trong `${expr}` có thể lồng nhau tối đa 256 cấp; lồng sâu hơn là lỗi biên dịch.
 
 ## 2. Từ dành riêng
 
@@ -136,7 +137,7 @@ Gọi tên kiểu như một hàm sẽ chuyển giá trị sang kiểu đó.
 
 ## 11. Phương thức của danh sách và map
 
-Chúng chỉ được gọi theo dạng `target.name(args)`. Tất cả đều thay đổi trực tiếp đối tượng được gọi.
+Chúng chỉ được gọi theo dạng `target.name(args)`. Tất cả, trừ `pick`, đều thay đổi trực tiếp đối tượng được gọi.
 
 | Lời gọi | Tác dụng | Trả về |
 |---|---|---|
@@ -152,10 +153,12 @@ Chúng chỉ được gọi theo dạng `target.name(args)`. Tất cả đều t
 | `m.sort_by_value()` | Sắp xếp theo giá trị (giống `sort()` trên danh sách) | `m` |
 | `xs.shift()` | Lấy ra từ đầu (chỉ danh sách) | Giá trị được lấy ra (`nil` nếu rỗng) |
 | `xs.pop()` | Lấy ra từ cuối (chỉ danh sách) | Giá trị được lấy ra (`nil` nếu rỗng) |
+| `xs.shuffle()` | Xếp các phần tử theo thứ tự ngẫu nhiên (chỉ danh sách) | `xs` |
+| `xs.pick()` | Một phần tử ngẫu nhiên. Danh sách không thay đổi (chỉ danh sách) | Phần tử đó (`nil` nếu rỗng) |
 
 - Cùng một tên làm cùng một việc trên danh sách và map: `push` thêm, `remove` xóa, `sort` sắp xếp.
 - Cách duy nhất để đặt một cặp khóa:giá trị vào map là `m["key"] = value`. Không có `m.set` hay `m.add`.
-- Mọi phương thức trừ `shift` và `pop` đều trả về đối tượng được gọi, nên có thể gọi nối tiếp: `m.push({"a": 1}).remove("b")`.
+- Mọi phương thức trừ `shift`, `pop` và `pick` đều trả về đối tượng được gọi, nên có thể gọi nối tiếp: `m.push({"a": 1}).remove("b")`.
 - Khi `push` hoặc `remove` nhận một danh sách, nó luôn xử lý từng phần tử bên trong. Để coi chính danh sách là một phần tử duy nhất, hãy bọc thêm một lớp: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - `remove` chỉ đơn giản bỏ qua giá trị không tồn tại, khóa không tồn tại và giá trị không làm khóa được (`nil`, v.v.). Trong đối số của phương thức, khóa là một giá trị, nên hãy viết nó dưới dạng chuỗi: `m.remove("name")`.
 - Thứ tự sắp xếp là boolean < số < chuỗi < mọi thứ khác, và các giá trị bằng nhau giữ nguyên thứ tự ban đầu. `nil`, danh sách, map và hàm dồn về cuối theo thứ tự ban đầu.
@@ -168,7 +171,7 @@ Các trường hợp gây lỗi khi chạy:
 |---|---|
 | `push` | Đối tượng không phải danh sách cũng không phải map; map nhận một giá trị không phải map |
 | `remove` `sort` `sort_by_value` | Đối tượng không phải danh sách cũng không phải map |
-| `shift` `pop` | Đối tượng không phải danh sách |
+| `shift` `pop` `shuffle` `pick` | Đối tượng không phải danh sách |
 
 Tên phương thức không tồn tại, sai số lượng đối số, và `xs.shift` không có ngoặc đơn là lỗi biên dịch.
 
@@ -187,7 +190,16 @@ Tên phương thức không tồn tại, sai số lượng đối số, và `xs.
 | `await(value, ...)` | Chờ mọi `async ask` chưa xong trong các giá trị, kể cả những cái nằm trong danh sách và map. Trả về `nil` |
 | `to_json(value)`, `from_json(string)` | Chuyển sang JSON, đọc JSON |
 | `gc()` | Chạy GC ngay |
+| `time()` | Thời gian hiện tại tính bằng giây kể từ 1970-01-01 UTC, có phần thập phân. Vẫn chạy tiếp trong lúc `sleep` và `ask`, nên hãy dùng nó để đo một việc mất bao lâu |
+| `date()`, `date(format)`, `date(format, time)` | Ngày giờ địa phương dưới dạng chuỗi, lúc này hoặc tại thời điểm đã cho (tính bằng giây, như từ `time()`): `"2026-12-21 14:05:09"`. Định dạng dùng các ký hiệu của strftime: `date("%Y/%m/%d")` → `"2026/12/21"` (không được dùng `%Z`) |
+| `datetime()`, `datetime(time)` | Ngày giờ địa phương tách thành một map: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. `weekday` từ 1 (thứ Hai) đến 7 (Chủ nhật); `yearday` là 1 vào ngày 1 tháng 1 |
+| `timestamp(map)` | Ngược lại với `datetime`: từ map sang giây. `year` là bắt buộc; `month` và `day` mặc định là 1, còn lại là 0. Giá trị vượt phạm vi được chuyển sang đơn vị kế tiếp: `"month": 13` là tháng 1 năm sau. `weekday` và `yearday` bị bỏ qua; mọi khóa khác đều là lỗi |
+| `parse_date(string)` | Đọc `"2026-12-22"`, `"2026-12-22 14:05"` hoặc `"2026-12-22 14:05:09"` (dùng `T` thay cho dấu cách cũng được) theo giờ địa phương và trả về số giây. `nil` nếu văn bản có dạng khác hoặc chỉ một ngày không tồn tại |
+| `rand()`, `rand(a, b)` | Một số ngẫu nhiên từ 0 đến 1 (không gồm 1); một số nguyên ngẫu nhiên từ `a` đến `b`, gồm cả hai. Không dùng cho mật khẩu hay khóa |
+| `seed(n)` | Cố định dãy ngẫu nhiên bằng một số nguyên để có thể lặp lại một lần chạy. Cùng một seed cho cùng các số trên mọi hệ điều hành. Nếu không đặt, mỗi lần chạy sẽ khác nhau |
 | `clock()` `sqrt(x)` `floor(x)` | Thời gian CPU chương trình đã dùng (giây), căn bậc hai, làm tròn xuống |
+
+Thời gian là số: số giây kể từ 1970-01-01 UTC. Cộng thêm giây để dời thời gian (`time() + 86400` là một ngày sau); để giữ nguyên giờ trên đồng hồ khi đổi giờ mùa hè, hãy đi qua một map: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Dùng được thời gian từ năm 1970 đến 3000; ngoài khoảng đó là lỗi khi chạy (`parse_date` trả về `nil`).
 
 ### Tệp log
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Mỗi lần chạy bắt đầu bằng `# script-file-name` và `(yyyy-mm-dd hh:mm:ss start)`, kết thúc bằng `(yyyy-mm-dd hh:mm:ss end)`, ở giữa có các dòng trống. Dòng end vẫn được ghi ngay cả khi lần chạy kết thúc do lỗi.
 - Bạn chỉ định tệp log bằng `--log path` khi khởi chạy. Nếu không, tệp log là tên script với `.myn` đổi thành `.log` (`a.myn` → `a.log`).
 - Tệp không bị xóa trắng mỗi lần chạy; đầu ra mới được nối vào cuối.
+- Tệp log mới chỉ chủ sở hữu đọc được, vì nó chứa prompt và câu trả lời. Log mặc định không được mở qua liên kết tượng trưng (nếu không, một liên kết bị cài bên cạnh script có thể chuyển đầu ra sang tệp khác); đường dẫn chỉ định bằng `--log` vẫn được theo dù là liên kết, nên `--log /dev/stderr` dùng được.
 - Nếu không mở được tệp log, Mynah báo một lần rồi tiếp tục chạy mà không ghi log (khi đó gọi trực tiếp `log()` là lỗi khi chạy).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # '--' kết thúc các tùy chọn: đối số tiếp theo là script dù nó bắt đầu bằng '-'
 ```
 
 ## 13. Agent
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Agent được khai báo trước mọi câu lệnh khác. Loại nào cũng hoạt động bằng cách chạy một chương trình dòng lệnh, không đi qua shell, nên prompt luôn an toàn dù chứa ký tự gì.
 - Trên Windows, chương trình cài bằng npm (một tệp `.cmd`) được khởi chạy trực tiếp, không qua command prompt. Mọi tệp batch khác do command prompt chạy, với prompt được đặt trong dấu ngoặc kép để không ký tự nào trong đó hoạt động như một lệnh; prompt có xuống dòng không thể truyền cho tệp như vậy.
-- Tùy chọn được viết dưới dạng giá trị nguyên văn (một chuỗi, `true`/`false`, hoặc một danh sách chuỗi). Dùng chung: `cmd` (tệp thực thi; bắt buộc với `cli`), `args` (đối số dòng lệnh bổ sung), `model`, `system` (system prompt), `dir` (thư mục làm việc). Chỉ dành cho `claude`: `tools` (các công cụ được phép), `permission`, `bare`. `cli` không có tùy chọn `model`.
+- Tùy chọn được viết dưới dạng giá trị nguyên văn (một chuỗi, `true`/`false`, hoặc một danh sách chuỗi). Dùng chung: `cmd` (tệp thực thi; bắt buộc với `cli`), `args` (đối số dòng lệnh bổ sung), `model`, `system` (system prompt), `dir` (thư mục làm việc). Chỉ dành cho `claude`: `tools` (các công cụ được phép), `permission`. `cli` không có tùy chọn `model`.
 - Với các loại trả lời qua đầu ra chuẩn, `-> type` thêm một chỉ dẫn JSON Schema vào cuối prompt, và JSON được trích ra từ văn bản trả về. `system` được thêm vào đầu prompt.
 - Nếu để trống tên trong `ask(name)` thì agent mặc định được dùng. Không được bỏ dấu ngoặc đơn.
 - Nếu bỏ `-> type`, câu trả lời trả về dưới dạng chuỗi. Giá trị trả về được kiểm tra theo kiểu.

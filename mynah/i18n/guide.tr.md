@@ -330,6 +330,17 @@ let name = input("Name: ")           # bir satırı dize olarak oku
 let age = int(input("Age: "))        # sayı olarak kullanmak için dönüştür
 log("received", name, age)           # ekrana değil, yalnızca günlük dosyasına yaz
 sleep(0.5)                           # 0.5 saniye bekle
+print(date())                        # "2026-12-21 14:05:09", yerel tarih ve saat
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime biçimi)
+let started = time()                 # 1970'ten bu yana geçen saniye, ondalıklı
+print("took", time() - started, "s") # clock() işlevinden farklı olarak bekleme süresini de sayar
+let due = parse_date("2026-12-31")   # saniye; tarih değilse nil
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 pazartesi ... 7 pazar
+let dice = rand(1, 6)                # 1 ile 6 arasında bir tam sayı
+let team = ["A", "B", "C"]
+team.shuffle()                       # yerinde, rastgele sıra
+print(team.pick())                   # rastgele bir öğe
 ```
 
 Girdi bittiğinde `input()` `nil` döndürür. Boru ile gönderilen metni (`cat notes.txt | ./mynah count.myn`) okumak için o ana kadar okuyun:

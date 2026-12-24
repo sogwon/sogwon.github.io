@@ -330,6 +330,17 @@ let name = input("Name: ")           # 1 行を文字列として読み込む
 let age = int(input("Age: "))        # 数値として使うには変換する
 log("received", name, age)           # 画面には出さず、ログファイルにだけ書き込む
 sleep(0.5)                           # 0.5 秒間停止する
+print(date())                        # "2026-12-21 14:05:09", ローカルの日付と時刻
+print(date("%Y/%m/%d"))              # "2026/12/21" (strftime の書式)
+let started = time()                 # 1970 年からの秒数、小数を含む
+print("took", time() - started, "s") # clock() と違い、待ち時間も含む
+let due = parse_date("2026-12-31")   # 秒数。日付でなければ nil
+print(date("%m/%d", due), floor((due - time()) / 86400), "days left")
+print(datetime()["weekday"])         # 1 が月曜日 ... 7 が日曜日
+let dice = rand(1, 6)                # 1 から 6 までの整数
+let team = ["A", "B", "C"]
+team.shuffle()                       # その場でランダムに並べ替える
+print(team.pick())                   # ランダムに 1 つ選ぶ
 ```
 
 入力が尽きると `input()` は `nil` を返します。パイプで渡されたテキスト（`cat notes.txt | ./mynah count.myn`）は、そこまで読み続けます:

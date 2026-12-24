@@ -8,6 +8,7 @@ Ito ang kumpletong grammar ng wikang Mynah. Kung bago ka pa lang, magsimula sa [
 - Ang comment ay mula sa `#` hanggang sa dulo ng linya.
 - Ang mga identifier ay puwedeng isulat sa anumang wika, hindi lang sa mga letrang Ingles.
 - Laging may parentheses ang mga tawag: `f(x)`, `print(a, b)`, `ask()`.
+- Puwedeng mag-nest nang hanggang 256 antas ang mga bracket, block, type annotation, at string sa loob ng `${expr}`; compile error ang mas malalim pa rito.
 
 ## 2. Mga reserved word
 
@@ -136,7 +137,7 @@ Kapag tinawag ang pangalan ng type na parang function, kino-convert nito ang val
 
 ## 11. Mga method ng list at map
 
-Tinatawag lang ang mga ito sa anyong `target.name(args)`. Lahat ay direktang binabago ang target.
+Tinatawag lang ang mga ito sa anyong `target.name(args)`. Lahat maliban sa `pick` ay direktang binabago ang target.
 
 | Tawag | Ginagawa | Ibinabalik |
 |---|---|---|
@@ -152,10 +153,12 @@ Tinatawag lang ang mga ito sa anyong `target.name(args)`. Lahat ay direktang bin
 | `m.sort_by_value()` | I-sort ayon sa value (kapareho ng `sort()` sa list) | `m` |
 | `xs.shift()` | Alisin mula sa unahan (para sa list lang) | Ang inalis na value (`nil` kung walang laman) |
 | `xs.pop()` | Alisin mula sa dulo (para sa list lang) | Ang inalis na value (`nil` kung walang laman) |
+| `xs.shuffle()` | Ilagay ang mga element sa random na ayos (para sa list lang) | `xs` |
+| `xs.pick()` | Isang random na element. Hindi nagbabago ang list (para sa list lang) | Ang element (`nil` kung walang laman) |
 
 - Pareho ang ginagawa ng parehong pangalan sa list at sa map: nagdadagdag ang `push`, nag-aalis ang `remove`, nagso-sort ang `sort`.
 - Ang tanging paraan para maglagay ng iisang pares na key:value sa map ay `m["key"] = value`. Walang `m.set` o `m.add`.
-- Lahat maliban sa `shift` at `pop` ay nagbabalik ng target, kaya puwedeng i-chain ang mga tawag: `m.push({"a": 1}).remove("b")`.
+- Lahat maliban sa `shift`, `pop`, at `pick` ay nagbabalik ng target, kaya puwedeng i-chain ang mga tawag: `m.push({"a": 1}).remove("b")`.
 - Kapag list ang ibinigay sa `push` o `remove`, lagi nitong pinoproseso nang isa-isa ang mga element sa loob. Para ituring ang mismong list bilang iisang element, balutin pa ito nang isang beses: `xs.push([[1, 2]])`, `xs.remove([[1, 2]])`.
 - Nilalaktawan lang ng `remove` ang mga value na wala, mga key na wala, at mga value na hindi puwedeng maging key (`nil` at iba pa). Sa argument ng method, value ang key, kaya isulat ito bilang string: `m.remove("name")`.
 - Ang pagkakasunod sa sort ay mga boolean < mga numero < mga string < lahat ng iba pa, at nananatili sa orihinal na pagkakasunod ang magkakaparehong value. Napupunta sa dulo ang `nil`, mga list, mga map, at mga function ayon sa orihinal nilang pagkakasunod.
@@ -168,7 +171,7 @@ Mga kasong runtime error:
 |---|---|
 | `push` | Hindi list at hindi rin map ang target; binigyan ang map ng value na hindi map |
 | `remove` `sort` `sort_by_value` | Hindi list at hindi rin map ang target |
-| `shift` `pop` | Hindi list ang target |
+| `shift` `pop` `shuffle` `pick` | Hindi list ang target |
 
 Compile error ang hindi kilalang pangalan ng method, maling bilang ng argument, at `xs.shift` na walang parentheses.
 
@@ -187,7 +190,16 @@ Compile error ang hindi kilalang pangalan ng method, maling bilang ng argument, 
 | `await(value, ...)` | Hintayin ang bawat pending na `async ask` sa mga value, kasama ang nasa loob ng mga list at map. Nagbabalik ng `nil` |
 | `to_json(value)`, `from_json(string)` | I-convert sa JSON, basahin ang JSON |
 | `gc()` | Patakbuhin agad ang GC |
+| `time()` | Ang kasalukuyang oras sa segundo mula 1970-01-01 UTC, may fraction. Tuloy ang bilang habang may `sleep` at `ask`, kaya gamitin ito para sukatin kung gaano katagal ang isang bagay |
+| `date()`, `date(format)`, `date(format, time)` | Lokal na petsa at oras bilang string, ngayon o sa ibinigay na oras (segundo, gaya ng mula sa `time()`): `"2026-12-21 14:05:09"`. Gumagamit ang format ng mga strftime conversion: `date("%Y/%m/%d")` → `"2026/12/21"` (hindi puwede ang `%Z`) |
+| `datetime()`, `datetime(time)` | Lokal na petsa at oras na hinati sa isang map: `{"year": 2026, "month": 12, "day": 22, "hour": 14, "minute": 5, "second": 9, "weekday": 2, "yearday": 356}`. Ang `weekday` ay 1 (Lunes) hanggang 7 (Linggo); ang `yearday` ay 1 sa Enero 1 |
+| `timestamp(map)` | Kabaligtaran ng `datetime`: mula map tungong segundo. Kailangan ang `year`; 1 ang default ng `month` at `day`, at 0 ang iba. Lumilipat sa susunod na yunit ang mga value na lampas sa saklaw: ang `"month": 13` ay Enero ng susunod na taon. Hindi pinapansin ang `weekday` at `yearday`; error ang anumang ibang key |
+| `parse_date(string)` | Basahin ang `"2026-12-22"`, `"2026-12-22 14:05"`, o `"2026-12-22 14:05:09"` (puwede rin ang `T` kapalit ng space) bilang lokal na oras at ibalik ang segundo. `nil` kung iba ang anyo ng text o kung tumutukoy ito sa araw na wala naman |
+| `rand()`, `rand(a, b)` | Random na numero mula 0 hanggang 1 (hindi kasama ang 1); random na integer mula `a` hanggang `b`, kasama ang dalawa. Hindi para sa mga password o key |
+| `seed(n)` | Itakda ang random na pagkakasunod-sunod gamit ang isang integer, para maulit ang isang pagtakbo. Pareho ang mga numerong ibinibigay ng parehong seed sa bawat OS. Kung wala ito, iba-iba ang bawat pagtakbo |
 | `clock()` `sqrt(x)` `floor(x)` | CPU time na nagamit ng program (segundo), square root, round down |
+
+Mga numero ang oras: segundo mula 1970-01-01 UTC. Magdagdag ng segundo para iusog ang oras (ang `time() + 86400` ay makalipas ang isang araw); para mapanatili ang parehong oras sa orasan kahit magpalit ang daylight saving time, dumaan sa isang map: `let d = datetime()`, `d["day"] += 1`, `timestamp(d)`. Gumagana ang mga oras mula 1970 hanggang 3000; runtime error ang iba (`nil` ang ibinabalik ng `parse_date`).
 
 ### Ang log file
 
@@ -222,10 +234,12 @@ Runtime error: ...
 - Nagsisimula ang bawat pagtakbo sa `# script-file-name` at `(yyyy-mm-dd hh:mm:ss start)` at nagtatapos sa `(yyyy-mm-dd hh:mm:ss end)`, na may mga blangkong linya sa pagitan. Isinusulat ang linya ng wakas kahit natapos sa error ang pagtakbo.
 - Itinatakda mo ang log file gamit ang `--log path` sa pagpapatakbo. Kung hindi, ito ang pangalan ng script na ang `.myn` ay pinalitan ng `.log` (`a.myn` → `a.log`).
 - Hindi binubura ang laman ng file sa bawat pagtakbo; idinadagdag sa dulo ang bagong output.
+- Ang may-ari lang ang makakabasa ng bagong log file, dahil laman nito ang mga prompt at sagot. Hindi binubuksan ang default na log sa pamamagitan ng symbolic link (kung hindi, puwedeng ilihis ng isang link na itinanim sa tabi ng script ang output papunta sa ibang file); sinusundan ang path na ibinigay sa `--log` kahit link ito, kaya gumagana ang `--log /dev/stderr`.
 - Kapag hindi mabuksan ang log file, iuulat ito ng Mynah nang isang beses at magpapatuloy nang walang pag-log (runtime error na sa puntong iyon ang direktang pagtawag sa `log()`).
 
 ```sh
 ./mynah --log run.log script.myn arg1 arg2
+./mynah -- -odd-name.myn arg1         # tinatapos ng '--' ang mga option: ang susunod na argument ang script kahit nagsisimula ito sa '-'
 ```
 
 ## 13. Mga agent
@@ -254,7 +268,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 
 - Dine-declare ang mga agent bago ang anumang ibang statement. Gumagana ang bawat uri sa pamamagitan ng pagpapatakbo ng command-line program, nang hindi dumadaan sa shell, kaya ligtas ang prompt anuman ang mga character na laman nito.
 - Sa Windows, ang program na na-install gamit ang npm (isang `.cmd` file) ay direktang pinapatakbo, nang hindi dumadaan sa command prompt. Ang anumang ibang batch file ay pinapatakbo ng command prompt, at naka-quote ang prompt para walang character dito ang kumilos bilang command; hindi maipapasa sa ganoong file ang prompt na may line break.
-- Isinusulat ang mga opsyon bilang literal (string, `true`/`false`, o list ng mga string). Para sa lahat: `cmd` (ang executable; kailangan para sa `cli`), `args` (mga dagdag na command-line argument), `model`, `system` (system prompt), `dir` (working directory). Para sa `claude` lang: `tools` (mga pinapayagang tool), `permission`, `bare`. Ang `cli` ay walang opsyong `model`.
+- Isinusulat ang mga opsyon bilang literal (string, `true`/`false`, o list ng mga string). Para sa lahat: `cmd` (ang executable; kailangan para sa `cli`), `args` (mga dagdag na command-line argument), `model`, `system` (system prompt), `dir` (working directory). Para sa `claude` lang: `tools` (mga pinapayagang tool), `permission`. Ang `cli` ay walang opsyong `model`.
 - Para sa mga uring sumasagot sa standard na output, nagdadagdag ang `-> type` ng JSON Schema na instruction sa dulo ng prompt, at kinukuha ang JSON mula sa ibinalik na text. Inilalagay ang `system` sa unahan ng prompt.
 - Kapag iniwan mong walang laman ang pangalan sa `ask(name)`, ang default na agent ang gagamitin. Hindi puwedeng alisin ang parentheses.
 - Kapag inalis mo ang `-> type`, string ang babalik na sagot. Tsine-check ang ibinalik na value laban sa type.

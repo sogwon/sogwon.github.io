@@ -40,7 +40,7 @@
  "s_done": "bitti",
  "p_summary": "Ana noktaları en fazla üç satırda özetle.",
  "perf_h2": "Küçük ve hızlı",
- "perf_p": "Yaklaşık 4.900 satırlık tek bir C dosyası. Bayt kodu derleyicisi, computed goto kullanan bir VM ve mark-sweep GC içerir; harici kütüphane olmadan derlenir.",
+ "perf_p": "Yaklaşık 5.300 satırlık tek bir C dosyası. Bayt kodu derleyicisi, computed goto kullanan bir VM ve mark-sweep GC içerir; harici kütüphane olmadan derlenir.",
  "th_bench": "Kıyaslama",
  "b_for": "for döngüsü, 30 milyon yineleme",
  "b_while": "while döngüsü, 20 milyon yineleme",
