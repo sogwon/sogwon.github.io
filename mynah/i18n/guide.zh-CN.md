@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-调用智能体的方式，是运行你电脑上安装的命令行程序（Claude Code、Codex CLI、Gemini CLI 等）。
+调用智能体的方式，是运行你电脑上安装的命令行程序（Claude Code、Codex CLI、Gemini CLI、Antigravity CLI 等）。
 Mynah 不处理 API 密钥；登录由各个程序自行负责。
 
 ## 2. 安装与首次运行
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # 其他任意程序
 ```
 

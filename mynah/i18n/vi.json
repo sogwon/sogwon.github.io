@@ -23,7 +23,7 @@
  "p_mood": "Cảm xúc của bài đánh giá này là gì?",
  "s_good": "Đánh giá tốt",
  "llm_h2": "Hỏi agent, nhận kết quả đúng kiểu",
- "llm_p": "Agent được gọi bằng cách chạy các chương trình dòng lệnh đã cài trên máy của bạn (Claude Code, Codex CLI, Gemini CLI, v.v.). Mynah không xử lý khóa API; mỗi chương trình tự lo việc đăng nhập của mình.",
+ "llm_p": "Agent được gọi bằng cách chạy các chương trình dòng lệnh đã cài trên máy của bạn (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, v.v.). Mynah không xử lý khóa API; mỗi chương trình tự lo việc đăng nhập của mình.",
  "card1_title": "agent tên = loại {tùy_chọn}",
  "card1_p": "Khai báo các agent sẽ dùng <strong>ở đầu tệp</strong>. Agent được khai báo đầu tiên là agent mặc định.",
  "card2_title": "ask(tên) -> kiểu /* prompt */",

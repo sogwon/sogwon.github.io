@@ -251,6 +251,7 @@ agent claude                                      # yang pertama diisytiharkan i
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Output JSON; jenis dihantar dengan `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Output standard |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Output standard |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Output standard |
 | `cli` | Mana-mana atur cara lain: `cmd [args...] prompt` | Output standard |
 
 - Ejen diisytiharkan sebelum sebarang pernyataan lain. Setiap kategori berfungsi dengan menjalankan atur cara baris perintah, tanpa melalui shell, jadi gesaan selamat tidak kira apa-apa aksara yang terkandung di dalamnya.

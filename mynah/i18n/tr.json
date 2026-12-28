@@ -23,7 +23,7 @@
  "p_mood": "Bu yorumun duygusu nedir?",
  "s_good": "İyi bir yorum",
  "llm_h2": "Ajana sorun, istediğiniz türde yanıt alın",
- "llm_p": "Ajanlar, bilgisayarınızda kurulu komut satırı programları (Claude Code, Codex CLI, Gemini CLI vb.) çalıştırılarak çağrılır. Mynah, API anahtarlarıyla ilgilenmez; oturum açma işini her program kendisi halleder.",
+ "llm_p": "Ajanlar, bilgisayarınızda kurulu komut satırı programları (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI vb.) çalıştırılarak çağrılır. Mynah, API anahtarlarıyla ilgilenmez; oturum açma işini her program kendisi halleder.",
  "card1_title": "agent ad = çeşit {seçenekler}",
  "card1_p": "Kullandığınız ajanları <strong>dosyanın en başında</strong> bildirin. İlk bildirilen, varsayılan ajandır.",
  "card2_title": "ask(ad) -> tür /* istem */",

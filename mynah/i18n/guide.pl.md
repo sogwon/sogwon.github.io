@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Agenci są wywoływani przez uruchamianie programów wiersza poleceń zainstalowanych na twoim komputerze (Claude Code, Codex CLI, Gemini CLI i tak dalej).
+Agenci są wywoływani przez uruchamianie programów wiersza poleceń zainstalowanych na twoim komputerze (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI i tak dalej).
 Mynah nie obsługuje kluczy API; każdy program sam zajmuje się swoim logowaniem.
 
 ## 2. Instalacja i pierwsze uruchomienie
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # dowolny inny program
 ```
 

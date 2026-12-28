@@ -251,6 +251,7 @@ agent claude                                      # primul agent declarat este a
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Ieșire JSON; tipul este transmis cu `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Ieșirea standard |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Ieșirea standard |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Ieșirea standard |
 | `cli` | Orice alt program: `cmd [args...] prompt` | Ieșirea standard |
 
 - Agenții se declară înaintea oricărei alte instrucțiuni. Fiecare tip funcționează rulând un program în linie de comandă, fără a trece printr-un shell, așa că un prompt este sigur indiferent ce caractere conține.

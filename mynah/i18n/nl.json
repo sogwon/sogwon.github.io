@@ -23,7 +23,7 @@
  "p_mood": "Wat is het sentiment van deze review?",
  "s_good": "Een goede review",
  "llm_h2": "Vraag het een agent, krijg het type dat je vroeg",
- "llm_p": "Agents worden aangeroepen door opdrachtregelprogramma's te starten die op je computer zijn geïnstalleerd (Claude Code, Codex CLI, Gemini CLI enzovoort). Mynah beheert geen API-sleutels; elk programma regelt zijn eigen aanmelding.",
+ "llm_p": "Agents worden aangeroepen door opdrachtregelprogramma's te starten die op je computer zijn geïnstalleerd (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI enzovoort). Mynah beheert geen API-sleutels; elk programma regelt zijn eigen aanmelding.",
  "card1_title": "agent naam = soort {opties}",
  "card1_p": "Declareer de agents die je gebruikt <strong>bovenaan het bestand</strong>. De eerst gedeclareerde is de standaardagent.",
  "card2_title": "ask(naam) -> type /* prompt */",

@@ -251,6 +251,7 @@ agent claude                                      # az elsőként deklarált az 
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON kimenet; a típust a `--json-schema` adja át |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Szabványos kimenet |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Szabványos kimenet |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Szabványos kimenet |
 | `cli` | Bármely más program: `cmd [args...] prompt` | Szabványos kimenet |
 
 - Az ágenseket minden más utasítás előtt kell deklarálni. Mindegyik fajta egy parancssori programot futtat, shell közbeiktatása nélkül, ezért a prompt biztonságos, bármilyen karaktereket tartalmaz is.

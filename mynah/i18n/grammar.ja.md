@@ -251,6 +251,7 @@ agent claude                                      # 最初に宣言したもの�
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 出力。型は `--json-schema` で渡す |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 標準出力 |
 | `gemini` | Gemini CLI: `gemini -p prompt` | 標準出力 |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | 標準出力 |
 | `cli` | そのほかのプログラム: `cmd [args...] prompt` | 標準出力 |
 
 - エージェントは、ほかのどの文よりも前に宣言します。どの種類も、シェルを介さずにコマンドラインプログラムを実行する仕組みなので、プロンプトにどんな文字が含まれていても安全です。

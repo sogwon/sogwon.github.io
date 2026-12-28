@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Az ágensek hívása a gépedre telepített parancssori programok (Claude Code, Codex CLI, Gemini CLI stb.) futtatásával történik.
+Az ágensek hívása a gépedre telepített parancssori programok (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI stb.) futtatásával történik.
 A Mynah nem kezel API-kulcsokat; a bejelentkezésről mindegyik program maga gondoskodik.
 
 ## 2. Telepítés és az első futtatás
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # bármely más program
 ```
 

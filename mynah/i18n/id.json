@@ -23,7 +23,7 @@
  "p_mood": "Apa sentimen ulasan ini?",
  "s_good": "Ulasan yang bagus",
  "llm_h2": "Tanya agen, terima hasil sesuai tipe",
- "llm_p": "Agen dipanggil dengan menjalankan program baris perintah yang terpasang di komputer Anda (Claude Code, Codex CLI, Gemini CLI, dan sebagainya). Mynah tidak mengurus kunci API; setiap program menangani login-nya sendiri.",
+ "llm_p": "Agen dipanggil dengan menjalankan program baris perintah yang terpasang di komputer Anda (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, dan sebagainya). Mynah tidak mengurus kunci API; setiap program menangani login-nya sendiri.",
  "card1_title": "agent nama = jenis {opsi}",
  "card1_p": "Deklarasikan agen yang Anda pakai <strong>di bagian paling atas file</strong>. Agen yang dideklarasikan pertama menjadi agen default.",
  "card2_title": "ask(nama) -> tipe /* prompt */",

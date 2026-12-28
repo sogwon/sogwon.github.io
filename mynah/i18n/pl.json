@@ -23,7 +23,7 @@
  "p_mood": "Jaki wydźwięk ma ta recenzja?",
  "s_good": "Dobra recenzja",
  "llm_h2": "Zapytaj agenta i odbierz wartość żądanego typu",
- "llm_p": "Agenci są wywoływani przez uruchamianie programów wiersza poleceń zainstalowanych na twoim komputerze (Claude Code, Codex CLI, Gemini CLI i tak dalej). Mynah nie obsługuje kluczy API; każdy program sam zajmuje się swoim logowaniem.",
+ "llm_p": "Agenci są wywoływani przez uruchamianie programów wiersza poleceń zainstalowanych na twoim komputerze (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI i tak dalej). Mynah nie obsługuje kluczy API; każdy program sam zajmuje się swoim logowaniem.",
  "card1_title": "agent nazwa = rodzaj {opcje}",
  "card1_p": "Używanych agentów zadeklaruj <strong>na początku pliku</strong>. Pierwszy zadeklarowany jest agentem domyślnym.",
  "card2_title": "ask(nazwa) -> typ /* prompt */",

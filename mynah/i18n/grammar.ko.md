@@ -251,6 +251,7 @@ agent claude                                      # 처음 선언한 것이 기�
 agent 검토자 = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent 코덱스 = codex
 agent 제미니 = gemini
+agent 안티그래비티 = antigravity
 agent 내것 = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let 합 = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let 답 = ask() /* 기본 에이전트에게 묻고 문자열로 받기 */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 출력. 유형은 `--json-schema`로 넘긴다 |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 표준 출력 |
 | `gemini` | Gemini CLI: `gemini -p prompt` | 표준 출력 |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | 표준 출력 |
 | `cli` | 그 밖의 프로그램: `cmd [args...] prompt` | 표준 출력 |
 
 - 에이전트는 다른 모든 문장보다 먼저 선언합니다. 어느 종류든 셸을 거치지 않고 명령줄 프로그램을 실행하는 방식이라, 프롬프트에 어떤 글자가 들어 있어도 안전합니다.

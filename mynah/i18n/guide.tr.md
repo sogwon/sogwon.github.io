@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Ajanlar, bilgisayarınızda kurulu komut satırı programları (Claude Code, Codex CLI, Gemini CLI vb.) çalıştırılarak çağrılır.
+Ajanlar, bilgisayarınızda kurulu komut satırı programları (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI vb.) çalıştırılarak çağrılır.
 Mynah, API anahtarlarıyla ilgilenmez; oturum açma işini her program kendisi halleder.
 
 ## 2. Kurulum ve ilk çalıştırma
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # başka herhangi bir program
 ```
 

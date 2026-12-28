@@ -23,7 +23,7 @@
  "p_mood": "Ano ang sentiment ng review na ito?",
  "s_good": "Magandang review",
  "llm_h2": "Magtanong sa agent, makuha ang type na hiningi mo",
- "llm_p": "Tinatawag ang mga agent sa pamamagitan ng pagpapatakbo ng mga command-line program na naka-install sa computer mo (Claude Code, Codex CLI, Gemini CLI, at iba pa). Hindi humahawak ng mga API key ang Mynah; ang bawat program ang bahala sa sarili nitong login.",
+ "llm_p": "Tinatawag ang mga agent sa pamamagitan ng pagpapatakbo ng mga command-line program na naka-install sa computer mo (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, at iba pa). Hindi humahawak ng mga API key ang Mynah; ang bawat program ang bahala sa sarili nitong login.",
  "card1_title": "agent pangalan = uri {opsyon}",
  "card1_p": "I-declare ang mga agent na gagamitin mo <strong>sa itaas ng file</strong>. Ang unang na-declare ang default na agent.",
  "card2_title": "ask(pangalan) -> type /* prompt */",

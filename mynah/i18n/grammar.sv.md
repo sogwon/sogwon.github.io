@@ -251,6 +251,7 @@ agent claude                                      # den som deklareras först ä
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON-utdata; typen skickas med `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardutdata |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Standardutdata |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Standardutdata |
 | `cli` | Vilket annat program som helst: `cmd [args...] prompt` | Standardutdata |
 
 - Agenter deklareras före alla andra satser. Varje sort fungerar genom att köra ett kommandoradsprogram, utan att gå via ett skal, så en prompt är säker oavsett vilka tecken den innehåller.

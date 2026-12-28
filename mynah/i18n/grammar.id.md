@@ -251,6 +251,7 @@ agent claude                                      # yang dideklarasikan pertama 
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Output JSON; tipenya diteruskan dengan `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Output standar |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Output standar |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Output standar |
 | `cli` | Program lain apa pun: `cmd [args...] prompt` | Output standar |
 
 - Agen dideklarasikan sebelum pernyataan lain apa pun. Setiap jenis bekerja dengan menjalankan program baris perintah, tanpa melalui shell, sehingga prompt aman apa pun karakter yang dikandungnya.

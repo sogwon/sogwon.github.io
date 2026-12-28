@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Agenti se volají spuštěním programů příkazové řádky nainstalovaných ve vašem počítači (Claude Code, Codex CLI, Gemini CLI a další).
+Agenti se volají spuštěním programů příkazové řádky nainstalovaných ve vašem počítači (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI a další).
 Mynah nepracuje s klíči API; o přihlášení se každý program stará sám.
 
 ## 2. Instalace a první spuštění
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # jakýkoli jiný program
 ```
 

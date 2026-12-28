@@ -23,7 +23,7 @@
  "p_mood": "Care este sentimentul acestei recenzii?",
  "s_good": "O recenzie bună",
  "llm_h2": "Întrebați un agent și primiți tipul cerut",
- "llm_p": "Agenții sunt apelați prin rularea unor programe în linie de comandă instalate pe calculatorul dumneavoastră (Claude Code, Codex CLI, Gemini CLI și altele). Mynah nu gestionează chei API; fiecare program se ocupă de propria autentificare.",
+ "llm_p": "Agenții sunt apelați prin rularea unor programe în linie de comandă instalate pe calculatorul dumneavoastră (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI și altele). Mynah nu gestionează chei API; fiecare program se ocupă de propria autentificare.",
  "card1_title": "agent nume = fel {opțiuni}",
  "card1_p": "Declarați agenții pe care îi folosiți <strong>la începutul fișierului</strong>. Primul agent declarat este agentul implicit.",
  "card2_title": "ask(nume) -> tip /* prompt */",

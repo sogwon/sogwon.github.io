@@ -251,6 +251,7 @@ agent claude                                      # ilk bildirilen, varsayılan 
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON çıktısı; tür `--json-schema` ile iletilir |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standart çıktı |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Standart çıktı |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Standart çıktı |
 | `cli` | Başka herhangi bir program: `cmd [args...] prompt` | Standart çıktı |
 
 - Ajanlar diğer bütün deyimlerden önce bildirilir. Her çeşit, shell üzerinden geçmeden bir komut satırı programı çalıştırarak işler; bu yüzden istem, hangi karakterleri içerirse içersin güvenlidir.

@@ -251,6 +251,7 @@ agent claude                                      # ο πρώτος που δη�
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Έξοδος JSON· ο τύπος μεταβιβάζεται με `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Τυπική έξοδος |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Τυπική έξοδος |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Τυπική έξοδος |
 | `cli` | Οποιοδήποτε άλλο πρόγραμμα: `cmd [args...] prompt` | Τυπική έξοδος |
 
 - Οι πράκτορες δηλώνονται πριν από κάθε άλλη εντολή. Κάθε είδος λειτουργεί εκτελώντας ένα πρόγραμμα γραμμής εντολών, χωρίς να μεσολαβεί κέλυφος, οπότε μια προτροπή είναι ασφαλής όποιους χαρακτήρες κι αν περιέχει.

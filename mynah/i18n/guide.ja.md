@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-エージェントの呼び出しは、コンピューターにインストールされたコマンドラインプログラム（Claude Code、Codex CLI、Gemini CLI など）を実行することで行います。
+エージェントの呼び出しは、コンピューターにインストールされたコマンドラインプログラム（Claude Code、Codex CLI、Gemini CLI、Antigravity CLI など）を実行することで行います。
 Mynah は API キーを扱いません。ログインは各プログラムがそれぞれ処理します。
 
 ## 2. インストールと最初の実行
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # その他の任意のプログラム
 ```
 

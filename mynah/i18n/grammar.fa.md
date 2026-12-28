@@ -251,6 +251,7 @@ agent claude                                      # اولین عاملی که �
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | خروجی JSON؛ نوع با `--json-schema` داده می‌شود |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | خروجی استاندارد |
 | `gemini` | Gemini CLI: `gemini -p prompt` | خروجی استاندارد |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | خروجی استاندارد |
 | `cli` | هر برنامهٔ دیگر: `cmd [args...] prompt` | خروجی استاندارد |
 
 - عامل‌ها پیش از هر دستور دیگری اعلان می‌شوند. هر گونه با اجرای یک برنامهٔ خط فرمان کار می‌کند، بدون گذر از shell، پس پرامپت با هر نویسه‌ای که در آن باشد امن است.

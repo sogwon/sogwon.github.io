@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-הקריאה לסוכנים נעשית על ידי הרצת תוכניות שורת פקודה שמותקנות במחשב (Claude Code, Codex CLI, Gemini CLI וכדומה).
+הקריאה לסוכנים נעשית על ידי הרצת תוכניות שורת פקודה שמותקנות במחשב (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI וכדומה).
 Mynah לא מטפלת במפתחות API; כל תוכנית דואגת להתחברות של עצמה.
 
 ## 2. התקנה והרצה ראשונה
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # כל תוכנית אחרת
 ```
 

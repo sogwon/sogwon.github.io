@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-عامل‌ها با اجرای برنامه‌های خط فرمانی که روی رایانهٔ شما نصب‌اند فراخوانی می‌شوند (Claude Code، Codex CLI، Gemini CLI و مانند آن‌ها).
+عامل‌ها با اجرای برنامه‌های خط فرمانی که روی رایانهٔ شما نصب‌اند فراخوانی می‌شوند (Claude Code، Codex CLI، Gemini CLI، Antigravity CLI و مانند آن‌ها).
 Mynah با کلیدهای API کاری ندارد؛ هر برنامه خودش ورود به حساب را انجام می‌دهد.
 
 ## 2. نصب و نخستین اجرا
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # هر برنامهٔ دیگر
 ```
 

@@ -251,6 +251,7 @@ agent claude                                      # הראשון שהוצהר ה
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | פלט JSON; הטיפוס מועבר עם `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | הפלט הסטנדרטי |
 | `gemini` | Gemini CLI: `gemini -p prompt` | הפלט הסטנדרטי |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | הפלט הסטנדרטי |
 | `cli` | כל תוכנית אחרת: `cmd [args...] prompt` | הפלט הסטנדרטי |
 
 - סוכנים מוצהרים לפני כל הוראה אחרת. כל סוג פועל על ידי הרצה של תוכנית שורת פקודה, בלי לעבור דרך shell, ולכן פרומפט בטוח לא משנה אילו תווים יש בו.
