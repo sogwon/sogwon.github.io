@@ -11,11 +11,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* STYLE follows the Mynah site (sogwon.github.io/mynah/): warm paper background, ink text, one yellow accent
-   COLOUR paper #F6F4EE, ink #1B1B18, yellow #F2B705, soft text #5C5A52, ink sidebar and tab band; group colours are muted warm tones
+/* STYLE achromatic: white and grey surfaces, near-black text, no group colours; the yellow dot in the sidebar is the only colour
+   COLOUR pure greys only (R=G=B); state is shown by contrast: selected = inverted, hover = darker grey or underline
    TYPE IBM Plex Sans KR for text and headings + JetBrains Mono for numbers, dates and small labels
-   LAYOUT 236px sidebar holding the clock; content = feature row + group cards flowing into as many 250px columns as fit; each group colour marks its bar and icons; phone: sidebar becomes a top bar */
-:root{color-scheme:light dark;--side:#1B1B18;--side2:#26251F;--blue:#F2B705;--y:#F2B705;--bg:light-dark(#F6F4EE,#141411);--card:light-dark(#FFFDF8,#1F1E1A);--tile:light-dark(#F1EEE5,#26251F);--line:light-dark(#E3DFD3,#3A3832);--ink:light-dark(#1B1B18,#EDEAE0);--mute:light-dark(#5C5A52,#9C9888);--lk:light-dark(#6B5A00,#F2B705)}
+   LAYOUT 236px sidebar holding the clock; content = feature row + group cards flowing into as many 250px columns as fit; phone: sidebar becomes a top bar */
+:root{color-scheme:light dark;--side:#171717;--y:#F2B705;--bg:light-dark(#F5F5F5,#121212);--card:light-dark(#FFFFFF,#1D1D1D);--tile:light-dark(#EFEFEF,#2A2A2A);--hover:light-dark(#E2E2E2,#383838);--line:light-dark(#E0E0E0,#333333);--ink:light-dark(#171717,#EDEDED);--mute:light-dark(#5E5E5E,#A0A0A0)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -23,59 +23,59 @@ body{word-break:keep-all;background:var(--bg);color:var(--ink);font:15px/1.5 "IB
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
-.side{position:sticky;top:0;height:100vh;background:var(--side);color:#C9C5B8;padding:18px 12px;display:flex;flex-direction:column;gap:18px}
+.side{position:sticky;top:0;height:100vh;background:var(--side);color:#C8C8C8;padding:18px 12px;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;align-items:center;gap:12px;min-height:34px;padding:6px 12px 2px}
-.dot{flex:none;width:13px;height:13px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px #F6F4EE}
-.now{display:flex;flex-direction:column;gap:6px;padding:0 12px 16px;border-bottom:1px solid #3A3832}
-.now b{font:700 34px/1 "JetBrains Mono",monospace;color:#F6F4EE;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.now span{font-size:13px;color:#9C9888}
+.dot{flex:none;width:13px;height:13px;border-radius:50%;background:var(--y);box-shadow:0 0 0 4px #F5F5F5}
+.now{display:flex;flex-direction:column;gap:6px;padding:0 12px 16px;border-bottom:1px solid #383838}
+.now b{font:700 34px/1 "JetBrains Mono",monospace;color:#F5F5F5;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.now span{font-size:13px;color:#A0A0A0}
 nav{display:flex;flex-direction:column;gap:4px}
-nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:500;color:#C9C5B8;text-align:left;cursor:pointer}
-nav button svg{flex:none;width:18px;height:18px;color:#9C9888}
+nav button{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;font-size:15px;font-weight:500;color:#C8C8C8;text-align:left;cursor:pointer}
+nav button svg{flex:none;width:18px;height:18px;color:#A0A0A0}
 nav button:hover{background:rgba(255,255,255,.06)}
-nav button[aria-current]{background:var(--y);color:#1B1B18;font-weight:700}
-nav button[aria-current] svg{color:#1B1B18}
-nav button:focus-visible{outline:2px solid var(--y);outline-offset:1px}
-.sfoot{margin-top:auto;padding:0 12px;font-size:13px;color:#9C9888}
+nav button[aria-current]{background:#F5F5F5;color:#171717;font-weight:700}
+nav button[aria-current] svg{color:#171717}
+nav button:focus-visible{outline:2px solid #F5F5F5;outline-offset:1px}
+.sfoot{margin-top:auto;padding:0 12px;font-size:13px;color:#A0A0A0}
 .sfoot a{display:inline-block;padding:4px 0}
-.sfoot a:hover{color:var(--y)}
-.sfoot a:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+.sfoot a:hover{color:#F5F5F5}
+.sfoot a:focus-visible{outline:2px solid #F5F5F5;outline-offset:2px}
 .main{display:flex;flex-direction:column;min-width:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .content{padding:20px 22px 40px;max-width:1680px;width:100%}
 .foot{display:none;margin-top:auto;padding:0 22px 22px;font-size:13px;color:var(--mute)}
 .foot a{display:inline-block;padding:4px 0}
-.foot a:hover{color:var(--lk)}
+.foot a:hover{color:var(--ink)}
 .view{display:none}
 .view.on{display:block}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* 시작: 위쪽 대표 카드 3개, 그 아래 그룹 카드를 여러 단으로 흘려 채운다 */
 .feat{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:16px}
 .fl,.ftop{list-style:none;margin:0;padding:0}
 .ftop{margin-bottom:10px}
 .ftop a{font:700 20px/1.2 "IBM Plex Sans KR",sans-serif}
-.ftop a:hover{color:var(--lk)}
+.ftop a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .fl{display:flex;flex-wrap:wrap;gap:6px}
 .fl a{display:inline-flex;align-items:center;white-space:nowrap;min-height:32px;padding:4px 10px;border-radius:8px;background:var(--tile);font-size:14px;font-weight:500}
-.fl a:hover{background:color-mix(in srgb,var(--y) 28%,var(--card))}
+.fl a:hover{background:var(--hover)}
 .grid{display:flex;gap:16px;align-items:flex-start}
 .gc{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px}
 .gc>.card{padding:12px 10px 10px}
 .gh{display:flex;align-items:center;gap:8px;margin:0 6px 6px;font:700 14px/1.3 "IBM Plex Sans KR",sans-serif}
-.gh::before{content:"";flex:none;width:4px;height:14px;border-radius:2px;background:var(--c)}
 .gh span{margin-left:auto;font:600 12px "JetBrains Mono",monospace;color:var(--mute)}
 .rl{list-style:none;margin:0;padding:0}
 .rl a{display:flex;align-items:center;gap:10px;min-height:32px;padding:4px 6px;border-radius:8px;font-size:14.5px;font-weight:500}
-.rl a:hover{background:color-mix(in srgb,var(--c) 12%,var(--card))}
+.rl a:hover{background:var(--tile)}
 .rl .n{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sq{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--c);color:#FFFDF8;font:700 12px/1 "JetBrains Mono","IBM Plex Sans KR",monospace}
+.sq{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:var(--tile);color:var(--mute);font:700 12px/1 "JetBrains Mono","IBM Plex Sans KR",monospace}
+.rl a:hover .sq{background:var(--hover);color:var(--ink)}
 .sq svg{width:14px;height:14px}
 .mt{display:flex;flex-wrap:wrap;gap:4px;margin:0 4px 8px}
 .mt button{border:0;border-radius:8px;padding:5px 10px;background:var(--tile);font-size:13px;font-weight:700;color:var(--mute);cursor:pointer}
 .mt button:hover{color:var(--ink)}
-.mt button[aria-selected=true]{background:var(--y);color:#1B1B18}
-.mt button:focus-visible{outline:2px solid var(--lk);outline-offset:1px}
+.mt button[aria-selected=true]{background:var(--ink);color:var(--card)}
+.mt button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 /* 뮤지엄 & 위인 */
 .stack{display:grid;gap:18px}
 #v-life .stack{gap:28px;align-items:start}
@@ -84,20 +84,20 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
 .ppl{display:grid;gap:0 28px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .p{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:9px 2px;border-top:1px solid var(--line)}
 .p>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 12px}
-.av{width:28px;height:28px;margin-top:2px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#F6F4EE;font:600 13px/1 "JetBrains Mono",monospace}
+.av{width:28px;height:28px;margin-top:2px;border-radius:8px;display:grid;place-items:center;background:var(--hover);color:var(--mute);font:600 13px/1 "JetBrains Mono",monospace}
 .p h2{margin:0;font:700 15px/1.4 "JetBrains Mono","IBM Plex Sans KR",monospace}
-.p h2 a:hover{color:var(--lk)}
+.p h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .p h2 span{margin-left:6px;font:500 13px/1 "JetBrains Mono",monospace;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .bio{flex:0 0 100%;margin:0;font-size:14px}
-.bio a,.chips a{color:var(--lk);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.bio a,.chips a{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-decoration-thickness:1px;text-underline-offset:3px}
 .chips{display:flex;flex-wrap:wrap;gap:1px 10px;font-size:13px}
 .tline{list-style:none;margin:0;padding:0}
 .tline li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:11px 4px;border-top:1px solid var(--line)}
 .tline li:first-child{border-top:0}
-.yr{font:700 15px/1.5 "JetBrains Mono",monospace;color:var(--lk);white-space:nowrap;font-variant-numeric:tabular-nums}
+.yr{font:700 15px/1.5 "JetBrains Mono",monospace;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
 .yr.rep{visibility:hidden}
 .ex a{font-size:15px;font-weight:500}
-.ex a:hover{color:var(--lk)}
+.ex a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;padding:12px 16px;gap:10px 16px;flex-direction:row;flex-wrap:wrap;align-items:center}.brand,.sfoot{display:none}.now{flex-direction:row;align-items:baseline;gap:10px;padding:0;border:0;margin-right:auto}.now b{font-size:22px}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto;padding:8px 12px}.feat{grid-template-columns:minmax(0,1fr)}.content{padding:16px 16px 32px}.foot{display:block;padding:0 16px 18px}}
 @media(max-width:700px){.ppl{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tline li{grid-template-columns:minmax(0,1fr);gap:2px}.yr.rep{display:none}.now span{display:none}}
@@ -129,28 +129,28 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
           <section aria-label="뮤지엄"><h2 class="vt">뮤지엄</h2><div class="card"><ul class="tline" id="museum"></ul></div></section>
           <section aria-label="위인"><h2 class="vt">위인</h2>
             <div class="ppl" id="people">
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">AL</span>
                 <div>
                   <h2><a class="go n2" href="https://www.computerhistory.org/babbage/adalovelace/" target="_blank" rel="noopener">Ada Lovelace</a> <span>1815–1852</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Analytical_engine" target="_blank" rel="noopener">해석 기관</a>용 알고리즘을 쓴 최초의 프로그래머입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">JM</span>
                 <div>
                   <h2><a class="go n2" href="https://clerkmaxwellfoundation.org/" target="_blank" rel="noopener">James Clerk Maxwell</a> <span>1831–1879</span></h2>
                   <p class="bio">전기·자기·빛을 <a href="https://en.wikipedia.org/wiki/Maxwell%27s_equations" target="_blank" rel="noopener">맥스웰 방정식</a>으로 통합한 물리학자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">NT</span>
                 <div>
                   <h2><a class="go n2" href="https://tesla-museum.org/" target="_blank" rel="noopener">Nikola Tesla</a> <span>1856–1943</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Induction_motor" target="_blank" rel="noopener">유도 전동기</a>와 교류 송전 시스템을 만든 발명가입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">AT</span>
                 <div>
                   <h2><a class="go n2" href="https://turingarchive.kings.cam.ac.uk/" target="_blank" rel="noopener">Alan Turing</a> <span>1912–1954</span></h2>
@@ -160,14 +160,14 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Turing_machine" target="_blank" rel="noopener">튜링 기계</a>로 계산 이론을 세우고 튜링 테스트를 제안한 수학자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">JN</span>
                 <div>
                   <h2><a class="go n2" href="https://en.wikipedia.org/wiki/John_von_Neumann" target="_blank" rel="noopener">John von Neumann</a> <span>1903–1957</span></h2>
                   <p class="bio">프로그램 내장 방식의 <a href="https://en.wikipedia.org/wiki/Von_Neumann_architecture" target="_blank" rel="noopener">폰 노이만 구조</a>를 정립한 수학자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">CS</span>
                 <div>
                   <h2><a class="go n2" href="https://www.nokia.com/bell-labs/claude-shannon/" target="_blank" rel="noopener">Claude Shannon</a> <span>1916–2001</span></h2>
@@ -177,35 +177,35 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Information_theory" target="_blank" rel="noopener">정보 이론</a>을 만들고 비트 개념을 정립한 수학자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">JB</span>
                 <div>
                   <h2><a class="go n2" href="https://www.ibm.com/history/john-backus" target="_blank" rel="noopener">John Backus</a> <span>1924–2007</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Fortran" target="_blank" rel="noopener">Fortran</a> 언어와 BNF 표기법을 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">KT</span>
                 <div>
                   <h2><a class="go n2" href="https://computerhistory.org/profile/ken-thompson/" target="_blank" rel="noopener">Ken Thompson</a> <span>1943–</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Unix" target="_blank" rel="noopener">Unix</a>와 B 언어를 만들고 UTF-8, <a href="https://go.dev/" target="_blank" rel="noopener">Go</a>를 공동 설계한 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">NW</span>
                 <div>
                   <h2><a class="go n2" href="https://people.inf.ethz.ch/wirth/" target="_blank" rel="noopener">Niklaus Wirth</a> <span>1934–2024</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Pascal_%28programming_language%29" target="_blank" rel="noopener">Pascal</a>, Modula-2, Oberon 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">DR</span>
                 <div>
                   <h2><a class="go n2" href="https://www.nokia.com/bell-labs/about/dennis-m-ritchie/" target="_blank" rel="noopener">Dennis Ritchie</a> <span>1941–2011</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/C_%28programming_language%29" target="_blank" rel="noopener">C</a> 언어를 만들고 Unix를 공동 개발한 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">AH</span>
                 <div>
                   <h2><a class="go n2" href="https://github.com/ahejlsberg" target="_blank" rel="noopener">Anders Hejlsberg</a> <span>1960–</span></h2>
@@ -216,7 +216,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Turbo_Pascal" target="_blank" rel="noopener">Turbo Pascal</a>을 만들고 <a href="https://en.wikipedia.org/wiki/C_Sharp_%28programming_language%29" target="_blank" rel="noopener">C#</a>, <a href="https://www.typescriptlang.org/" target="_blank" rel="noopener">TypeScript</a>의 설계를 이끈 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">BS</span>
                 <div>
                   <h2><a class="go n2" href="https://www.stroustrup.com/" target="_blank" rel="noopener">Bjarne Stroustrup</a> <span>1950–</span></h2>
@@ -227,7 +227,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/C%2B%2B" target="_blank" rel="noopener">C++</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">GH</span>
                 <div>
                   <h2><a class="go n2" href="https://www.cs.toronto.edu/~hinton/" target="_blank" rel="noopener">Geoffrey Hinton</a> <span>1947–</span></h2>
@@ -237,7 +237,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Backpropagation" target="_blank" rel="noopener">역전파</a>와 딥러닝 연구를 이끈 과학자로, 2024년 노벨 물리학상을 받았습니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">GR</span>
                 <div>
                   <h2><a class="go n2" href="https://gvanrossum.github.io/" target="_blank" rel="noopener">Guido van Rossum</a> <span>1956–</span></h2>
@@ -250,14 +250,14 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://www.python.org/" target="_blank" rel="noopener">Python</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">JG</span>
                 <div>
                   <h2><a class="go n2" href="https://universeodon.com/@JamesGosling" target="_blank" rel="noopener">James Gosling</a> <span>1955–</span></h2>
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/Java_%28programming_language%29" target="_blank" rel="noopener">Java</a> 언어를 만들고 설계를 이끈 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">RL</span>
                 <div>
                   <h2><a class="go n2" href="https://toys.lerdorf.com/" target="_blank" rel="noopener">Rasmus Lerdorf</a> <span>1968–</span></h2>
@@ -265,7 +265,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/PHP" target="_blank" rel="noopener">PHP</a> 언어를 처음 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">BE</span>
                 <div>
                   <h2><a class="go n2" href="https://brendaneich.com/" target="_blank" rel="noopener">Brendan Eich</a> <span>1961–</span></h2>
@@ -276,7 +276,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener">JavaScript</a> 언어를 만들고 Mozilla와 <a href="https://brave.com/" target="_blank" rel="noopener">Brave</a>를 공동 창업한 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">YM</span>
                 <div>
                   <h2><a class="go n2" href="https://matz.rubyist.net/" target="_blank" rel="noopener">Yukihiro Matsumoto</a> <span>1965–</span></h2>
@@ -287,7 +287,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://www.ruby-lang.org/ko/" target="_blank" rel="noopener">Ruby</a> 언어를 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">CL</span>
                 <div>
                   <h2><a class="go n2" href="https://nondot.org/sabre/" target="_blank" rel="noopener">Chris Lattner</a> <span>1978–</span></h2>
@@ -299,7 +299,7 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
                   <p class="bio"><a href="https://en.wikipedia.org/wiki/LLVM" target="_blank" rel="noopener">LLVM</a>, <a href="https://en.wikipedia.org/wiki/Clang" target="_blank" rel="noopener">Clang</a>, MLIR, <a href="https://en.wikipedia.org/wiki/Swift_%28programming_language%29" target="_blank" rel="noopener">Swift</a>를 만든 개발자입니다.</p>
                 </div>
               </article>
-              <article class="p it" style="--c:#1B1B18">
+              <article class="p it">
                 <span class="av" aria-hidden="true">FL</span>
                 <div>
                   <h2><a class="go n2" href="https://profiles.stanford.edu/fei-fei-li" target="_blank" rel="noopener">Fei-Fei Li</a> <span>1976–</span></h2>
@@ -321,24 +321,24 @@ a:focus-visible{outline:2px solid var(--lk);outline-offset:2px}
 {
 const V={home:'시작',life:'뮤지엄 & 위인'};
 const G=[
- {s:'work',t:'영업 & 기술지원',c:'#3A5A7A',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
- {s:'work',t:'연락 & 약속',c:'#9C4A3A',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
- {s:'feat',t:'사내 협업',c:'#1B1B18',w:0,l:[['그룹웨어','https://gw.com2us.com/'],['회사','https://sites.google.com/com2us.com/platform/'],['지침','https://sites.google.com/view/my-company-guideline/'],['Jira','https://com2us.atlassian.net/jira/'],['Wiki','https://com2us.atlassian.net/wiki/'],['Nexus','https://script.google.com/a/macros/com2us.com/s/AKfycbx_Ohpd1dX8NUOt72TUYotS_0zYzprLDuuh7ZZReQ2_KZYdtxv_fqi7716h-8UZpjnL/exec']]},
- {s:'feat',t:'Hive & Services',c:'#1B1B18',w:0,l:[['Hive & Services','https://hiveplatform.ai/'],['Group','https://group.withhive.com/'],['Console','https://console.withhive.com/'],['Developers','https://developers.withhive.com/'],['finder','https://cosmicgarden578.ddns.net/']]},
- {s:'feat',t:'Tencent Cloud',c:'#1B1B18',w:0,l:[['Tencent Cloud','https://www.tencentcloud.com/'],['Console','https://console.tencentcloud.com/'],['CloudBase','https://tcb.tencentcloud.com/dev'],['WAND Guide','https://doc.tencentpoc.com/justinkim/page']]},
- {s:'work',t:'회사 드라이브',c:'#4F6B3A',w:1,l:[['내 드라이브','https://drive.google.com/drive/u/0/my-drive'],['컴투스플랫폼','https://drive.google.com/drive/u/0/folders/0AItLcZJsAzyeUk9PVA'],['플랫폼 사업','https://drive.google.com/drive/u/0/folders/0AO8UVXmlZITqUk9PVA'],['회의록','https://drive.google.com/drive/u/0/folders/1yTZ6ric-nk8HWTRgIRIPAEoGFAI06j8X'],['월간보고','https://drive.google.com/drive/u/0/folders/16xg_r7hRGh89wO0vhDw93wUerpGSdRoO'],['그룹사 공유','https://drive.google.com/drive/u/0/folders/0AG4A7-ScHuoIUk9PVA'],['지주정책부문','https://drive.google.com/drive/u/0/folders/1qUOtMdCbtSbvhpv_LKcL3vCd41N-743X'],['외부 배포','https://drive.google.com/drive/u/0/folders/0AP2sNWW5ht9tUk9PVA']]},
- {s:'exp',t:'경비 시스템',c:'#6B5A00',w:0,l:[['삼성카드','https://www.samsungcard.com/personal/main/UHPPCO0101M0.jsp','S'],['컴투스플랫폼','https://em.com2us.com/','P'],['컴투스홀딩스','https://ch-em.com2us.com/','H']]},
- {s:'util',t:'유틸리티 & 기타',c:'#5C5A52',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/'],['Keychron launcher','https://launcher.keychron.com/#/keymap'],['서버 시간','https://time.navyism.com/']]},
- {s:'work',t:'영어 학습',c:'#6A5A8C',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
- {s:'work',t:'소셜 포스팅',c:'#2F6F6A',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
- {s:'life',t:'AI & 개발',c:'#7A3E5C',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/'],['Mynah','https://sogwon.github.io/mynah/']]},
- {s:'life',t:'개인 드라이브',c:'#8A5A2B',w:0,l:[['내 드라이브','https://drive.google.com/drive/u/2/my-drive'],['개인 노트','https://drive.google.com/drive/u/2/folders/1TwAJdQrdFSYfZwMdahpiDjCNO9FbOVDc'],['하드락골프클럽','https://drive.google.com/drive/u/2/folders/1GdFGUMBZb8B_tTpQ7XEWHPDEExxpOCHw']]},
- {s:'ref',t:'업무 참고',c:'#4A6670',w:0,l:[['Product Hunt','https://www.producthunt.com/'],['위시켓','https://www.wishket.com/'],['Supabase','https://supabase.com/'],['Firebase','https://firebase.google.com/'],['Appwrite','https://appwrite.io/'],['Convex','https://www.convex.dev/'],['Neon','https://neon.com/'],['Vercel','https://vercel.com/']]},
- {s:'cl',t:'Claude 시트',c:'#B5562E',w:0,l:[['입퇴사자','https://claude.ai/artifact/HShRFXF4oXoqqJ146R1ptf','시트'],['부의금 & 화환','https://claude.ai/artifact/TyBnufE4CFnPdDxGWGPuVc','시트'],['선물 교환','https://claude.ai/artifact/3cwx1xiCfkWj5esXoSadQP','시트'],['가계부','https://claude.ai/artifact/S5AAxuDuC9s2D2CfcpKScN','시트'],['하드락골프클럽','https://claude.ai/artifact/Go2BnLucyBv4A3JqfJoswD','시트'],['골프 라운드 이력','https://claude.ai/artifact/L55KS6NHXVt1Gh1aCHxghT','시트'],['술 구매 내역','https://claude.ai/artifact/TyFr2ZYUGDLvSWhyTu25Aq','시트'],['비용 청구','https://claude.ai/artifact/FsmWTthQ29k1paJYwEW6NQ','시트'],['2026 비용 청구','https://claude.ai/artifact/Q9BSH1yT8sJQTZrgFM2APC','시트']]},
- {s:'media',t:'뉴스',c:'#4A6670',l:[['Google 뉴스','https://news.google.com/topstories?hl=ko&gl=KR&ceid=KR:ko'],['네이버 뉴스','https://news.naver.com/'],['다음 뉴스','https://news.daum.net/'],['연합뉴스','https://www.yna.co.kr/'],['경향신문','https://www.khan.co.kr/'],['네이버 스포츠','https://sports.news.naver.com/']]},
- {s:'media',t:'테크',c:'#4F6B3A',l:[['Tech URLs','https://techurls.com/'],['GeekNews','https://news.hada.io/'],['ZDNET Korea','https://zdnet.co.kr/'],['전자신문','https://www.etnews.com/'],['블로터','https://www.bloter.net/'],['디지털타임스','https://www.dt.co.kr/']]},
- {s:'media',t:'게임',c:'#3A5A7A',l:[['게임메카','https://www.gamemeca.com/'],['게임톡','https://www.gametoc.co.kr/'],['디스이즈게임','https://www.thisisgame.com/'],['루리웹','https://bbs.ruliweb.com/'],['인벤','https://www.inven.co.kr/'],['GI.biz','https://www.gamesindustry.biz/']]},
- {s:'media',t:'시사',c:'#8A5A2B',l:[['고발뉴스','https://www.gobalnews.com/'],['뉴스타파','https://newstapa.org/'],['민중의 소리','https://www.vop.co.kr/'],['오마이뉴스','https://www.ohmynews.com/'],['프레시안','https://www.pressian.com/'],['ㅍㅍㅅㅅ','https://ppss.kr/']]}
+ {s:'work',t:'영업 & 기술지원',w:0,l:[['컴투스플랫폼','https://platform.com2us.com/'],['Relate','https://app.relate.so/'],['Zendesk','https://support.hiveplatform.ai/hc/ko/requests?query=&page=1&selected_tab_name=org-requests&organization_id=11875544072847'],['Hive Instatus','https://hiveplatform.instatus.com/']]},
+ {s:'work',t:'연락 & 약속',w:0,l:[['Gmail','https://mail.google.com/mail/u/0/#inbox'],['Calendar','https://calendar.google.com/calendar/u/0/r'],['Contacts','https://contacts.google.com/u/0/?pageId=none'],['사람 노트','https://drive.google.com/drive/u/2/folders/1IF07_8GHfq4UR9d3PPGDu0TraQV972Az'],['Keep','https://keep.google.com/u/0/'],['Maps','https://www.google.com/maps'],['네이버 지도','https://map.naver.com/p?c=15.00,0,0,0,dh'],['카카오 맵','https://map.kakao.com/']]},
+ {s:'feat',t:'사내 협업',w:0,l:[['그룹웨어','https://gw.com2us.com/'],['회사','https://sites.google.com/com2us.com/platform/'],['지침','https://sites.google.com/view/my-company-guideline/'],['Jira','https://com2us.atlassian.net/jira/'],['Wiki','https://com2us.atlassian.net/wiki/'],['Nexus','https://script.google.com/a/macros/com2us.com/s/AKfycbx_Ohpd1dX8NUOt72TUYotS_0zYzprLDuuh7ZZReQ2_KZYdtxv_fqi7716h-8UZpjnL/exec']]},
+ {s:'feat',t:'Hive & Services',w:0,l:[['Hive & Services','https://hiveplatform.ai/'],['Group','https://group.withhive.com/'],['Console','https://console.withhive.com/'],['Developers','https://developers.withhive.com/'],['finder','https://cosmicgarden578.ddns.net/']]},
+ {s:'feat',t:'Tencent Cloud',w:0,l:[['Tencent Cloud','https://www.tencentcloud.com/'],['Console','https://console.tencentcloud.com/'],['CloudBase','https://tcb.tencentcloud.com/dev'],['WAND Guide','https://doc.tencentpoc.com/justinkim/page']]},
+ {s:'work',t:'회사 드라이브',w:1,l:[['내 드라이브','https://drive.google.com/drive/u/0/my-drive'],['컴투스플랫폼','https://drive.google.com/drive/u/0/folders/0AItLcZJsAzyeUk9PVA'],['플랫폼 사업','https://drive.google.com/drive/u/0/folders/0AO8UVXmlZITqUk9PVA'],['회의록','https://drive.google.com/drive/u/0/folders/1yTZ6ric-nk8HWTRgIRIPAEoGFAI06j8X'],['월간보고','https://drive.google.com/drive/u/0/folders/16xg_r7hRGh89wO0vhDw93wUerpGSdRoO'],['그룹사 공유','https://drive.google.com/drive/u/0/folders/0AG4A7-ScHuoIUk9PVA'],['지주정책부문','https://drive.google.com/drive/u/0/folders/1qUOtMdCbtSbvhpv_LKcL3vCd41N-743X'],['외부 배포','https://drive.google.com/drive/u/0/folders/0AP2sNWW5ht9tUk9PVA']]},
+ {s:'exp',t:'경비 시스템',w:0,l:[['삼성카드','https://www.samsungcard.com/personal/main/UHPPCO0101M0.jsp','S'],['컴투스플랫폼','https://em.com2us.com/','P'],['컴투스홀딩스','https://ch-em.com2us.com/','H']]},
+ {s:'util',t:'유틸리티 & 기타',w:0,l:[['네이버','https://www.naver.com/'],['YouTube','https://www.youtube.com/'],['Netflix Codes','https://www.netflix-codes.com/'],['Keychron launcher','https://launcher.keychron.com/#/keymap'],['서버 시간','https://time.navyism.com/']]},
+ {s:'work',t:'영어 학습',w:0,l:[['Wall Street','https://world.wallstreetenglish.com/learn/login'],['Gemini','https://gemini.google.com/app'],['다음 영어 사전','https://dic.daum.net/index.do?dic=eng'],['Flashcards','https://drive.google.com/drive/folders/1D-g6z7gro4Ji3fEvOIB59JilYRK8sDRr']]},
+ {s:'work',t:'소셜 포스팅',w:0,l:[['LinkedIn','https://www.linkedin.com/feed/'],['X','https://x.com/'],['다음 맞춤법','https://alldic.daum.net/grammar_checker.do'],['Google 번역','https://translate.google.co.kr/?sl=auto&tl=en&op=translate']]},
+ {s:'life',t:'AI & 개발',w:1,l:[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/new'],['Genspark','https://www.genspark.ai/'],['GitHub','https://github.com/'],['Google AI Studio','https://aistudio.google.com/prompts/new_chat'],['Grok','https://grok.com/'],['인프런','https://www.inflearn.com/'],['Mynah','https://sogwon.github.io/mynah/']]},
+ {s:'life',t:'개인 드라이브',w:0,l:[['내 드라이브','https://drive.google.com/drive/u/2/my-drive'],['개인 노트','https://drive.google.com/drive/u/2/folders/1TwAJdQrdFSYfZwMdahpiDjCNO9FbOVDc'],['하드락골프클럽','https://drive.google.com/drive/u/2/folders/1GdFGUMBZb8B_tTpQ7XEWHPDEExxpOCHw']]},
+ {s:'ref',t:'업무 참고',w:0,l:[['Product Hunt','https://www.producthunt.com/'],['위시켓','https://www.wishket.com/'],['Supabase','https://supabase.com/'],['Firebase','https://firebase.google.com/'],['Appwrite','https://appwrite.io/'],['Convex','https://www.convex.dev/'],['Neon','https://neon.com/'],['Vercel','https://vercel.com/']]},
+ {s:'cl',t:'Claude 시트',w:0,l:[['입퇴사자','https://claude.ai/artifact/HShRFXF4oXoqqJ146R1ptf','시트'],['부의금 & 화환','https://claude.ai/artifact/TyBnufE4CFnPdDxGWGPuVc','시트'],['선물 교환','https://claude.ai/artifact/3cwx1xiCfkWj5esXoSadQP','시트'],['가계부','https://claude.ai/artifact/S5AAxuDuC9s2D2CfcpKScN','시트'],['하드락골프클럽','https://claude.ai/artifact/Go2BnLucyBv4A3JqfJoswD','시트'],['골프 라운드 이력','https://claude.ai/artifact/L55KS6NHXVt1Gh1aCHxghT','시트'],['술 구매 내역','https://claude.ai/artifact/TyFr2ZYUGDLvSWhyTu25Aq','시트'],['비용 청구','https://claude.ai/artifact/FsmWTthQ29k1paJYwEW6NQ','시트'],['2026 비용 청구','https://claude.ai/artifact/Q9BSH1yT8sJQTZrgFM2APC','시트']]},
+ {s:'media',t:'뉴스',l:[['Google 뉴스','https://news.google.com/topstories?hl=ko&gl=KR&ceid=KR:ko'],['네이버 뉴스','https://news.naver.com/'],['다음 뉴스','https://news.daum.net/'],['연합뉴스','https://www.yna.co.kr/'],['경향신문','https://www.khan.co.kr/'],['네이버 스포츠','https://sports.news.naver.com/']]},
+ {s:'media',t:'테크',l:[['Tech URLs','https://techurls.com/'],['GeekNews','https://news.hada.io/'],['ZDNET Korea','https://zdnet.co.kr/'],['전자신문','https://www.etnews.com/'],['블로터','https://www.bloter.net/'],['디지털타임스','https://www.dt.co.kr/']]},
+ {s:'media',t:'게임',l:[['게임메카','https://www.gamemeca.com/'],['게임톡','https://www.gametoc.co.kr/'],['디스이즈게임','https://www.thisisgame.com/'],['루리웹','https://bbs.ruliweb.com/'],['인벤','https://www.inven.co.kr/'],['GI.biz','https://www.gamesindustry.biz/']]},
+ {s:'media',t:'시사',l:[['고발뉴스','https://www.gobalnews.com/'],['뉴스타파','https://newstapa.org/'],['민중의 소리','https://www.vop.co.kr/'],['오마이뉴스','https://www.ohmynews.com/'],['프레시안','https://www.pressian.com/'],['ㅍㅍㅅㅅ','https://ppss.kr/']]}
 ];
 
 const M=[
@@ -386,17 +386,16 @@ const P={
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${P[k]}</svg>`;
 const ini=n=>n.replace(/^(Google|Tencent)\s+/,'').charAt(0).toUpperCase();
 const A=(u,n,x,cls,inner)=>`<a class="go ${cls||''}" href="${esc(u)}" target="_blank" rel="noopener" data-n="${esc(n)}" data-x="${esc(x)}" title="${esc(n)}">${inner}</a>`;
-// 아이콘 색은 카드(또는 미디어 목록)의 --c를 물려받는다
 const sq=(k,n)=>`<span class="sq">${P[k]?svg(k):esc(ini(n))}</span>`;
 const by=s=>G.filter(g=>g.s===s);
 const row=(g,[n,u,ic])=>{const k=P[ic]?ic:kind(u);return `<li>${A(u,n,g.t+' '+k,'',sq(k,ic||n)+`<span class="n">${esc(n)}</span>`)}</li>`};
-const card=g=>`<section class="card" style="--c:${g.c}"><h2 class="gh">${esc(g.t)}<span>${g.l.length}</span></h2><ul class="rl">${g.l.map(x=>row(g,x)).join('')}</ul></section>`;
+const card=g=>`<section class="card"><h2 class="gh">${esc(g.t)}<span>${g.l.length}</span></h2><ul class="rl">${g.l.map(x=>row(g,x)).join('')}</ul></section>`;
 document.getElementById('feat').innerHTML=by('feat').map(g=>`<section class="card"><ul class="ftop">${g.l.slice(0,1).map(([n,u])=>`<li>${A(u,n,g.t,'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul><ul class="fl">${g.l.slice(1).map(([n,u])=>`<li>${A(u,n,g.t+' '+kind(u),'',`<span class="n">${esc(n)}</span>`)}</li>`).join('')}</ul></section>`).join('');
 // 카드는 이 순서대로, 그때 가장 짧은 단에 하나씩 들어간다 (단 수는 폭에 따라 정해진다)
 const ORDER=['영업 & 기술지원','연락 & 약속','회사 드라이브','Claude 시트','경비 시스템','AI & 개발','개인 드라이브','영어 학습','소셜 포스팅','업무 참고','미디어','유틸리티 & 기타'];
 const MG=by('media');
 let mi=0;try{mi=Math.min(+localStorage.getItem('home.media')||0,MG.length-1)}catch(e){}
-const media=`<section class="card" style="--c:var(--y)"><h2 class="gh" id="mh">미디어</h2><div class="mt" role="tablist" aria-labelledby="mh">${MG.map((g,i)=>`<button type="button" role="tab" id="mt${i}" aria-controls="mp${i}" aria-selected="${i===mi}" tabindex="${i===mi?0:-1}">${esc(g.t)}</button>`).join('')}</div>${MG.map((g,i)=>`<ul class="rl" role="tabpanel" id="mp${i}" aria-labelledby="mt${i}" style="--c:${g.c}"${i===mi?'':' hidden'}>${g.l.map(x=>row(g,x)).join('')}</ul>`).join('')}</section>`;
+const media=`<section class="card"><h2 class="gh" id="mh">미디어</h2><div class="mt" role="tablist" aria-labelledby="mh">${MG.map((g,i)=>`<button type="button" role="tab" id="mt${i}" aria-controls="mp${i}" aria-selected="${i===mi}" tabindex="${i===mi?0:-1}">${esc(g.t)}</button>`).join('')}</div>${MG.map((g,i)=>`<ul class="rl" role="tabpanel" id="mp${i}" aria-labelledby="mt${i}"${i===mi?'':' hidden'}>${g.l.map(x=>row(g,x)).join('')}</ul>`).join('')}</section>`;
 const grid=document.getElementById('grid');
 const tmp=document.createElement('div');
 tmp.innerHTML=ORDER.map(t=>t==='미디어'?media:card(G.find(g=>g.t===t))).join('');
