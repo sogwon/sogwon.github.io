@@ -251,6 +251,7 @@ agent claude                                      # agent được khai báo đ�
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Đầu ra JSON; kiểu được truyền bằng `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Đầu ra chuẩn |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Đầu ra chuẩn |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Đầu ra chuẩn |
 | `cli` | Bất kỳ chương trình nào khác: `cmd [args...] prompt` | Đầu ra chuẩn |
 
 - Agent được khai báo trước mọi câu lệnh khác. Loại nào cũng hoạt động bằng cách chạy một chương trình dòng lệnh, không đi qua shell, nên prompt luôn an toàn dù chứa ký tự gì.

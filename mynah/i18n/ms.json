@@ -23,7 +23,7 @@
  "p_mood": "Apakah sentimen ulasan ini?",
  "s_good": "Ulasan yang baik",
  "llm_h2": "Tanya ejen, terima jenis yang anda minta",
- "llm_p": "Ejen dipanggil dengan menjalankan atur cara baris perintah yang dipasang pada komputer anda (Claude Code, Codex CLI, Gemini CLI dan sebagainya). Mynah tidak mengendalikan kunci API; setiap atur cara menguruskan log masuknya sendiri.",
+ "llm_p": "Ejen dipanggil dengan menjalankan atur cara baris perintah yang dipasang pada komputer anda (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI dan sebagainya). Mynah tidak mengendalikan kunci API; setiap atur cara menguruskan log masuknya sendiri.",
  "card1_title": "agent nama = kategori {pilihan}",
  "card1_p": "Isytiharkan ejen yang anda gunakan <strong>di bahagian atas fail</strong>. Ejen pertama yang diisytiharkan ialah ejen lalai.",
  "card2_title": "ask(nama) -> jenis /* gesaan */",

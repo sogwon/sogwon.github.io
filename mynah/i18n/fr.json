@@ -23,7 +23,7 @@
  "p_mood": "Quel est le sentiment exprimé par cet avis ?",
  "s_good": "Un bon avis",
  "llm_h2": "Interrogez un agent, recevez le type demandé",
- "llm_p": "Les agents sont appelés en exécutant des programmes en ligne de commande installés sur votre ordinateur (Claude Code, Codex CLI, Gemini CLI, etc.). Mynah ne gère pas de clés d'API ; chaque programme s'occupe de sa propre connexion.",
+ "llm_p": "Les agents sont appelés en exécutant des programmes en ligne de commande installés sur votre ordinateur (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, etc.). Mynah ne gère pas de clés d'API ; chaque programme s'occupe de sa propre connexion.",
  "card1_title": "agent nom = genre {options}",
  "card1_p": "Déclarez les agents que vous utilisez <strong>en haut du fichier</strong>. Le premier déclaré est l'agent par défaut.",
  "card2_title": "ask(nom) -> type /* prompt */",

@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Агенти викликаються запуском програм командного рядка, встановлених на вашому комп'ютері (Claude Code, Codex CLI, Gemini CLI тощо).
+Агенти викликаються запуском програм командного рядка, встановлених на вашому комп'ютері (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI тощо).
 Mynah не працює з ключами API: кожна програма сама відповідає за вхід в обліковий запис.
 
 ## 2. Встановлення і перший запуск
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # будь-яка інша програма
 ```
 

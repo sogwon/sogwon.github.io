@@ -65,7 +65,7 @@ function homeSchema(desc) {
         codeRepository: REPO,
         programmingLanguage: "C",
         license: REPO + "/blob/main/LICENSE",
-        version: "1.4",
+        version: "1.5",
         author: author,
         image: SITE + "og-image.png"
       }

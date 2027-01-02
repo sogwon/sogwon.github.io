@@ -23,7 +23,7 @@
  "p_mood": "Jaké vyznění má tato recenze?",
  "s_good": "Dobrá recenze",
  "llm_h2": "Zeptejte se agenta a dostanete typ, o který jste žádali",
- "llm_p": "Agenti se volají spuštěním programů příkazové řádky nainstalovaných ve vašem počítači (Claude Code, Codex CLI, Gemini CLI a další). Mynah nepracuje s klíči API; o přihlášení se každý program stará sám.",
+ "llm_p": "Agenti se volají spuštěním programů příkazové řádky nainstalovaných ve vašem počítači (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI a další). Mynah nepracuje s klíči API; o přihlášení se každý program stará sám.",
  "card1_title": "agent název = druh {volby}",
  "card1_p": "Agenty, které používáte, deklarujte <strong>na začátku souboru</strong>. První deklarovaný agent je výchozí.",
  "card2_title": "ask(název) -> typ /* prompt */",

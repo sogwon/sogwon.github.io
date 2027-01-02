@@ -251,6 +251,7 @@ agent claude                                      # 第一個宣告的是預設�
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 輸出；型別透過 `--json-schema` 傳遞 |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 標準輸出 |
 | `gemini` | Gemini CLI: `gemini -p prompt` | 標準輸出 |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | 標準輸出 |
 | `cli` | 其他任何程式: `cmd [args...] prompt` | 標準輸出 |
 
 - 代理要在其他所有陳述式之前宣告。每個種類都是透過執行命令列程式來運作的，不經過 shell，所以無論提示詞包含什麼字元都是安全的。

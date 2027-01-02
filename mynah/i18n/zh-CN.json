@@ -23,7 +23,7 @@
  "p_mood": "这条评论的情感是什么？",
  "s_good": "好评",
  "llm_h2": "向智能体提问，按类型拿到结果",
- "llm_p": "调用智能体的方式，是运行你电脑上安装的命令行程序（Claude Code、Codex CLI、Gemini CLI 等）。Mynah 不处理 API 密钥；登录由各个程序自行负责。",
+ "llm_p": "调用智能体的方式，是运行你电脑上安装的命令行程序（Claude Code、Codex CLI、Gemini CLI、Antigravity CLI 等）。Mynah 不处理 API 密钥；登录由各个程序自行负责。",
  "card1_title": "agent 名称 = 种类 {选项}",
  "card1_p": "在<strong>文件开头</strong>声明要使用的智能体。第一个声明的是默认智能体。",
  "card2_title": "ask(名称) -> 类型 /* 提示词 */",

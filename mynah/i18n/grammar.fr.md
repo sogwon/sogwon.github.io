@@ -251,6 +251,7 @@ agent claude                                      # le premier déclaré est l'a
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code) : `claude -p --output-format json ... -- prompt` | Sortie JSON ; le type est transmis avec `--json-schema` |
 | `codex` | Codex CLI : `codex exec --skip-git-repo-check -- prompt` | Sortie standard |
 | `gemini` | Gemini CLI : `gemini -p prompt` | Sortie standard |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli) : `agy -p prompt` | Sortie standard |
 | `cli` | Tout autre programme : `cmd [args...] prompt` | Sortie standard |
 
 - Les agents se déclarent avant toute autre instruction. Chaque genre fonctionne en exécutant un programme en ligne de commande, sans passer par un shell ; un prompt est donc sûr quels que soient les caractères qu'il contient.

@@ -251,6 +251,7 @@ agent claude                                      # सबसे पहले �
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON आउटपुट; टाइप `--json-schema` के साथ दिया जाता है |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | स्टैंडर्ड आउटपुट |
 | `gemini` | Gemini CLI: `gemini -p prompt` | स्टैंडर्ड आउटपुट |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | स्टैंडर्ड आउटपुट |
 | `cli` | कोई भी दूसरा प्रोग्राम: `cmd [args...] prompt` | स्टैंडर्ड आउटपुट |
 
 - एजेंट किसी भी दूसरे स्टेटमेंट से पहले डिक्लेयर किए जाते हैं। हर प्रकार शेल से गुज़रे बिना एक कमांड-लाइन प्रोग्राम चलाकर काम करता है, इसलिए प्रॉम्प्ट में कोई भी कैरेक्टर हो, वह सुरक्षित रहता है।

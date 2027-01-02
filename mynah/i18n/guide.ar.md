@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-تُستدعى الوكلاء بتشغيل برامج سطر الأوامر المثبتة على حاسوبك (Claude Code و Codex CLI و Gemini CLI وغيرها).
+تُستدعى الوكلاء بتشغيل برامج سطر الأوامر المثبتة على حاسوبك (Claude Code و Codex CLI و Gemini CLI و Antigravity CLI وغيرها).
 لا تتعامل Mynah مع مفاتيح API؛ فكل برنامج يتولى تسجيل الدخول الخاص به.
 
 ## 2. التثبيت والتشغيل الأول
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # أي برنامج آخر
 ```
 

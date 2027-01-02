@@ -251,6 +251,7 @@ agent claude                                      # أول وكيل مصرَّح
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | مخرجات JSON؛ يُمرَّر النوع باستخدام `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | المخرجات القياسية |
 | `gemini` | Gemini CLI: `gemini -p prompt` | المخرجات القياسية |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | المخرجات القياسية |
 | `cli` | أي برنامج آخر: `cmd [args...] prompt` | المخرجات القياسية |
 
 - يُصرَّح بالوكلاء قبل أي تعليمة أخرى. كل صنف يعمل بتشغيل برنامج سطر أوامر، دون المرور عبر shell، فتبقى المطالبة آمنة أيًّا كانت المحارف التي تحتويها.

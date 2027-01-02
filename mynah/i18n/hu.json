@@ -23,7 +23,7 @@
  "p_mood": "Milyen hangulatú ez az értékelés?",
  "s_good": "Jó értékelés",
  "llm_h2": "Kérdezd az ágenst, és a kért típust kapod vissza",
- "llm_p": "Az ágensek hívása a gépedre telepített parancssori programok (Claude Code, Codex CLI, Gemini CLI stb.) futtatásával történik. A Mynah nem kezel API-kulcsokat; a bejelentkezésről mindegyik program maga gondoskodik.",
+ "llm_p": "Az ágensek hívása a gépedre telepített parancssori programok (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI stb.) futtatásával történik. A Mynah nem kezel API-kulcsokat; a bejelentkezésről mindegyik program maga gondoskodik.",
  "card1_title": "agent név = fajta {beállítások}",
  "card1_p": "A használt ágenseket <strong>a fájl elején</strong> deklaráld. Az elsőként deklarált az alapértelmezett ágens.",
  "card2_title": "ask(név) -> típus /* prompt */",

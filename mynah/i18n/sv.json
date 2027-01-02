@@ -23,7 +23,7 @@
  "p_mood": "Vilket sentiment har den här recensionen?",
  "s_good": "En bra recension",
  "llm_h2": "Fråga en agent, få den typ du bad om",
- "llm_p": "Agenter anropas genom att köra kommandoradsprogram som är installerade på din dator (Claude Code, Codex CLI, Gemini CLI och så vidare). Mynah hanterar inga API-nycklar; varje program sköter sin egen inloggning.",
+ "llm_p": "Agenter anropas genom att köra kommandoradsprogram som är installerade på din dator (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI och så vidare). Mynah hanterar inga API-nycklar; varje program sköter sin egen inloggning.",
  "card1_title": "agent namn = sort {alternativ}",
  "card1_p": "Deklarera agenterna du använder <strong>överst i filen</strong>. Den som deklareras först är standardagenten.",
  "card2_title": "ask(namn) -> typ /* prompt */",

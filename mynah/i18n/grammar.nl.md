@@ -251,6 +251,7 @@ agent claude                                      # de eerst gedeclareerde is de
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON-uitvoer; het type wordt doorgegeven met `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standaarduitvoer |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Standaarduitvoer |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Standaarduitvoer |
 | `cli` | Elk ander programma: `cmd [args...] prompt` | Standaarduitvoer |
 
 - Agents worden vóór elk ander statement gedeclareerd. Elke soort werkt door een opdrachtregelprogramma uit te voeren, zonder tussenkomst van een shell, dus een prompt is veilig, welke tekens die ook bevat.

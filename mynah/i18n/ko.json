@@ -23,7 +23,7 @@
  "p_mood": "이 리뷰의 감정은?",
  "s_good": "좋은 리뷰",
  "llm_h2": "에이전트에게 묻고, 결과는 유형대로",
- "llm_p": "에이전트는 컴퓨터에 설치된 명령줄 프로그램(Claude Code, Codex CLI, Gemini CLI 등)을 실행하는 방식으로 부릅니다. Mynah는 API 키를 다루지 않고, 로그인은 각 프로그램이 맡습니다.",
+ "llm_p": "에이전트는 컴퓨터에 설치된 명령줄 프로그램(Claude Code, Codex CLI, Gemini CLI, Antigravity CLI 등)을 실행하는 방식으로 부릅니다. Mynah는 API 키를 다루지 않고, 로그인은 각 프로그램이 맡습니다.",
  "card1_title": "agent 이름 = 종류 {옵션}",
  "card1_p": "쓸 에이전트를 <strong>파일 맨 위에</strong> 선언합니다. 처음 선언한 것이 기본 에이전트입니다.",
  "card2_title": "ask(이름) -> 유형 /* 프롬프트 */",

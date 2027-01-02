@@ -147,7 +147,7 @@
 <span class="k">let</span> review = <span class="s">&quot;Shipping was slow, but the quality is the best&quot;</span>
 <span class="k">let</span> sentiment = <span class="k">ask</span>() -&gt; [<span class="s">&quot;positive&quot;</span>, <span class="s">&quot;negative&quot;</span>, <span class="s">&quot;neutral&quot;</span>] /* What is the sentiment of this review? ${review} */
 <span class="k">if</span> sentiment == <span class="s">&quot;positive&quot;</span> { <span class="k">print</span>(<span class="s">&quot;Good review&quot;</span>) }</pre>
-<p>Agents are called by running command-line programs installed on your computer (Claude Code, Codex CLI, Gemini CLI, and so on). Mynah does not handle API keys; each program takes care of its own login.</p>
+<p>Agents are called by running command-line programs installed on your computer (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, and so on). Mynah does not handle API keys; each program takes care of its own login.</p>
 <h2 id="s2">2. Installing and the first run</h2>
 <p>All you need is a C compiler.</p>
 <pre class="code">cc -O2 -o mynah mynah.c -lm</pre>
@@ -286,6 +286,7 @@ scores.sort_by_value()         <span class="c"># sort by value</span>
 <span class="k">agent</span> reviewer = claude {model: <span class="s">&quot;sonnet&quot;</span>, tools: [<span class="s">&quot;Read&quot;</span>, <span class="s">&quot;Grep&quot;</span>], dir: <span class="s">&quot;.&quot;</span>}
 <span class="k">agent</span> coder = codex                                      <span class="c"># Codex CLI</span>
 <span class="k">agent</span> gem = gemini                                       <span class="c"># Gemini CLI</span>
+<span class="k">agent</span> agy = antigravity                                  <span class="c"># Antigravity CLI</span>
 <span class="k">agent</span> mine = cli {cmd: <span class="s">&quot;my-agent&quot;</span>, args: [<span class="s">&quot;--quiet&quot;</span>]}    <span class="c"># any other program</span></pre>
 <h3>Calling</h3>
 <p>Call in the form <code>ask(name) -&gt; type /* prompt */</code>.</p>
@@ -385,6 +386,6 @@ summary = mynah.run(&quot;summarize.myn&quot;, input={&quot;text&quot;: text}).j
 <ul><li><a href="https://github.com/sogwon/mynah/blob/main/examples/sample.myn"><code>examples/sample.myn</code></a> — a report card example that gathers what this guide covers into one program</li><li><a href="https://github.com/sogwon/mynah/blob/main/examples/features.myn"><code>examples/features.myn</code></a> — short examples for each feature</li><li><a href="grammar.html">grammar reference</a> — every rule collected in tables</li></ul>
 </main>
 </div>
-<footer><div><span>Mynah 1.4 · <a href="https://github.com/sogwon/mynah/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span><span data-i18n="foot_tag">Bytecode interpreter · written in C</span></div></footer>
+<footer><div><span>Mynah 1.5 · <a href="https://github.com/sogwon/mynah/blob/main/LICENSE" data-i18n="foot_license">MIT License</a> · © 2026 Sogwon Choé</span><span data-i18n="foot_tag">Bytecode interpreter · written in C</span></div></footer>
 </body>
 </html>

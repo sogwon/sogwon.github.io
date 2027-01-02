@@ -16,7 +16,7 @@ let 감정 = ask() -> ["긍정", "부정", "중립"] /* 이 리뷰의 감정은?
 if 감정 == "긍정" { print("좋은 리뷰") }
 ```
 
-에이전트는 컴퓨터에 설치된 명령줄 프로그램(Claude Code, Codex CLI, Gemini CLI 등)을 실행하는 방식으로 부릅니다.
+에이전트는 컴퓨터에 설치된 명령줄 프로그램(Claude Code, Codex CLI, Gemini CLI, Antigravity CLI 등)을 실행하는 방식으로 부릅니다.
 Mynah는 API 키를 다루지 않고, 로그인은 각 프로그램이 맡습니다.
 
 ## 2. 설치와 첫 실행
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent 검토자 = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent 코덱스 = codex                                      # Codex CLI
 agent 제미니 = gemini                                     # Gemini CLI
+agent 안티그래비티 = antigravity                          # Antigravity CLI
 agent 내것 = cli {cmd: "my-agent", args: ["--quiet"]}     # 그 밖의 프로그램
 ```
 

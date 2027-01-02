@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-呼叫代理的方式，是執行你電腦上安裝的命令列程式（Claude Code、Codex CLI、Gemini CLI 等）。
+呼叫代理的方式，是執行你電腦上安裝的命令列程式（Claude Code、Codex CLI、Gemini CLI、Antigravity CLI 等）。
 Mynah 不處理 API 金鑰；登入由各個程式自行負責。
 
 ## 2. 安裝與第一次執行
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # 其他任何程式
 ```
 

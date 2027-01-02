@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Gli agenti vengono chiamati eseguendo programmi a riga di comando installati sul tuo computer (Claude Code, Codex CLI, Gemini CLI e così via).
+Gli agenti vengono chiamati eseguendo programmi a riga di comando installati sul tuo computer (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI e così via).
 Mynah non gestisce chiavi API; ogni programma si occupa del proprio login.
 
 ## 2. Installazione e prima esecuzione
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # qualsiasi altro programma
 ```
 

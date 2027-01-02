@@ -23,7 +23,7 @@
  "p_mood": "這則評論的情感是什麼？",
  "s_good": "好評",
  "llm_h2": "向代理提問，依型別取得結果",
- "llm_p": "呼叫代理的方式，是執行你電腦上安裝的命令列程式（Claude Code、Codex CLI、Gemini CLI 等）。Mynah 不處理 API 金鑰；登入由各個程式自行負責。",
+ "llm_p": "呼叫代理的方式，是執行你電腦上安裝的命令列程式（Claude Code、Codex CLI、Gemini CLI、Antigravity CLI 等）。Mynah 不處理 API 金鑰；登入由各個程式自行負責。",
  "card1_title": "agent 名稱 = 種類 {選項}",
  "card1_p": "在<strong>檔案開頭</strong>宣告要使用的代理。第一個宣告的是預設代理。",
  "card2_title": "ask(名稱) -> 型別 /* 提示詞 */",

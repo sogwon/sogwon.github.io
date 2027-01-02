@@ -16,7 +16,7 @@ let sentiment = ask() -> ["positive", "negative", "neutral"] /* What is the sent
 if sentiment == "positive" { print("Good review") }
 ```
 
-Agen dipanggil dengan menjalankan program baris perintah yang terpasang di komputer Anda (Claude Code, Codex CLI, Gemini CLI, dan sebagainya).
+Agen dipanggil dengan menjalankan program baris perintah yang terpasang di komputer Anda (Claude Code, Codex CLI, Gemini CLI, Antigravity CLI, dan sebagainya).
 Mynah tidak mengurus kunci API; setiap program menangani login-nya sendiri.
 
 ## 2. Instalasi dan menjalankan untuk pertama kali
@@ -246,6 +246,7 @@ agent claude                                             # Claude Code
 agent reviewer = claude {model: "sonnet", tools: ["Read", "Grep"], dir: "."}
 agent coder = codex                                      # Codex CLI
 agent gem = gemini                                       # Gemini CLI
+agent agy = antigravity                                  # Antigravity CLI
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}    # program lain apa pun
 ```
 

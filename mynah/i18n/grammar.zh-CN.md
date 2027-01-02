@@ -251,6 +251,7 @@ agent claude                                      # 第一个声明的是默认�
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | JSON 输出；类型通过 `--json-schema` 传递 |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | 标准输出 |
 | `gemini` | Gemini CLI: `gemini -p prompt` | 标准输出 |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | 标准输出 |
 | `cli` | 其他任何程序: `cmd [args...] prompt` | 标准输出 |
 
 - 智能体要在其他所有语句之前声明。每个种类都是通过运行命令行程序来工作的，不经过 shell，所以无论提示词包含什么字符都是安全的。

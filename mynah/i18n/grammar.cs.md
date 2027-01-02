@@ -251,6 +251,7 @@ agent claude                                      # první deklarovaný agent je
 agent reviewer = claude {model: "sonnet", tools: ["Read"], dir: "."}
 agent coder = codex
 agent gem = gemini
+agent agy = antigravity
 agent mine = cli {cmd: "my-agent", args: ["--quiet"]}
 
 let sum = ask(claude) -> int /*
@@ -264,6 +265,7 @@ let answer = ask() /* Ask the default agent and receive a string */
 | `claude` | [Claude Code](https://claude.com/claude-code): `claude -p --output-format json ... -- prompt` | Výstup ve formátu JSON; typ se předává pomocí `--json-schema` |
 | `codex` | Codex CLI: `codex exec --skip-git-repo-check -- prompt` | Standardní výstup |
 | `gemini` | Gemini CLI: `gemini -p prompt` | Standardní výstup |
+| `antigravity` | [Antigravity CLI](https://antigravity.google/product/antigravity-cli): `agy -p prompt` | Standardní výstup |
 | `cli` | Jakýkoli jiný program: `cmd [args...] prompt` | Standardní výstup |
 
 - Agenti se deklarují před jakýmkoli jiným příkazem. Každý druh funguje tak, že spustí program z příkazové řádky bez použití shellu, takže prompt je bezpečný, ať obsahuje jakékoli znaky.
