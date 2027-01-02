@@ -1,0 +1,23 @@
+:root{--bg:#fafaf7;--fg:#222;--muted:#666;--line:#e3e1da;--accent:#2f6f4e;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:24px 20px 64px}
+nav.top{font-size:14px;color:var(--muted);margin-bottom:16px}
+nav.top a{color:var(--accent);text-decoration:none}
+h1{font-size:28px;margin:8px 0 4px}
+h2{font-size:20px;margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+.note{background:#f1f6f3;border-left:4px solid var(--accent);padding:10px 14px;border-radius:6px;font-size:14px;color:#333;margin:12px 0}
+.cat-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.cat-list li{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.cat-list a{font-weight:600;color:var(--accent);text-decoration:none;font-size:16px}
+.cat-list .desc{font-size:14px;color:var(--muted);margin-top:2px}
+.cat-list .count{font-size:13px;color:var(--muted);float:right}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:12px 0}
+.ex h3{margin:0 0 8px;font-size:17px}
+dl{display:grid;grid-template-columns:96px 1fr;gap:4px 12px;margin:0;font-size:15px}
+dt{color:var(--muted);font-size:14px}
+dd{margin:0}
+ul.tips{margin:8px 0 0;padding-left:20px;font-size:15px}
+a{color:var(--accent)}
+.legend{font-size:14px;color:var(--muted)}
